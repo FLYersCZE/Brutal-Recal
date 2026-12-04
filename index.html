@@ -5,9 +5,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Brutal Recal</title>
-<style>
-:root{--primary-color:#e34c42;--bg-body:#10131d;--game-bg:#1b2030;--text-dark:#f4ead8;--text-dim:#b9ad9c;--border-color:#41485a;--accent-blue:#f5bd55}
-*{box-sizing:border-box}body{background:radial-gradient(circle at top,#394057,#10131d 65%);color:var(--text-dark);font-family:Arial,sans-serif;display:flex;justify-content:center;padding:12px}
+<style>:root{--primary-color:#e34c42;--bg-body:#10131d;--game-bg:#1b2030;--text-dark:#f4ead8;--text-dim:#b9ad9c;--border-color:#41485a;--accent-blue:#f5bd55}
+*{box-sizing:border-box}
+body{background:radial-gradient(circle at top,#394057,#10131d 65%);color:var(--text-dark);font-family:Arial,sans-serif;display:flex;justify-content:center;padding:12px}
 #game-container{width:100%;max-width:1100px;background:#171c29;border:0;border-radius:16px;overflow:hidden;box-shadow:0 20px 70px #000b}
 header{padding:14px 20px;background:#202638;border-bottom:0;position:relative}
 header h1{font-size:clamp(22px,4vw,34px);color:#ff594e;letter-spacing:3px;text-shadow:3px 3px #090b12}
@@ -17,68 +17,16 @@ header h1{font-size:clamp(22px,4vw,34px);color:#ff594e;letter-spacing:3px;text-s
 #scene{width:100%;aspect-ratio:1200/650;background:#262b3b center/cover no-repeat;border:3px solid #080b12;border-radius:10px;overflow:hidden;position:relative}
 #scene img{width:100%;height:100%;object-fit:cover;display:block}
 #game-panels{display:block;padding:12px}
-#output{height:310px;padding:15px;overflow-y:auto;border:1px solid #41485a;border-radius:8px;background:#101622}
-.line{margin-bottom:5px;line-height:1.4;font-size:15px;color:#f4ead8}
 .highlight{color:#ffd16b;font-weight:800;text-shadow:1px 1px #000}
-.cmd-line{color:#ff7166;font-weight:bold}.sys-msg{color:#f4ead8}
-.separator{border-top:1px dashed #697185;margin:12px 0;width:100%;opacity:.7}
-#output::-webkit-scrollbar{width:7px}#output::-webkit-scrollbar-thumb{background:#596174;border-radius:10px}
-@media(max-width:700px){body{padding:0}#game-container{border-radius:0;border-left:0;border-right:0}#output{height:260px}#scene-wrap{padding:7px 7px 0}}
-
+.cmd-line{color:#ff7166;font-weight:bold}
+.sys-msg{color:#f4ead8}
+@media(max-width:700px){
+body{padding:0}
+#game-container{border-radius:0;border-left:0;border-right:0}
+#scene-wrap{padding:7px 7px 0}
+}
 .brand-banner{display:block;width:100%;height:auto;max-height:112px;object-fit:cover;border:1px solid #5b3442;border-radius:7px;box-shadow:0 4px 16px #0008}
-
-
 /* === BRUTAL STORY: dialogové panely a atmosférické efekty === */
-#output{
-  position:relative;
-  isolation:isolate;
-  background:
-    linear-gradient(135deg,rgba(88,54,39,.18),transparent 38%),
-    radial-gradient(ellipse at 50% 0%,rgba(127,83,54,.13),transparent 65%),
-    #11100f;
-  border:2px solid #68462f;
-  border-radius:5px;
-  box-shadow:inset 0 0 0 2px #211a16,inset 0 0 28px #000b,0 4px 12px #0008;
-}
-#output:before,#output:after{
-  content:"";
-  position:absolute;left:8px;right:8px;height:5px;
-  pointer-events:none;z-index:-1;
-  background:repeating-linear-gradient(90deg,#8b5a36 0 18px,#38251c 18px 22px,#b17a43 22px 24px);
-  opacity:.45;
-}
-#output:before{top:5px}
-#output:after{bottom:5px}
-#output .line{
-  position:relative;
-  margin:0 0 8px;
-  padding:7px 10px 7px 13px;
-  border-left:2px solid #805236;
-  background:linear-gradient(90deg,rgba(96,60,39,.20),rgba(22,18,16,.20) 72%,transparent);
-  color:#e7d8c2;
-  text-shadow:0 1px 2px #000;
-  line-height:1.52;
-}
-#output .line:empty{display:none}
-#output .line.cmd-line{display:none;
-  margin:7px 0 10px;
-  border:1px solid #754632;
-  border-left:4px solid #bd6b3b;
-  background:linear-gradient(90deg,#39241d,#1b1715);
-  color:#f3b46e;
-  letter-spacing:.06em;
-  font-family:Consolas,monospace;
-}
-#output .line.highlight,
-#output .line .highlight{
-  color:#ffd27c;
-  text-shadow:0 0 7px #b66a2c66,1px 1px #000;
-}
-#output .separator{
-  border:0;height:1px;margin:13px 0;
-  background:linear-gradient(90deg,transparent,#94613c 15%,#4c3528 85%,transparent);
-  opacity:.8;
-}
 #scene{
   border:0;
   box-shadow:inset 0 0 0 2px #120e0b,0 5px 16px #0009;
@@ -132,87 +80,25 @@ header h1{font-size:clamp(22px,4vw,34px);color:#ff594e;letter-spacing:3px;text-s
   100%{transform:translate(24px,-115px) scale(.15);opacity:0}
 }
 @media(prefers-reduced-motion:reduce){
-  .ambient-fx:before,.ambient-fx:after,.ambient-fx i,.ambient-fx b,.ambient-fx em{animation:none!important}
+.ambient-fx:before,.ambient-fx:after,.ambient-fx i,.ambient-fx b,.ambient-fx em{animation:none!important}
 }
-@media(max-width:700px){
-  #output{border-radius:4px;padding:12px}
-  #output .line{font-size:14px;padding:6px 8px 6px 10px}
-}
-
-
 #game-footer{display:flex;flex-wrap:nowrap;white-space:nowrap;align-items:center;justify-content:center;gap:5px;padding:10px 5px;background:#11100f;border-top:0;color:#c9b9a5;font-size:11px;text-align:center;overflow:hidden}
 #game-footer a{color:#d7c7b1;text-decoration:underline;text-underline-offset:3px;font-weight:700}
 #game-footer a.flyers-link{color:#ff453b;font-size:12px;text-shadow:0 1px 2px #000}
 #game-footer a:hover{filter:brightness(1.25)}
 #game-footer .footer-separator{color:#80634e;margin:0 2px}
-
-
 body{padding:0!important;min-height:100dvh;background:#090807!important;}
 #game-container{width:100%;max-width:900px;min-height:100dvh;margin:0 auto;border-radius:0!important;display:flex;flex-direction:column;background:#090807!important;}
 #scene-wrap{padding:7px 7px 0!important;flex:0 0 auto;}
 #scene{aspect-ratio:1200/650;}
 #game-panels{flex:1 1 auto;min-height:100px;padding:7px!important;}
-#output{height:100%;min-height:170px;max-height:34dvh;overflow-y:auto;}
 #game-footer{font-size:11px;padding:8px 3px!important;}
-
-
 /* === BRUTAL STORY: finální grafika dialogů a informačních oken === */
-#output{
-  position:relative!important; isolation:isolate;
-  padding:22px 16px!important;
-  border:3px solid #765039!important;
-  border-radius:7px!important;
-  background:
-    linear-gradient(135deg,rgba(113,70,43,.18),transparent 30%),
-    radial-gradient(ellipse at 50% 0%,rgba(143,91,54,.16),transparent 62%),
-    repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 4px),
-    #100e0c!important;
-  box-shadow:inset 0 0 0 2px #241a14,inset 0 0 30px #000d,0 5px 16px #000a!important;
-}
-#output:before,#output:after{
-  z-index:2!important;left:12px!important;right:12px!important;height:6px!important;
-  border-radius:1px;opacity:.72!important;
-  background:repeating-linear-gradient(90deg,#9a6842 0 22px,#35251b 22px 27px,#c08a50 27px 30px)!important;
-}
-#output:before{top:8px!important}#output:after{bottom:8px!important}
-#output .line{
-  position:relative;z-index:1;
-  margin:8px 0 12px!important;padding:10px 13px 10px 15px!important;
-  border:1px solid rgba(123,83,56,.48)!important;
-  border-left:4px solid #98613e!important;border-radius:2px 9px 9px 2px!important;
-  background:linear-gradient(105deg,rgba(71,45,31,.74),rgba(28,23,20,.88) 65%,rgba(17,15,13,.70))!important;
-  box-shadow:inset 0 1px rgba(255,221,178,.045),0 3px 8px #0005;
-  color:#e8dac7!important;line-height:1.55!important;
-}
-#output .line:not(:empty):after{
-  content:"";position:absolute;left:13px;bottom:-7px;width:11px;height:11px;
-  background:#39271e;border-left:1px solid rgba(123,83,56,.55);border-bottom:1px solid rgba(123,83,56,.55);
-  transform:skewY(-35deg);opacity:.9;
-}
-#output .line .highlight,#output .line.highlight{color:#ffd27c!important;text-shadow:0 0 7px #c57a3880,1px 1px #000!important;font-weight:800}
-#output .line.info-window{
-  border:1px solid #9a794b!important;border-left:5px solid #d2a65f!important;
-  border-radius:7px!important;
-  background:linear-gradient(135deg,rgba(84,66,39,.96),rgba(28,24,18,.97))!important;
-  box-shadow:inset 0 0 0 2px rgba(226,190,126,.10),0 4px 12px #0008;
-  color:#f1dfb9!important;
-}
-#output .line.info-window:before{content:"INFORMACE";display:block;margin:0 0 5px;color:#d9ad6a;font:700 10px Georgia,serif;letter-spacing:.16em}
-#output .line.warning-window{border-color:#9c4c36!important;border-left-color:#d66b45!important;background:linear-gradient(135deg,#47251f,#1c1412)!important;color:#f2c5ad!important}
-#output .line.warning-window:before{content:"UPOZORNĚNÍ";display:block;margin:0 0 5px;color:#f08b62;font:700 10px Georgia,serif;letter-spacing:.16em}
-#output .line.cmd-line{display:none!important}
-#output .separator{position:relative;z-index:1;margin:16px 5px!important;height:2px!important;background:linear-gradient(90deg,transparent,#a16e45 18%,#65442e 82%,transparent)!important}
-@media(prefers-reduced-motion:no-preference){#output .line:not(:empty){animation:bs-line-in .22s ease-out both}}
 @keyframes bs-sheet-in{from{transform:translateY(18px);opacity:.65}to{transform:translateY(0);opacity:1}}
 @keyframes bs-line-in{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:700px){#output{padding:19px 11px!important}#output .line{padding:8px 10px 8px 12px!important}}
-
-
 @media(min-width:701px){
-  #game-panels{display:flex;flex-direction:column;}
-  #output{height:360px;max-height:none;}
+#game-panels{display:flex;flex-direction:column;}
 }
-
 /* === Ovládání: stejná konstrukce ===*/
 #touch-panel{grid-row:3;padding:8px 5% calc(9px + env(safe-area-inset-bottom));background:linear-gradient(#191411,#080706);border-top:1px solid #79563c;box-shadow:0 -9px 24px #000;z-index:20}
 .touch-row{display:grid;gap:7px;margin-bottom:7px}
@@ -229,8 +115,8 @@ body{padding:0!important;min-height:100dvh;background:#090807!important;}
 #sheetSub{color:#d2bea3;font-size:13px;margin-bottom:9px}
 #options{display:grid;grid-template-columns:1fr;gap:6px}
 .option{min-height:62px;display:flex;align-items:center;gap:12px;padding:6px 12px;border:2px solid #55514c;border-radius:9px;background:linear-gradient(#292827,#151515);color:#f0dfc4;box-shadow:0 3px 9px #000;font-family:Georgia,serif;font-weight:900;text-align:left}
-
-.option .ico{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;background:#17120f;border-radius:7px;font-size:26px;color:#ead9bb}.option .ico .item-svg{width:40px;height:40px;color:#ead9bb;display:block}
+.option .ico{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;background:#17120f;border-radius:7px;font-size:26px;color:#ead9bb}
+.option .ico .item-svg{width:40px;height:40px;color:#ead9bb;display:block}
 .option small{display:block;margin-top:2px;color:#bda993;font-family:"Courier New",monospace;font-weight:400;font-size:11px}
 #closeMenu{width:100%;min-height:48px;margin-top:9px;border:2px solid #55514c;border-radius:9px;background:linear-gradient(#292827,#151515);color:#f0dfc4;font-family:Georgia,serif;font-weight:900}
 #popup{
@@ -310,12 +196,12 @@ body{padding:0!important;min-height:100dvh;background:#090807!important;}
 #sheetTitle{font-family:Georgia,serif!important;color:#e7d2b1!important;letter-spacing:.06em!important;}
 .option{border:1px solid #76583c!important;border-radius:7px!important;background:linear-gradient(180deg,#27231e,#11100e)!important;box-shadow:inset 0 1px rgba(255,255,255,.07),0 4px 10px #0008!important;}
 @media(max-width:600px){
-  #output{padding-left:8%!important;padding-right:8%!important;}
-  .touch-row{gap:8px!important;}
-  .touch-btn{min-height:47px!important;border-radius:7px!important;}
+.touch-row{gap:8px!important;}
+.touch-btn{min-height:47px!important;border-radius:7px!important;}
 }
 <style id="v48-popup-corner-close-style">
-/* V48: consistent corner close button on every command popup; headings remain centered. */
+/* V48: consistent corner close button on every command popup;
+headings remain centered. */
 #sheet{position:relative!important;}
 #sheet #sheetCornerClose{
   position:absolute!important;top:10px!important;right:10px!important;z-index:10050!important;
@@ -331,7 +217,18 @@ body{padding:0!important;min-height:100dvh;background:#090807!important;}
 #options .option img{width:44px;height:44px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 2px 2px #000)}
 #options .option.disabled{opacity:.4;cursor:default}
 #touch-panel{display:block}
-@media(max-width:700px){#game-panels{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;padding:7px!important}#output{flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:240px!important;max-height:none!important}}
+@media(max-width:700px){
+#game-panels{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;padding:7px!important}
+}
+/* === Klasický text: černé pozadí, bez bublin a rámečků (jako Skinhead Story) === */
+#output{background:#000!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:12px 14px!important;}
+#output .line{position:relative;margin:0 0 8px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:#f4ead8!important;font-size:15px;line-height:1.5;text-shadow:none!important;}
+#output .line:empty{display:none}
+#output .line:after,#output .line:before{content:none!important;display:none!important}
+#output .line .highlight,#output .line.highlight{color:#ffd27c!important;text-shadow:none!important;font-weight:800}
+#output .line.cmd-line{display:none!important}
+#output .separator{height:1px;border:0;background:#333;margin:12px 0;width:100%}
+@media(max-width:700px){#output{padding:10px!important}#output .line{font-size:14px}}
 </style>
 </head>
 <body>
@@ -371,7 +268,7 @@ body{padding:0!important;min-height:100dvh;background:#090807!important;}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.03</span>
+<span class="footer-version">ver. 1.04</span>
 </footer>
 </div>
 <script>
@@ -936,20 +833,7 @@ body{padding:0!important;min-height:100dvh;background:#090807!important;}
 })();
 </script>
 
-<script>
-(()=>{
- const box=document.getElementById('output'); if(!box)return;
- const classify=(el)=>{
-   if(!el||!el.classList||!el.classList.contains('line'))return;
-   const txt=(el.textContent||'').trim().toLocaleLowerCase('cs');
-   if(!txt)return;
-   if(/nemůžeš|nelze|nejde|nemáš|není možné|pozor|nebezpečí|chyba|smrt|konec hry|game over/.test(txt)) el.classList.add('warning-window');
-   else if(/inventář|situace|nápověd|ulož|načti|získal|získala|předmět|informac|můžeš jít|muzes jit/.test(txt)) el.classList.add('info-window');
- };
- box.querySelectorAll('.line').forEach(classify);
- new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1){classify(n);n.querySelectorAll?.('.line').forEach(classify)}}))).observe(box,{childList:true,subtree:true});
-})();
-</script>
+
 
 </body>
 </html>
