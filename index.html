@@ -199,7 +199,7 @@ body{padding:0!important;min-height:100dvh;background:#090807!important;}
 .touch-row{gap:8px!important;}
 .touch-btn{min-height:47px!important;border-radius:7px!important;}
 }
-/*
+<style id="v48-popup-corner-close-style">
 /* V48: consistent corner close button on every command popup;
 headings remain centered. */
 #sheet{position:relative!important;}
@@ -253,28 +253,6 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 /* === Odstraněno N, D a VEZ; řádky přizpůsobeny počtu tlačítek (v1.08) === */
 #touch-panel .touch-row.moves{grid-template-columns:repeat(4,1fr)!important;}
 #touch-panel .touch-row.actions{grid-template-columns:repeat(3,1fr)!important;}
-
-/* === Finální sjednocení dotykového rozložení (v1.09) === */
-html,body{width:100%;height:100%;min-height:100dvh;margin:0!important;overflow:hidden!important;}
-body{padding:0!important;}
-#game-container{width:100%!important;height:100dvh!important;min-height:0!important;margin:0 auto!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;border-radius:0!important;}
-#scene-wrap{flex:0 0 auto!important;width:100%!important;padding:7px 7px 0!important;}
-#scene{width:100%!important;height:auto!important;aspect-ratio:1200/650!important;overflow:hidden!important;}
-#scene-image{width:100%!important;height:100%!important;object-fit:cover!important;}
-#game-panels{display:flex!important;flex:1 1 0!important;flex-direction:column!important;min-height:0!important;overflow:hidden!important;padding:7px!important;}
-#output{flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain!important;background:#000!important;border:0!important;border-radius:0!important;box-shadow:none!important;}
-#touch-panel{display:block!important;flex:0 0 auto!important;width:100%!important;margin:0!important;}
-#touch-panel .touch-row{display:grid!important;gap:6px!important;margin:0 0 6px!important;}
-#touch-panel .touch-row.moves{grid-template-columns:repeat(4,minmax(0,1fr))!important;}
-#touch-panel .touch-row.actions{grid-template-columns:repeat(3,minmax(0,1fr))!important;}
-#touch-panel .touch-row.tools{grid-template-columns:repeat(4,minmax(0,1fr))!important;}
-#touch-panel .touch-btn{min-width:0!important;}
-#touch-panel .touch-btn img{object-fit:contain!important;}
-#sheetTitle,#sheetCornerClose{display:none!important;}
-#sheetSub:empty{display:none!important;}
-#game-footer{flex:0 0 auto!important;background:#000!important;color:#c9b9a5!important;font-size:10px!important;padding:3px 6px!important;}
-#game-footer a,#game-footer a.flyers-link{color:#ff453b!important;text-decoration:none!important;font-size:10px!important;}
-
 /* === Nové ikony tlačítek s popisky v obrázku (v1.10) === */
 #touch-panel .touch-btn.ic span{display:none!important;}
 #touch-panel .touch-btn.ic{padding:4px 3px;}
