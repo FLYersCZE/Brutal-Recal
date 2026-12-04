@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+
+<html lang="en" data-lang="eng">
+<head>
+<meta charset="utf-8"/>
+<base href="../"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Brutal Recal (English)</title>
+<style>:root{--primary-color:#e34c42;--bg-body:#10131d;--game-bg:#1b2030;--text-dark:#f4ead8;--text-dim:#b9ad9c;--border-color:#41485a;--accent-blue:#f5bd55}
+*{box-sizing:border-box}
+body{background:radial-gradient(circle at top,#394057,#10131d 65%);color:var(--text-dark);font-family:Arial,sans-serif;display:flex;justify-content:center;padding:12px}
+#game-container{width:100%;max-width:1100px;background:#171c29;border:0;border-radius:16px;overflow:hidden;box-shadow:0 20px 70px #000b}
+header{padding:14px 20px;background:#202638;border-bottom:0;position:relative}
+header h1{font-size:clamp(22px,4vw,34px);color:#ff594e;letter-spacing:3px;text-shadow:3px 3px #090b12}
+.online-tag{font-size:12px;color:#f5bd55;margin-left:8px;letter-spacing:1px}
+.info-line{display:flex;justify-content:space-between;color:#c4b8a6;font-size:12px;margin-top:4px}
+#scene-wrap{padding:12px 12px 0;background:#111622}
+#scene{width:100%;aspect-ratio:1200/650;background:#262b3b center/cover no-repeat;border:3px solid #080b12;border-radius:10px;overflow:hidden;position:relative}
+#scene img{width:100%;height:100%;object-fit:cover;display:block}
+#game-panels{display:block;padding:12px}
+.highlight{color:#ffd16b;font-weight:800;text-shadow:1px 1px #000}
+.cmd-line{color:#ff7166;font-weight:bold}
+.sys-msg{color:#f4ead8}
+@media(max-width:700px){
+body{padding:0}
+#game-container{border-radius:0;border-left:0;border-right:0}
+#scene-wrap{padding:7px 7px 0}
+}
+.brand-banner{display:block;width:100%;height:auto;max-height:112px;object-fit:cover;border:1px solid #5b3442;border-radius:7px;box-shadow:0 4px 16px #0008}
+/* === BRUTAL STORY: dialogové panely a atmosférické efekty === */
+#scene{
+  border:0;
+  box-shadow:inset 0 0 0 2px #120e0b,0 5px 16px #0009;
+  isolation:isolate;
+}
+#scene-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;display:block;filter:saturate(.94) contrast(1.035)}
+.ambient-fx{
+  position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;
+  background:linear-gradient(180deg,rgba(8,7,6,.10),transparent 22%,transparent 72%,rgba(9,7,5,.24));
+}
+.ambient-fx:before{
+  content:"";position:absolute;inset:-25% -35%;
+  background:
+   radial-gradient(ellipse at 18% 83%,rgba(174,157,137,.16),transparent 27%),
+   radial-gradient(ellipse at 73% 91%,rgba(164,150,129,.12),transparent 30%),
+   radial-gradient(ellipse at 48% 105%,rgba(192,180,158,.10),transparent 34%);
+  filter:blur(13px);opacity:.55;
+  animation:brutal-fog-drift 24s ease-in-out infinite alternate;
+}
+.ambient-fx:after{
+  content:"";position:absolute;inset:0;
+  background:
+   radial-gradient(circle at 12% 72%,#ffb45a99 0 1px,transparent 2px),
+   radial-gradient(circle at 37% 88%,#ff9b4c88 0 1px,transparent 2px),
+   radial-gradient(circle at 68% 63%,#ffb45a77 0 1px,transparent 2px),
+   radial-gradient(circle at 83% 82%,#ff9b4c88 0 1px,transparent 2px);
+  background-size:173px 137px,211px 181px,239px 157px,191px 223px;
+  opacity:.24;animation:brutal-embers 13s linear infinite;
+}
+.ambient-fx i,.ambient-fx b,.ambient-fx em{
+  position:absolute;display:block;width:2px;height:2px;border-radius:50%;
+  background:#ffb66b;box-shadow:0 0 7px 2px #d46b2b88;
+  opacity:0;
+}
+.ambient-fx i{left:18%;bottom:8%;animation:brutal-spark 9s linear infinite}
+.ambient-fx b{left:57%;bottom:4%;animation:brutal-spark 12s 3s linear infinite}
+.ambient-fx em{left:82%;bottom:10%;animation:brutal-spark 10s 5s linear infinite}
+@keyframes brutal-fog-drift{
+  from{transform:translate3d(-3%,1%,0) scale(1)}
+  to{transform:translate3d(4%,-2%,0) scale(1.08)}
+}
+@keyframes brutal-embers{
+  0%{transform:translateY(12px);opacity:.12}
+  50%{opacity:.30}
+  100%{transform:translateY(-15px);opacity:.12}
+}
+@keyframes brutal-spark{
+  0%{transform:translate(0,0) scale(.5);opacity:0}
+  12%{opacity:.6}
+  75%{opacity:.35}
+  100%{transform:translate(24px,-115px) scale(.15);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+.ambient-fx:before,.ambient-fx:after,.ambient-fx i,.ambient-fx b,.ambient-fx em{animation:none!important}
+}
+#game-footer{display:flex;flex-wrap:nowrap;white-space:nowrap;align-items:center;justify-content:center;gap:5px;padding:10px 5px;background:#11100f;border-top:0;color:#c9b9a5;font-size:11px;text-align:center;overflow:hidden}
+#game-footer a{color:#d7c7b1;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+#game-footer a.flyers-link{color:#ff453b;font-size:12px;text-shadow:0 1px 2px #000}
+#game-footer a:hover{filter:brightness(1.25)}
+#game-footer .footer-separator{color:#80634e;margin:0 2px}
+body{padding:0!important;min-height:100dvh;background:#090807!important;}
+#game-container{width:100%;max-width:900px;min-height:100dvh;margin:0 auto;border-radius:0!important;display:flex;flex-direction:column;background:#090807!important;}
+#scene-wrap{padding:7px 7px 0!important;flex:0 0 auto;}
+#scene{aspect-ratio:1200/650;}
+#game-panels{flex:1 1 auto;min-height:100px;padding:7px!important;}
+#game-footer{font-size:11px;padding:8px 3px!important;}
+/* === BRUTAL STORY: finální grafika dialogů a informačních oken === */
+@keyframes bs-sheet-in{from{transform:translateY(18px);opacity:.65}to{transform:translateY(0);opacity:1}}
+@keyframes bs-line-in{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:701px){
+#game-panels{display:flex;flex-direction:column;}
+}
+/* === Ovládání: stejná konstrukce ===*/
+#touch-panel{grid-row:3;padding:8px 5% calc(9px + env(safe-area-inset-bottom));background:linear-gradient(#191411,#080706);border-top:1px solid #79563c;box-shadow:0 -9px 24px #000;z-index:20}
+.touch-row{display:grid;gap:7px;margin-bottom:7px}
+.touch-row.moves{grid-template-columns:repeat(6,1fr)}
+.touch-row.actions,.touch-row.tools{grid-template-columns:repeat(4,1fr)}
+.touch-btn{min-height:45px;border:2px solid #705337;border-radius:9px;background:linear-gradient(#29241f,#11100e);color:#ead7b8;font-family:Georgia,serif;font-size:clamp(13px,3.7vw,18px);font-weight:900;box-shadow:inset 0 1px #ffffff12,0 3px 6px #000}
+.touch-btn.accent{border-color:#ff463e;color:#ffdfc1;background:linear-gradient(#76251f,#260706);box-shadow:0 0 12px #ff382d66,inset 0 1px #fff2}
+.touch-btn.disabled{opacity:.45;color:#6a635b;border-color:#37332f}
+.touch-btn.menu{font-size:25px}
+#popup{display:none;position:fixed;inset:0;align-items:flex-end;justify-content:center;background:#000b;z-index:100}
+#sheet{width:min(760px,100%);max-height:78dvh;overflow:auto;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#181615,#080807);border:2px solid #795a40;border-bottom:0;border-radius:22px 22px 0 0;box-shadow:0 -15px 38px #000}
+.handle{display:none!important}
+#sheetTitle{margin:0 0 3px;color:#f1dfbf;font-family:Georgia,serif;font-size:26px}
+#sheetSub{color:#d2bea3;font-size:13px;margin-bottom:9px}
+#options{display:grid;grid-template-columns:1fr;gap:6px}
+.option{min-height:62px;display:flex;align-items:center;gap:12px;padding:6px 12px;border:2px solid #55514c;border-radius:9px;background:linear-gradient(#292827,#151515);color:#f0dfc4;box-shadow:0 3px 9px #000;font-family:Georgia,serif;font-weight:900;text-align:left}
+.option .ico{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;background:#17120f;border-radius:7px;font-size:26px;color:#ead9bb}
+.option .ico .item-svg{width:40px;height:40px;color:#ead9bb;display:block}
+.option small{display:block;margin-top:2px;color:#bda993;font-family:"Courier New",monospace;font-weight:400;font-size:11px}
+#closeMenu{width:100%;min-height:48px;margin-top:9px;border:2px solid #55514c;border-radius:9px;background:linear-gradient(#292827,#151515);color:#f0dfc4;font-family:Georgia,serif;font-weight:900}
+#popup{
+  background:rgba(0,0,0,.72)!important;
+  backdrop-filter:blur(3px)!important;
+  -webkit-backdrop-filter:blur(3px)!important;
+  align-items:flex-end!important;
+  padding:0 10px 10px!important;
+}
+#sheet{
+  width:min(620px,100%)!important;
+  max-height:72dvh!important;
+  overflow:auto!important;
+  padding:12px 12px calc(12px + env(safe-area-inset-bottom))!important;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(116,72,43,.16),transparent 42%),
+    linear-gradient(180deg,#151310 0%,#0b0a09 100%)!important;
+  border:1px solid rgba(153,111,72,.72)!important;
+  border-radius:18px!important;
+  box-shadow:0 -8px 30px rgba(0,0,0,.82), inset 0 1px rgba(255,255,255,.045)!important;
+}
+.handle{display:none!important}
+#sheetTitle{
+  margin:0 2px 12px!important;
+  color:#e8d2ae!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:22px!important;
+  font-weight:900!important;
+  letter-spacing:.10em!important;
+  text-align:center!important;
+  text-shadow:0 1px 8px rgba(0,0,0,.8)!important;
+}
+#closeMenu{
+  width:100%!important;
+  min-height:42px!important;
+  margin-top:9px!important;
+  border:1px solid rgba(116,91,68,.58)!important;
+  border-radius:9px!important;
+  background:#11100e!important;
+  color:#a99b89!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:13px!important;
+  font-weight:700!important;
+  letter-spacing:.04em!important;
+}
+#touch-panel{
+  padding:10px 5% calc(11px + env(safe-area-inset-bottom))!important;
+  background:linear-gradient(180deg,#141311 0%,#0b0a09 100%)!important;
+  border-top:1px solid rgba(177,132,82,.34)!important;
+  box-shadow:0 -12px 30px rgba(0,0,0,.72)!important;
+}
+.touch-row{gap:10px!important;margin:0 0 9px!important;}
+.touch-row:last-child{margin-bottom:0!important;}
+.touch-btn{
+  min-height:49px!important;
+  border:1px solid #76583c!important;
+  border-radius:7px!important;
+  background:linear-gradient(180deg,#26221e 0%,#151310 48%,#0e0d0b 100%)!important;
+  color:#e8d5b4!important;
+  font-family:Georgia,serif!important;
+  font-size:clamp(13px,3.7vw,18px)!important;
+  font-weight:700!important;
+  letter-spacing:.04em!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.08),inset 0 -1px rgba(0,0,0,.7),0 4px 10px rgba(0,0,0,.42)!important;
+  transition:transform .08s,filter .08s!important;
+}
+.touch-btn:active{transform:translateY(1px)!important;filter:brightness(1.15)!important;}
+.touch-btn.accent{border-color:#8d6844!important;color:#f0dcc0!important;background:linear-gradient(180deg,#302923,#17130f)!important;box-shadow:inset 0 1px rgba(255,255,255,.08),0 4px 10px rgba(0,0,0,.42)!important;}
+.touch-btn.disabled{opacity:.27!important;color:#756c62!important;border-color:#39332d!important;}
+.touch-btn.menu{font-size:27px!important;line-height:1!important;}
+#popup{background:rgba(0,0,0,.72)!important;}
+#sheet{
+  border:1px solid #76583c!important;border-bottom:0!important;border-radius:18px 18px 0 0!important;
+  background:linear-gradient(180deg,#181613,#0a0908)!important;
+  box-shadow:0 -18px 42px rgba(0,0,0,.82)!important;
+}
+#sheetTitle{font-family:Georgia,serif!important;color:#e7d2b1!important;letter-spacing:.06em!important;}
+.option{border:1px solid #76583c!important;border-radius:7px!important;background:linear-gradient(180deg,#27231e,#11100e)!important;box-shadow:inset 0 1px rgba(255,255,255,.07),0 4px 10px #0008!important;}
+@media(max-width:600px){
+.touch-row{gap:8px!important;}
+.touch-btn{min-height:47px!important;border-radius:7px!important;}
+}
+<style id="v48-popup-corner-close-style">
+/* V48: consistent corner close button on every command popup;
+headings remain centered. */
+#sheet{position:relative!important;}
+#sheet #sheetCornerClose{
+  position:absolute!important;top:10px!important;right:10px!important;z-index:10050!important;
+  width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:0!important;margin:0!important;border:1px solid #806d50!important;border-radius:9px!important;
+  background:#171411!important;color:#ead9bd!important;font-family:Arial,sans-serif!important;
+  font-size:25px!important;font-weight:400!important;line-height:1!important;cursor:pointer!important;
+  box-shadow:none!important;
+}
+#sheet #sheetCornerClose:active{transform:scale(.96);}
+#options .option{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;margin:0 0 8px;padding:8px 12px;color:#e8d5b4;font:700 16px Georgia,serif;text-align:left;cursor:pointer;border-radius:7px}
+#options .option img{width:44px;height:44px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 2px 2px #000)}
+#options .option.disabled{opacity:.4;cursor:default}
+#touch-panel{display:block}
+@media(max-width:700px){
+#game-panels{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;padding:7px!important}
+}
+/* === Klasický text: černé pozadí, bez bublin a rámečků (jako Skinhead Story) === */
+#output{background:#000!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:12px 14px!important;}
+#output .line{position:relative;margin:0 0 8px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:#f4ead8!important;font-size:15px;line-height:1.5;text-shadow:none!important;}
+#output .line:empty{display:none}
+#output .line:after,#output .line:before{content:none!important;display:none!important}
+#output .line .highlight,#output .line.highlight{color:#ffd27c!important;text-shadow:none!important;font-weight:800}
+#output .line.cmd-line{display:none!important}
+#output .separator{height:1px;border:0;background:#333;margin:12px 0;width:100%}
+@media(max-width:700px){#output{padding:10px!important}#output .line{font-size:14px}}
+
+/* === Úpravy rozestupů a patičky (v1.05) === */
+html,body{height:100%;margin:0!important;overflow:hidden;}
+#game-container{height:100dvh!important;min-height:0!important;}
+#scene-wrap{flex:0 0 auto!important;}
+#game-panels{flex:1 1 0px!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;}
+#output{flex:1 1 0px!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;padding-top:6px!important;}
+#output .separator{margin:0 0 4px!important;}
+#touch-panel{flex:0 0 auto!important;margin-top:0!important;padding:5px 4% calc(6px + env(safe-area-inset-bottom))!important;}
+#touch-panel .touch-row{gap:6px!important;margin:0 0 6px!important;}
+#touch-panel .touch-row:last-child{margin-bottom:0!important;}
+#game-footer{background:#000!important;border-top:0!important;padding:3px 6px!important;font-size:10px!important;}
+#game-footer a{text-decoration:none!important;}
+#game-footer a.flyers-link{font-size:10px!important;color:#ff453b!important;text-shadow:none!important;}
+
+/* === Ikony na funkčních tlačítkách (v1.07) === */
+#touch-panel .touch-btn.ic-only{display:flex!important;align-items:center;justify-content:center;}
+#touch-panel .touch-btn.ic{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 2px;}
+#touch-panel .touch-btn img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 2px #000);pointer-events:none;}
+#touch-panel .touch-btn.ic span{font-size:10px;line-height:1;letter-spacing:.04em;}
+
+/* === Odstraněno N, D a VEZ; řádky přizpůsobeny počtu tlačítek (v1.08) === */
+#touch-panel .touch-row.moves{grid-template-columns:repeat(4,1fr)!important;}
+#touch-panel .touch-row.actions{grid-template-columns:repeat(3,1fr)!important;}
+/* === Nové ikony tlačítek s popisky v obrázku (v1.10) === */
+#touch-panel .touch-btn.ic span{display:none!important;}
+#touch-panel .touch-btn.ic{padding:3px 2px;min-height:0!important;}
+#touch-panel .touch-btn.ic img{width:auto!important;height:auto!important;max-width:100%;max-height:40px;}
+#touch-panel .touch-btn.ic-only img{width:auto!important;height:auto!important;max-width:100%;max-height:40px;}
+
+/* === Těsnější řádky textu (v1.13) === */
+#output .line{line-height:1.3!important;margin:0 0 6px!important;}
+
+/* === Text 12 px, bez mezer mezi řádky (v1.14) === */
+#output .line{font-size:12px!important;line-height:1.2!important;margin:0!important;}
+@media(max-width:700px){#output .line{font-size:12px!important;}}
+/* v1.15: pětisloupcová řada nástrojů + mapa (podle Vietnamské mise) */
+.touch-row.tools{grid-template-columns:repeat(5,1fr)!important}
+#bmap-wrap{position:relative;width:100%;height:min(52dvh,460px);min-height:220px;background:#070707;border:1px solid #5b513f;border-radius:8px;overflow:hidden;box-sizing:border-box}
+#bmap-viewport{position:absolute;inset:0;overflow:hidden;touch-action:none}
+#bmap-svg{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-select:none}
+#bmap-svg text{font-family:Georgia,"Times New Roman",serif;pointer-events:none}
+.bmap-controls{position:absolute;right:10px;top:10px;z-index:5;display:flex;gap:6px}
+.bmap-controls button{width:38px;height:36px;background:#111;color:#ead9bc;border:1px solid #735e40;border-radius:6px;font:22px Georgia,serif;cursor:pointer}
+.bmap-info{margin-top:8px;padding:9px 12px;border:1px solid #6c5a3e;border-radius:6px;background:#111;color:#ead9bc;text-align:center;font:16px Georgia,serif}
+.bmap-places{position:absolute;inset:0;z-index:8;background:rgba(7,7,7,.97);padding:54px 12px 12px;box-sizing:border-box;overflow-y:auto;color:#ead9bc;font:15px Georgia,serif;cursor:pointer}
+.bmap-count{margin-bottom:8px;text-align:center;color:#e1bd70}
+.bmap-place{padding:9px 8px;border-bottom:1px solid #403426}
+.bmap-place.current{background:#321416;border-radius:6px;color:#fff}
+/* v1.16: dva řádky po šesti stejně velkých tlačítkách */
+#touch-panel .touch-row{grid-template-columns:repeat(6,1fr)!important;gap:6px!important;margin:0 0 6px!important}
+#touch-panel .touch-row:last-child{margin-bottom:0!important}
+#touch-panel .touch-btn{height:64px!important;min-height:0!important;width:100%!important;padding:4px!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box}
+#touch-panel .touch-btn img{width:auto!important;height:auto!important;max-width:86%!important;max-height:46px!important;object-fit:contain}
+#touch-panel .touch-btn.menu{font-size:25px}
+/* v1.17: bez ohraničených kolonek, ikony přímo na pozadí */
+#touch-panel .touch-btn{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+#touch-panel .touch-btn:active{filter:brightness(1.4)!important;transform:none!important}
+#touch-panel .touch-btn.menu{color:#ead7b8}
+/* v1.18: šipky v pravém dolním rohu obrazu, přepínání od sebe / k sobě */
+#scene-wrap{position:relative}
+#dirToggle{position:absolute;right:8px;top:8px;z-index:6;width:40px;height:40px;border:2px solid #735e40;border-radius:8px;background:rgba(17,16,14,.85);color:#ead7b8;font:20px Georgia,serif;cursor:pointer}
+#dpad{position:absolute;right:10px;bottom:10px;z-index:6}
+#dpad.together{display:grid;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px);gap:4px}
+#dpad.apart{display:flex;gap:12px}
+#dpad.together [data-cmd="j"]{grid-column:2;grid-row:1}
+#dpad.together [data-cmd="z"]{grid-column:1;grid-row:2}
+#dpad.together [data-cmd="v"]{grid-column:3;grid-row:2}
+#dpad.together [data-cmd="s"]{grid-column:2;grid-row:3}
+.dir-btn{width:50px;height:50px;padding:0;border:0;background:rgba(17,16,14,.7);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.dir-btn img{width:100%;height:100%;object-fit:contain}
+#touch-panel .touch-row.r1{grid-template-columns:repeat(2,64px)!important;justify-content:center!important}
+/* v1.19: nadpisy v bublinách zpět (bez křížku) */
+#sheetSub{font-size:20px!important;font-weight:700;color:#e7d2b1!important;letter-spacing:.06em;text-align:center;margin:0 0 10px!important;font-family:Georgia,serif}
+#sheetSub:empty{display:none}
+/* v1.20: mapa v podobě Skinhead Story (nadpis, křížek, seznam s NYNÍ) */
+#sheet:has(#bmap-wrap) #closeMenu{display:none!important}
+.bmap-head{position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;margin:0 0 12px}
+.bmap-head h2{margin:0;color:#c83b3b;font:700 30px Georgia,"Times New Roman",serif;letter-spacing:2px;text-align:center}
+.bmap-x{position:absolute;right:0;top:0;width:52px;height:52px;background:#111;color:#ead9bc;border:1px solid #735e40;border-radius:8px;font:24px Georgia,serif;cursor:pointer}
+#bmap-wrap{height:min(60dvh,520px)!important}
+.bmap-controls button{display:flex;align-items:center;justify-content:center;padding:0}
+.bmap-icon svg{width:20px;height:20px;display:block;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bmap-list{position:absolute;inset:0;z-index:8;background:#0a0a0a;padding:12px;box-sizing:border-box;overflow-y:auto;display:none}
+.bmap-list-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;color:#e1bd70;font:700 16px Georgia,serif}
+.bmap-back{background:#111;color:#ead9bc;border:2px solid #735e40;border-radius:6px;padding:8px 10px;font:700 14px Georgia,serif;letter-spacing:.5px;cursor:pointer;white-space:nowrap}
+.bmap-row{display:flex;align-items:center;gap:12px;padding:10px 8px;border-bottom:1px solid #403426;color:#ead9bc;font:17px Georgia,serif}
+.bmap-num{flex:0 0 34px;width:34px;height:34px;border:2px solid #e1bd70;border-radius:50%;text-align:center;line-height:30px;box-sizing:border-box;font:700 16px Georgia,serif;color:#f1dfbf}
+.bmap-row.current{background:#321416;border-radius:6px;color:#fff}
+.bmap-row.current .bmap-num{background:#e32727;border-color:#ff4b4b;color:#fff}
+.bmap-now{margin-left:auto;color:#f0a0a0;font:15px Georgia,serif}
+.bmap-info{margin-top:10px;padding:14px 12px;border:1px solid #6c5a3e;border-radius:6px;background:#111;color:#ead9bc;text-align:center;font:20px Georgia,serif}
+.bmap-info b{color:#e33a3a;font-weight:400}
+/* v1.22: směry zpět dole, tři řady po čtyřech */
+#touch-panel .touch-row{grid-template-columns:repeat(4,1fr)!important}
+#touch-panel .touch-row.r1{grid-template-columns:repeat(4,1fr)!important;justify-content:stretch!important}
+/* v1.23: tlačítko celé obrazovky vpravo nahoře nad obrazem */
+#fsBtn{position:absolute;right:6px;top:6px;z-index:6;width:30px;height:30px;border-radius:6px!important;padding:0;border:2px solid #735e40;border-radius:8px;background:rgba(17,16,14,.85);display:flex;align-items:center;justify-content:center;cursor:pointer}
+#fsBtn svg{width:16px;height:16px;display:block;stroke:#ead7b8;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* v1.24: spodní ikony znovu v rámečku, světlejší a menší */
+#touch-panel .touch-row{gap:5px!important;margin:0 0 5px!important}
+#touch-panel .touch-btn{height:50px!important;border:1px solid rgba(117,88,60,.45)!important;background:rgba(24,22,19,.5)!important;box-shadow:none!important;border-radius:8px!important;padding:2px!important}
+#touch-panel .touch-btn img{max-height:34px!important;max-width:84%!important}
+#touch-panel .touch-btn.menu{font-size:22px}
+/* v1.28: tenký rámeček a ztmavené okraje místo zaoblení */
+#scene-wrap{border-radius:0;overflow:hidden;border:1px solid #5b513f;box-sizing:border-box}
+#scene,#scene-image{border-radius:0}
+#scene-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;box-shadow:inset 0 0 28px rgba(0,0,0,.8)}
+/* v1.29: černé pozadí všude mimo obraz, obraz bez rámečků */
+html,body,#game-container{background:#000!important}
+#scene-wrap{background:#000!important;border:0!important;padding:0!important;position:relative;z-index:0;box-shadow:0 0 0 100vmax #000!important}
+#scene-wrap::after{display:none!important}
+#scene,#scene-image{border-radius:0!important}
+#game-panels{position:relative;z-index:1;background:#000!important;border:0!important;box-shadow:none!important}
+#output{background:#000!important;border-left:0!important;border-right:0!important;box-shadow:none!important}
+#touch-panel{background:#000!important;border-top:0!important;box-shadow:none!important;position:relative;z-index:2}
+#touch-panel .touch-btn{background:rgba(0,0,0,.75)!important}
+#game-footer{position:relative;z-index:2}
+/* v1.30: oddělovač místností 5 px nahoře i dole */
+#output .separator{margin:5px 0!important}
+/* v1.31: nadpis mapy sjednocen s ostatními okénky */
+.bmap-head h2{color:#e7d2b1!important;font:700 20px Georgia,"Times New Roman",serif!important;letter-spacing:.06em!important}
+/* v1.32: seznam objevených míst jako ve Vietnamské misi (počet 12 px, názvy 16 px) */
+.bmap-list-top{font:700 12px Georgia,serif!important;color:#d9b66b!important;margin-bottom:8px!important}
+.bmap-row{font:16px Georgia,serif!important}
+/* v1.33: titulní obrazovka */
+#titleScreen{position:fixed;left:0;right:0;top:0;bottom:0;z-index:30;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4vh 10px 10px;box-sizing:border-box;overflow:hidden}
+#titleLogo{width:min(94vw,560px);height:auto;display:block}
+.title-buttons{display:flex;gap:14px;justify-content:center;align-items:flex-end}
+.title-buttons button{background:none;border:0;padding:0;cursor:pointer;width:min(42vw,200px)}
+.title-buttons img{width:100%;height:auto;display:block}
+/* v1.35: přepínání CZ / ENG vpravo nahoře na titulní obrazovce */
+#titleScreen{position:fixed}
+#langSwitch{position:absolute;right:10px;top:10px;z-index:2;display:flex;gap:8px}
+#langSwitch button{background:none;border:0;padding:0;cursor:pointer;opacity:.5;width:58px}
+#langSwitch button.active{opacity:1}
+#langSwitch img{width:100%;height:auto;display:block}
+/* v1.36: logo a tlačítka pod sebou ve středu, menší; menší vlajky */
+#titleScreen{justify-content:center!important;padding:0 10px!important;gap:18px!important}
+#titleLogo{width:min(72vw,300px)!important}
+.title-buttons{flex-direction:column!important;align-items:center!important;gap:12px!important}
+.title-buttons button{width:min(46vw,180px)!important}
+#langSwitch button{width:40px!important}
+/* v1.37: větší logo, menší tlačítka na titulu */
+#titleLogo{width:min(90vw,380px)!important}
+.title-buttons button{width:min(36vw,140px)!important}
+/* v1.39: tlačítka PŘÍBĚH a START HRY ještě menší */
+.title-buttons button{width:min(28vw,108px)!important}
+/* v1.40: obě verze loga stejně velké (anglické logo srovnáno na stejné plátno 900x365) */
+#titleLogo{width:min(90vw,380px)!important;height:auto!important}
+/* v1.41: jedno logo pro obě verze (anglické, světlejší a opravené) */
+/* v1.42: heslo jde zadat z nabídky POUŽÍT (po nalezení tetování v místnosti 12) */
+/* v1.43: místnost 4 – před výbuchem jiný obrázek (room-04-pred), po výbuchu room-04 */
+/* v1.44: místnost 10 – po předání motorovky jiný obrázek (room-10-po) */
+/* v1.45: místnost 16 – po předání mejkapu jiný obrázek (room-16-po) */
+/* v1.46: místnost 20 – po vzetí občanek jiný obrázek (room-20-po) */
+/* v1.47: volba Zadat heslo je vždy v POUŽÍT u počítače; bez nalezeného tetování hláška, že heslo neznáš */
+/* v1.48: nápověda (POM) vypíše návod na dohrání */
+/* v1.49: POM otevře okno s návodem na dohrání */
+/* v1.50: okno NÁVOD NA HRU ve stejném stylu jako ostatní nabídky (nadpis, čára, body v barvě nadpisů) */
+/* v1.51: velký nadpis NÁPOVĚDA, pod ním podnadpis Návod na hru */
+/* v1.52: seznam objevených místností v mapě menší (text 13px, kolečka 26px) */
+.bmap-row{font:13px Georgia,serif!important;gap:10px!important;padding:5px 6px!important}
+.bmap-num{flex:0 0 26px!important;width:26px!important;height:26px!important;line-height:22px!important;font:700 12px Georgia,serif!important}
+.bmap-now{font:11px Georgia,serif!important}
+/* v1.53: návod v nápovědě už v kroku 12 neprozrazuje heslo */
+/* v1.54: okno nápovědy bez velkého nadpisu a vždy od začátku nahoře */
+/* v1.55: volba Heslo odstraněna z PROZKOUMAT (heslo se zadává přes POUŽÍT); návod upraven */
+/* v1.56: návod opraven (kondom se používá sám, disketa jen musí být v inventáři; název motorovka) */
+/* v1.57: nabídky jako čtvercová tlačítka (ikona nahoře, název pod ní), předměty v inventáři s červenou značkou INV v rohu */
+#options{grid-template-columns:1fr 1fr!important;gap:10px!important}
+#options .option{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;aspect-ratio:1/1;width:100%;min-height:0!important;margin:0!important;padding:8px!important;text-align:center!important;position:relative;overflow:hidden}
+#options .option img{width:52%!important;height:auto!important;max-height:58%;object-fit:contain}
+#options .option span{font-size:16px;line-height:1.15}
+#options .option .inv-badge{position:absolute;top:0;left:0;width:48px;height:48px;overflow:hidden;pointer-events:none;z-index:2}
+#options .option .inv-badge span{position:absolute;left:-16px;top:9px;width:66px;text-align:center;transform:rotate(-45deg);background:#e32727;color:#fff;font:700 10px Arial,sans-serif;letter-spacing:.08em;padding:2px 0;box-shadow:0 1px 3px #000}
+/* v1.58: tlačítka PŘÍBĚH a START HRY mají pevný poměr stran, takže při přepnutí jazyka se titulka nehýbe */
+.title-buttons button{aspect-ratio:420/300!important;height:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important}
+.title-buttons button img{width:100%!important;height:100%!important;object-fit:contain!important;display:block}
+/* v1.59: PŘÍBĚH jako tři stránky (osobní údaje, úvod, ovládání podle tlačítek), CZ i ENG; po třetí stránce se okno zavře */
+/* v1.60: příběh – jedna sloupec (ne mřížka) */
+/* v1.61: oprava slova špuntu v osobních údajích */
+/* v1.62: text stránky 2 příběhu podle nové verze (CZ i ENG) */
+/* v1.63: z třetí stránky příběhu odstraněn odstavec o ovládání */
+/* v1.64: rok v patičce 2026 */
+/* v1.65: titulní tlačítka = jedna deska + text přes ni; CZ a ENG text se jen přepíná, obrázek se nemění (bez blikání) */
+.title-buttons button.tb{aspect-ratio:auto!important;display:block!important;height:auto!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;position:relative!important}
+.title-buttons button.tb .tb-plate{display:block!important;width:100%!important;height:auto!important;position:static!important}
+.title-buttons button.tb .tb-lbl{position:absolute!important;left:50%!important;top:80%!important;transform:translate(-50%,-50%)!important;width:80%!important;height:25%!important;object-fit:contain!important;display:block!important}
+.title-buttons button.tb .lbl-eng{display:none!important}
+html[data-lang="eng"] .title-buttons button.tb .lbl-cz{display:none!important}
+html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
+/* v1.66: patička v angličtině (Visit our homepage) */
+</style>
+</head>
+<body>
+<div id="titleScreen">
+<img id="titleLogo" src="assets/title/logo.png" alt="Brutal Story">
+
+<div class="title-buttons">
+<button type="button" id="titlePribeh" class="tb"><img class="tb-plate" src="assets/title/plate-pribeh.png" alt=""><img class="tb-lbl lbl-eng" src="assets/en/title/lbl-en-story.png" alt="Story"></button>
+<button type="button" id="titleStart" class="tb"><img class="tb-plate" src="assets/title/plate-start.png" alt=""><img class="tb-lbl lbl-eng" src="assets/en/title/lbl-en-start.png" alt="Start game"></button>
+</div>
+</div>
+<div id="game-container">
+<div id="scene-wrap"><div id="scene"><div aria-hidden="true" class="ambient-fx"><i></i><b></b><em></em></div><img alt="Room illustration" id="scene-image" src="assets/rooms/room-01.webp"/></div>
+<button id="fsBtn" type="button" aria-label="Full screen"></button>
+</div>
+<div id="game-panels"><div aria-live="polite" id="output"></div></div>
+<div id="touch-panel">
+<div class="touch-row r1">
+<button class="touch-btn ic-only" data-cmd="s" aria-label="North"><img src="assets/en/buttons/north.png" alt=""></button>
+<button class="touch-btn ic-only" data-cmd="j" aria-label="South"><img src="assets/en/buttons/south.png" alt=""></button>
+<button class="touch-btn ic-only" data-cmd="v" aria-label="East"><img src="assets/en/buttons/east.png" alt=""></button>
+<button class="touch-btn ic-only" data-cmd="z" aria-label="West"><img src="assets/en/buttons/west.png" alt=""></button>
+</div>
+<div class="touch-row r2">
+<button class="touch-btn ic" data-menu="PRO"><img src="assets/en/buttons/examine.png" alt=""><span>EXAMINE</span></button>
+<button class="touch-btn ic" data-menu="POL"><img src="assets/en/buttons/give.png" alt=""><span>GIVE</span></button>
+<button class="touch-btn ic" data-menu="POU"><img src="assets/en/buttons/use.png" alt=""><span>USE</span></button>
+<button class="touch-btn ic" data-sit="1"><img src="assets/en/buttons/situation.png" alt=""><span>SITUATION</span></button>
+</div>
+<div class="touch-row r3">
+<button class="touch-btn ic" data-inv="1"><img src="assets/en/buttons/inventory.png" alt=""><span>INV</span></button>
+<button class="touch-btn ic" data-help="1"><img src="assets/en/buttons/hint.png" alt=""><span>HINT</span></button>
+<button class="touch-btn ic" data-map="1"><img src="assets/en/buttons/map.png" alt=""><span>MAP</span></button>
+<button class="touch-btn menu" id="endBtn">☰</button>
+</div>
+</div>
+<div id="popup">
+<div id="sheet">
+<div id="sheetSub"></div>
+<div id="options"></div>
+<button id="closeMenu" type="button">✕ Close menu</button>
+</div>
+</div>
+<footer id="game-footer">
+<span>© 2026</span>
+<span id="footerLink" data-cz="Visit our homepage" data-eng="Visit our homepage">Visit our homepage</span>
+<a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
+<span class="footer-version">ver. 1.66</span>
+</footer>
+</div>
+<script>
+(function() {
+    const EMBEDDED_ASSETS = {"assets/actions/dej.svg":"assets/actions/dej.svg","assets/actions/inspect.svg":"assets/actions/inspect.svg","assets/actions/inv.svg":"assets/actions/inv.svg","assets/actions/j.svg":"assets/actions/j.svg","assets/actions/kon.svg":"assets/actions/kon.svg","assets/actions/pou.svg":"assets/actions/pou.svg","assets/actions/pro.svg":"assets/actions/pro.svg","assets/actions/s.svg":"assets/actions/s.svg","assets/actions/sit.svg":"assets/actions/sit.svg","assets/actions/slo.svg":"assets/actions/slo.svg","assets/actions/v.svg":"assets/actions/v.svg","assets/actions/z.svg":"assets/actions/z.svg","assets/characters/baba.webp":"assets/characters/baba.webp","assets/characters/bezdomovec.webp":"assets/characters/bezdomovec.webp","assets/characters/divcina.webp":"assets/characters/divcina.webp","assets/characters/divka.webp":"assets/characters/divka.webp","assets/characters/fredy.webp":"assets/characters/fredy.webp","assets/characters/kamil.webp":"assets/characters/kamil.webp","assets/characters/opice.webp":"assets/characters/opice.webp","assets/characters/pobuda1.webp":"assets/characters/pobuda1.webp","assets/characters/pumpar.webp":"assets/characters/pumpar.webp","assets/characters/vratny.webp":"assets/characters/vratny.webp","assets/items/disketa-virus.webp":"assets/items/disketa-virus.webp","assets/items/disketa.webp":"assets/items/disketa.webp","assets/items/kondom.webp":"assets/items/kondom.webp","assets/items/lahvicka.webp":"assets/items/lahvicka.webp","assets/items/mejkap.webp":"assets/items/mejkap.webp","assets/items/motorovka.webp":"assets/items/motorovka.webp","assets/items/obcanka.webp":"assets/items/obcanka.webp","assets/items/pandulak.webp":"assets/items/pandulak.webp","assets/items/penize.webp":"assets/items/penize.webp","assets/items/pervul.webp":"assets/items/pervul.webp","assets/items/ponozka.webp":"assets/items/ponozka.webp","assets/items/sadra.webp":"assets/items/sadra.webp","assets/rooms/room-01.webp":"assets/rooms/room-01.webp","assets/rooms/room-02.webp":"assets/rooms/room-02.webp","assets/rooms/room-03.webp":"assets/rooms/room-03.webp","assets/rooms/room-04.webp":"assets/rooms/room-04.webp","assets/rooms/room-05.webp":"assets/rooms/room-05.webp","assets/rooms/room-06.webp":"assets/rooms/room-06.webp","assets/rooms/room-07.webp":"assets/rooms/room-07.webp","assets/rooms/room-08.webp":"assets/rooms/room-08.webp","assets/rooms/room-09.webp":"assets/rooms/room-09.webp","assets/rooms/room-10.webp":"assets/rooms/room-10.webp","assets/rooms/room-11.webp":"assets/rooms/room-11.webp","assets/rooms/room-12.webp":"assets/rooms/room-12.webp","assets/rooms/room-13.webp":"assets/rooms/room-13.webp","assets/rooms/room-14.webp":"assets/rooms/room-14.webp","assets/rooms/room-15.webp":"assets/rooms/room-15.webp","assets/rooms/room-16.webp":"assets/rooms/room-16.webp","assets/rooms/room-17.webp":"assets/rooms/room-17.webp","assets/rooms/room-18.webp":"assets/rooms/room-18.webp","assets/rooms/room-19.webp":"assets/rooms/room-19.webp","assets/rooms/room-20.webp":"assets/rooms/room-20.webp","assets/rooms/room-21.webp":"assets/rooms/room-21.webp","assets/rooms/room-22.webp":"assets/rooms/room-22.webp","assets/rooms/room-23.webp":"assets/rooms/room-23.webp","assets/rooms/room-24.webp":"assets/rooms/room-24.webp","assets/rooms/room-25.webp":"assets/rooms/room-25.webp","assets/rooms/room-26.webp":"assets/rooms/room-26.webp","assets/rooms/room-27.webp":"assets/rooms/room-27.webp","assets/rooms/room-28.webp":"assets/rooms/room-28.webp","assets/actions/pickup-card.svg":"assets/actions/pickup-card.svg","assets/actions/gameover-card.svg":"assets/actions/gameover-card.svg","assets/actions/event-card.svg":"assets/actions/event-card.svg","assets/actions/use-card.svg":"assets/actions/use-card.svg","assets/actions/use.svg":"assets/actions/use.svg","assets/actions/pickup.svg":"assets/actions/pickup.svg","assets/actions/inspect-card.svg":"assets/actions/inspect-card.svg","assets/actions/help.svg":"assets/actions/help.svg","assets/actions/event.svg":"assets/actions/event.svg","assets/actions/gameover.svg":"assets/actions/gameover.svg","img/prozkoumat/01_POPLENICE.webp":"assets/embedded/embedded-001.webp","img/prozkoumat/02_POBUDOVE.webp":"assets/embedded/embedded-002.webp","img/prozkoumat/03_NEMOCNICE.webp":"assets/embedded/embedded-003.webp","img/prozkoumat/04_OKNA_NEMOCNICE.webp":"assets/embedded/embedded-004.webp","img/prozkoumat/05_LIDE_PRED_NEMOCNICI.webp":"assets/embedded/embedded-005.webp","img/prozkoumat/06_BEZDOMOVEC.webp":"assets/embedded/embedded-006.webp","img/prozkoumat/08_KRYCHLE.webp":"assets/embedded/embedded-007.webp","img/prozkoumat/13_BENZINOVA_PUMPA.webp":"assets/embedded/embedded-008.webp","img/prozkoumat/14_PUMPARE_EMIL.webp":"assets/embedded/embedded-009.webp","img/prozkoumat/15_CIGARETA.webp":"assets/embedded/embedded-010.webp","img/prozkoumat/16_ZX_SOFT.webp":"assets/embedded/embedded-011.webp","img/prozkoumat/17_VRATNY.webp":"assets/embedded/embedded-012.webp","img/prozkoumat/18_DIVKA_U_ZDI.webp":"assets/embedded/embedded-013.webp","img/prozkoumat/19_BUDOVA_USTAV.webp":"assets/embedded/embedded-014.webp","img/prozkoumat/19_DAV.webp":"assets/embedded/embedded-015.webp","img/prozkoumat/20_MRTVOLY.webp":"assets/embedded/embedded-016.webp","img/prozkoumat/21_CHLAPECEK.webp":"assets/embedded/embedded-017.webp","img/prozkoumat/22_FREDY_KRUEGER.webp":"assets/embedded/embedded-018.webp","img/prozkoumat/23_MLADIK.webp":"assets/embedded/embedded-019.webp","img/prozkoumat/24_ZOO.webp":"assets/embedded/embedded-020.webp","img/prozkoumat/25_BABA_ZOO.webp":"assets/embedded/embedded-021.webp","img/prozkoumat/26_BROKOVNICE.webp":"assets/embedded/embedded-022.webp","img/prozkoumat/27_PAVILON_OPIC.webp":"assets/embedded/embedded-023.webp","img/prozkoumat/28_UCHYLACI.webp":"assets/embedded/embedded-024.webp","img/prozkoumat/29_PARCik.webp":"assets/embedded/embedded-025.webp","img/prozkoumat/30_PAN_V_KABATU.webp":"assets/embedded/embedded-026.webp","img/prozkoumat/31_HRISTE.webp":"assets/embedded/embedded-027.webp","img/prozkoumat/32_VERSIKY.webp":"assets/embedded/embedded-028.webp","img/prozkoumat/33_SKOLKA.webp":"assets/embedded/embedded-029.webp","img/prozkoumat/34_CHLAPECEK.webp":"assets/embedded/embedded-030.webp","img/prozkoumat/35_MOTOROVA_PILA.webp":"assets/embedded/embedded-031.webp","img/prozkoumat/36_DOUPE_KAMIL.webp":"assets/embedded/embedded-032.webp","img/prozkoumat/38_KANCELAR_KAN.webp":"assets/embedded/embedded-033.webp","img/prozkoumat/39_DIVCINA.webp":"assets/embedded/embedded-034.webp","img/prozkoumat/40_ZAVOJ.webp":"assets/embedded/embedded-035.webp","img/prozkoumat/41_ELEKTRONICKE_ZBOZI.webp":"assets/embedded/embedded-036.webp","img/prozkoumat/42_ELEKTRONKY.webp":"assets/embedded/embedded-037.webp","img/prozkoumat/43_PC_086ZX.webp":"assets/embedded/embedded-038.webp","img/prozkoumat/44_AMALKA.webp":"assets/embedded/embedded-039.webp","img/prozkoumat/45_LECEBNA.webp":"assets/embedded/embedded-040.webp","img/prozkoumat/46_POSLANCI.webp":"assets/embedded/embedded-041.webp","img/prozkoumat/47_ZILETKA.webp":"assets/embedded/embedded-042.webp","img/prozkoumat/48_AUTOMAT.webp":"assets/embedded/embedded-043.webp","img/prozkoumat/49_WC.webp":"assets/embedded/embedded-044.webp","img/prozkoumat/50_PISOARY.webp":"assets/embedded/embedded-045.webp","img/prozkoumat/51_SLOUPY.webp":"assets/embedded/embedded-046.webp","img/prozkoumat/52_ROZCESTI.webp":"assets/embedded/embedded-047.webp","img/prozkoumat/53_HRBITUVEK.webp":"assets/embedded/embedded-048.webp","img/prozkoumat/54_MARNICE.webp":"assets/embedded/embedded-049.webp","img/prozkoumat/55_HROBNIK_EDA.webp":"assets/embedded/embedded-050.webp","img/prozkoumat/57_DOKTOR_MORTAL.webp":"assets/embedded/embedded-051.webp","img/prozkoumat/58_MRTVOLKY.webp":"assets/embedded/embedded-052.webp","img/prozkoumat/59_PITEVNA.webp":"assets/embedded/embedded-053.webp","img/prozkoumat/60_NEBOZTICI.webp":"assets/embedded/embedded-054.webp","img/prozkoumat/61_UKAZATELE.webp":"assets/embedded/embedded-055.webp","img/prozkoumat/64_ZX_SOFT.webp":"assets/embedded/embedded-056.webp"};
+    function assetUrl(path){ if(EMBEDDED_ASSETS[path]) return EMBEDDED_ASSETS[path]; if(path && path.endsWith(".webp")){const png=path.slice(0,-5)+".png";if(EMBEDDED_ASSETS[png])return EMBEDDED_ASSETS[png];} return path; }
+    const out = document.getElementById('output');
+
+    let Q = 1, A = 1, B = 3;
+    let dead = false, win = false;
+    let waitingFor = null;
+
+    let P = false, P1 = false, P3 = false, M2 = false, L = false, J = false,
+        S = false, D1 = false, D2 = false, K = false, O = false, R = false,
+        M1 = false, F = false, V = false, EX = false, M3 = false, G2 = false,
+        J2 = false, L2 = false, C = false, C2 = false, HE = false, M5 = false, H = false,
+        K2 = false;
+
+    const roomTitles = {1:"Trash can",2:"Hospital NEMÁŠANCI",3:"Homeless man Fanda",4:"Gas station",5:"ZX-soft",6:"ZX-soft office",7:"Juvenile institute",8:"Cube",9:"Fredy Krueger",10:"ZOO entrance",11:"Monkey pavilion",12:"Little park",13:"Playground",14:"Kindergarten",15:"Junkie den",16:"Girl with a veil",17:"Electronics stall",18:"Amálka",19:"Crowd",20:"Anti-alcohol clinic",21:"Boy with a razor",22:"ZX-soft arcade machine",23:"Gents WC",24:"Pillars",25:"Crossroads",26:"Little cemetery",27:"Morgue",28:"Autopsy room"};
+    const itemAssets = {P:"ponozka",P1:"pervul",M2:"mejkap",L:"lahvicka",J:"penize",S:"sadra",D1:"disketa",D2:"disketa-virus",K:"kondom",O:"obcanka",R:"pandulak",M1:"motorovka"};
+    const itemLabels = {ponozka:"Sock",pervul:"Speed",mejkap:"Makeup",lahvicka:"Little bottle",penize:"5 CZK",sadra:"Plaster cast",disketa:"Floppy disk", "disketa-virus":"Floppy disk with virus",kondom:"Condom",obcanka:"ID card",pandulak:"Rag doll",motorovka:"Chainsaw"};
+    function renderScene(){
+        const img=document.getElementById('scene-image');
+        const q=String(Q).padStart(2,'0');
+        img.alt='Room illustration '+q;
+        img.style.display='block';
+        img.onerror=()=>{img.alt='Room illustration '+q+' could not be loaded';};
+        img.src=assetUrl(Q===4&&!EX?'assets/rooms/room-04-pred.webp':(Q===10&&G2?'assets/rooms/room-10-po.webp':(Q===16&&M3?'assets/rooms/room-16-po.webp':(Q===20&&V?'assets/rooms/room-20-po.webp':'assets/rooms/room-'+q+'.webp'))));
+    }
+    function syncInventory(){}
+
+    function t(msg, cls, noHl) {
+        const d = document.createElement('div');
+        d.className = 'line sys-msg ' + (cls || '');
+        d.innerHTML = noHl ? msg : hl(msg);
+        out.appendChild(d);
+        out.scrollTop = out.scrollHeight;
+    }
+    function sep() { t("<div class='separator'></div>", '', true); }
+    function br() { t(''); }
+    function norm(s) { return s.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+
+    function getHighlightWords() {
+        const map = {
+            1: ['trash can', 'bums'],
+            2: ['hospital', 'windows'],
+            3: ['homeless man'],
+            4: ['gas station', 'attendant', 'cigarette'],
+            5: ['ZX-soft', 'doorman'],
+            6: ['office', 'PC 086ZX', 'password'],
+            7: ['building', 'corpses'],
+            8: ['cube'],
+            9: ['Fredy Krueger', 'young man'],
+            10: ['ZOO', 'hag', 'shotgun'],
+            11: ['monkey pavilion', 'perverts'],
+            12: ['little park', 'man'],
+            13: ['playground', 'rhymes'],
+            14: ['kindergarten', 'little boy', 'chainsaw'],
+            15: ['den', 'Kamil'],
+            16: ['girl', 'veil'],
+            17: ['goods', 'tubes'],
+            18: ['girl', 'Amálka'],
+            19: ['crowd', 'sex'],
+            20: ['clinic', 'deputies'],
+            21: ['little boy', 'razor blade'],
+            22: ['machine', 'ZX-soft'],
+            23: ['WC', 'urinals'],
+            24: ['pillars'],
+            25: ['crossroads', 'signposts'],
+            26: ['cemetery', 'gravedigger Eda'],
+            27: ['morgue', 'corpses', 'Doctor Mortal'],
+            28: ['autopsy room', 'dead']
+        };
+        return map[Q] || [];
+    }
+
+    function hl(txt) {
+        const words = getHighlightWords();
+        if (!words.length) return txt;
+        let result = txt;
+        words.forEach(w => {
+            const regex = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+            result = result.replace(regex, '<span class="highlight">$&</span>');
+        });
+        return result;
+    }
+
+    function showRoom() {
+        markVisited();
+        renderScene();
+        syncInventory();
+        sep();
+        if (Q === 1) {
+            t("Worms crawling through the trash cans stink to high heaven. Of course a few bums are patiently queuing here for this scarce commodity.");
+        } else if (Q === 2) {
+            t("You walk past the well-known hospital #NEMÁŠANCI. Smoke is suspiciously coming out of the windows and a few people are jumping from them onto the pavement. Probably a fire drill.");
+        } else if (Q === 3) {
+            t("A rotten homeless man is staring at you stupidly. You should probably show him what you do with gawkers like that... and give him a good whack.");
+        } else if (Q === 4) {
+            if (EX) {
+                t("A beautiful moonscape with a huge crater in the middle. Some careless attendant was smoking on the job again.");
+            } else {
+                t("Gas station. Attendant Emil is smoking a cigarette of the brand -CANCER-. Oops! Now the glowing ash has fallen off his cigarette. BOOM! BANG! A massive explosion has left you completely deafened. Emil probably won't be smoking any more.");
+                EX = true;
+            }
+        } else if (Q === 5) {
+            t("The main building of ZX-soft. It is guarded by a scowling doorman in his underpants. ZX-soft will probably go bankrupt soon, when it cannot even afford clothes for its employees.");
+        } else if (Q === 6) {
+            t("You're in the office! They have an outdated PC 086ZX here. You've surely seen one like that in the museum of old salamis.");
+        } else if (Q === 7) {
+            t("A graffiti-covered building. Blue corpses are already lying in front of it. A few flies have already pitched their tents and tepees here.");
+        } else if (Q === 8) {
+            t("There is some kind of cube, about something by something. It looks like furniture that someone got as a holiday bonus from a cheap labour camp.");
+        } else if (Q === 9) {
+            t("Fredy Krueger is right here shaving some young man who is screaming for no reason.");
+        } else if (Q === 10) {
+            if (G2) {
+                t("A lonely shack guards the entrance to the ZOO, where you belong after all.");
+            } else {
+                t("ZOO. A repulsive old hag with a smoking shotgun welcomes you. One more step, you cursed scoundrel, and you'll be a few kilos lighter!!");
+            }
+        } else if (Q === 11) {
+            t("Monkey pavilion. In the cage, orangutans, baboons, chimpanzees, dimwits, idiots and hairy perverts are romping about merrily.");
+        } else if (Q === 12) {
+            t("Little park. A man in a long coat stands here. Every now and then he darts out at some unsuspecting person and flashes his coat open.");
+        } else if (Q === 13) {
+            t("A children's playground for our smallest. The ground is covered with lovely rhymes by our leading poets.");
+        } else if (Q === 14) {
+            t("Kindergarten. The floor and walls are spattered with blood. One little boy is playing lumberjack, and the tree is his teacher, tied to a stake.");
+        } else if (Q === 15) {
+            t("A junkie's den. A stoned Kamil is lying around here. He sniffs various cleaning products, looking for the one with the best bleaching effect.");
+        } else if (Q === 16) {
+            if (M3) {
+                t("Nothing here, nothing at all. Still, something is here anyway. Silence. There is air, earth, sunshine and you.");
+            } else {
+                t("A demented, grinning girl stands here. She stares sadly at her grey veil. She really tried so hard! Only ....(censored!) can help here.");
+            }
+        } else if (Q === 17) {
+            t("An electronics stall. A figure with yellowish skin scurries around, offering the latest kind of tubes made in Hong-Fong.");
+        } else if (Q === 18) {
+            t("A girl of easy virtue leans against the wall. She would look good if she didn't have burnt rubber dissolved by the chemical formula H2SO4 where her face should be");
+        } else if (Q === 19) {
+            t("Crowds of filthy figures are jostling each other on the scorching asphalt. Could that be group sex??");
+        } else if (Q === 20) {
+            if (V) {
+                t("Anti-alcohol clinic. Two leather-clad lads are lying here, and as you can see, someone has probably stolen their ID cards.");
+            } else {
+                t("Anti-alcohol clinic. Two deputies for the ZP party (Party of Misunderstood Alcoholics) are fighting here for the right to sniff the rum stain on the floor.");
+            }
+        } else if (Q === 21) {
+            t("A little boy is playing with a razor blade here. It is astonishing how many litres of blood such a small boy has in his body. Well, now he doesn't have quite so much of it.");
+        } else if (Q === 22) {
+            t("The glowing screen of the arcade machine hypnotises you. After all, it is a machine from ZX-soft. Their game is supposedly AWESOME!!");
+        } else if (Q === 23) {
+            t("Public WC - Gents. Your hawk-like eye has spotted the urinals. All of them are occupied by various thugs peeing next to the bowl.");
+        } else if (Q === 24) {
+            t("BANG! That was a hit! Your face has now taken the shape of an amputated limb. Those pillars are dense!");
+        } else if (Q === 25) {
+            t("A picturesque crossroads, if only the lunatic hanging from the signposts, nailed up with clamps, weren't here. Could that be Baby Jesus?");
+        } else if (Q === 26) {
+            t("The local little cemetery. Gravedigger Eda is dreamily watching the romantic little graves of small children and their run-over mums in the glow of the setting sun.");
+        } else if (Q === 27) {
+            t("Morgue. Little corpses are warming themselves in a puddle of liquid nitrogen. Doctor Mortal is running around trying to destroy the last signs of life in the dead.");
+        } else if (Q === 28) {
+            t("Autopsy room. The pale faces of the dead are winking at you sympathetically.");
+        } else {
+            t("Unknown room...");
+        }
+
+        let dirs = [];
+        if (canMove('s')) dirs.push('north');
+        if (canMove('j')) dirs.push('south');
+        if (canMove('v')) dirs.push('east');
+        if (canMove('z')) dirs.push('west');
+        t("<span style='color:var(--text-dim);font-size:0.85rem;font-style:italic;'>You can go: " + (dirs.length ? dirs.join(', ') : 'nowhere') + "</span>", '', true);
+    }
+
+    function canMove(dir) {
+        let nA = A, nB = B;
+        if (dir === 's') nB++;
+        else if (dir === 'j') nB--;
+        else if (dir === 'v') nA++;
+        else if (dir === 'z') nA--;
+        return getNewQ(nA, nB) !== -1;
+    }
+
+    function move(dir) {
+        let nA = A, nB = B;
+        if (dir === 's') nB++;
+        else if (dir === 'j') nB--;
+        else if (dir === 'v') nA++;
+        else if (dir === 'z') nA--;
+        let newQ = getNewQ(nA, nB);
+        if (newQ === -1) {
+            if (Q === 19 && nA === 0 && nB === 0 && !C) { t("The crowd won't just let you through!"); return false; }
+            if (Q === 10 && nA === 1 && nB === 5 && !G2) {
+                t("BANG!! BOOM!! The old hag fired her shotgun. Now you weigh a few kilos more. You have to admit you can't go on carrying that much extra weight.");
+                dead = true; return false;
+            }
+            if (Q === 5 && nA === 2 && nB === 5 && !F) { t("Hey, where do you think you're going, buddy! Show me your papers first!"); return false; }
+            t("No way you're going there, not even by mistake!"); return false;
+        }
+        visitedEdges.add(Math.min(Q, newQ) + ':' + Math.max(Q, newQ));
+        A = nA; B = nB; Q = newQ;
+        return true;
+    }
+
+    function getNewQ(nA, nB) {
+        if (nA === 1 && nB === 3 && Q === 2) return 1;
+        if ((nA === 2 && nB === 3 && Q === 1) || (nA === 2 && nB === 3 && Q === 3) || (nA === 2 && nB === 3 && Q === 16)) return 2;
+        if ((nA === 2 && nB === 2 && Q === 2) || (nA === 2 && nB === 2 && Q === 17)) return 16;
+        if ((nA === 1 && nB === 2 && Q === 16) || (nA === 1 && nB === 2 && Q === 18) || (nA === 1 && nB === 2 && Q === 21)) return 17;
+        if ((nA === 1 && nB === 1 && Q === 17) || (nA === 1 && nB === 1 && Q === 22)) return 21;
+        if ((nA === 2 && nB === 1 && Q === 21) || (nA === 2 && nB === 1 && Q === 23) || (nA === 2 && nB === 1 && Q === 24)) return 22;
+        if (nA === 2 && nB === 0 && Q === 22) return 23;
+        if ((nA === 3 && nB === 1 && Q === 22) || (nA === 3 && nB === 1 && Q === 25)) return 24;
+        if ((nA === 4 && nB === 1 && Q === 24) || (nA === 4 && nB === 1 && Q === 26) || (nA === 4 && nB === 1 && Q === 27)) return 25;
+        if (nA === 4 && nB === 0 && Q === 25) return 26;
+        if ((nA === 4 && nB === 2 && Q === 25) || (nA === 4 && nB === 2 && Q === 28)) return 27;
+        if (nA === 3 && nB === 2 && Q === 27) return 28;
+        if ((Q === 19 && nA === 0 && nB === 2) || (nA === 0 && nB === 2 && Q === 17)) return 18;
+        if ((nA === 0 && nB === 1 && Q === 20) || (nA === 0 && nB === 1 && Q === 18)) return 19;
+        if (nA === 0 && nB === 0 && Q === 19 && C) return 20;
+        if ((nA === 3 && nB === 3 && Q === 2) || (nA === 3 && nB === 3 && Q === 13) || (nA === 3 && nB === 3 && Q === 4)) return 3;
+        if ((nA === 4 && nB === 3 && Q === 3) || (nA === 4 && nB === 3 && Q === 14) || (nA === 4 && nB === 3 && Q === 15)) return 13;
+        if (nA === 4 && nB === 4 && Q === 13) return 14;
+        if (nA === 5 && nB === 3 && Q === 13) return 15;
+        if ((nA === 3 && nB === 4 && Q === 7) || (nA === 3 && nB === 4 && Q === 5) || (nA === 3 && nB === 4 && Q === 3)) return 4;
+        if ((nA === 3 && nB === 5 && Q === 8) || (nA === 3 && nB === 5 && Q === 4)) return 7;
+        if ((nA === 3 && nB === 6 && Q === 7) || (nA === 3 && nB === 6 && Q === 9)) return 8;
+        if ((nA === 2 && nB === 6 && Q === 10) || (nA === 2 && nB === 6 && Q === 8)) return 9;
+        if ((nA === 1 && nB === 6 && Q === 11) || (nA === 1 && nB === 6 && Q === 9)) return 10;
+        if ((nA === 1 && nB === 5 && Q === 12) || (nA === 1 && nB === 5 && G2 && Q === 10)) return 11;
+        if (nA === 0 && nB === 5 && Q === 11) return 12;
+        if ((nA === 2 && nB === 4 && Q === 4) || (nA === 2 && nB === 4 && Q === 6)) return 5;
+        if (nA === 2 && nB === 5 && F && Q === 5) return 6;
+        return -1;
+    }
+
+    function gameOver() {
+        dead = true;
+        sep();
+        t("GAME OVER", '', true);
+        t("(To start a new game, reload the page)", '', true);
+    }
+
+    function parse(raw) {
+        if (dead || win) return;
+        const cmdLine = raw.trim();
+        if (!cmdLine) return;
+        let A$ = norm(cmdLine);
+
+        if (waitingFor === 'heslo') {
+            if (A$ === 'FUCKER') { t("O.K. You may insert the floppy disk."); HE = true; waitingFor = null; }
+            else { t("Wrong password!"); waitingFor = null; }
+            return;
+        }
+
+        if (A$ === 'S' || A$ === 'SEV') { if (move('s')) showRoom(); else if (dead) gameOver(); return; }
+        if (A$ === 'J' || A$ === 'JIH') { if (move('j')) showRoom(); else if (dead) gameOver(); return; }
+        if (A$ === 'V' || A$ === 'VYC' || A$ === 'VÝC') { if (move('v')) showRoom(); else if (dead) gameOver(); return; }
+        if (A$ === 'Z' || A$ === 'ZAP') { if (move('z')) showRoom(); else if (dead) gameOver(); return; }
+
+        if (A$ === 'KON') { gameOver(); return; }
+        if (A$ === 'SIT') { showRoom(); return; }
+        if (A$ === 'INV') { inventory(); return; }
+        if (A$ === 'SLO') { help(); return; }
+
+        // Speciální příkazy pro kancl
+        if (A$ === 'ZADAT HESLO' && Q === 6 && !HE) {
+            if (H) { t("You remembered the password from the tattoo and entered it: FUCKER. O.K. You may insert the floppy disk."); HE = true; }
+            else { t("You don't know the password. You don't know what you should enter."); }
+            return;
+        }
+        if ((A$ === 'POU PC' || A$ === 'PRO HES') && Q === 6) {
+            t("Wow! The computer still works, you were surprised. You switched it on at once. #ENTER PASSWORD PLEASE' flashed on the monitor.");
+            waitingFor = 'heslo'; return;
+        }
+
+        if (A$ === 'PRO POP' && Q === 1) {
+            if (P3) { t("The trash can is already empty."); }
+            else {
+                t("'Hey dude, get in line, dude!' boomed a dubious figure of darker complexion. You had no time for arguments, so you tried a new shaver of the brand -CRAB- on the bums. Since nobody objected any more, you took some strangely smelling socks of indeterminate shape from the trash can.");
+                P = true; P3 = true;
+            }
+            return;
+        }
+        if (A$ === 'PRO POB' && Q === 1) { t("As soon as you got close enough to one of them, you threw your breakfast onto his clothes."); return; }
+
+        if (A$ === 'PRO NEM' && Q === 2) { t("The famous hospital #NEMÁŠANCI, where fire drills include jumping out of the windows."); return; }
+        if (A$ === 'PRO OKN' && Q === 2) { t("Smoke is coming out of the windows and people are jumping from them onto the pavement. Probably a drill."); return; }
+
+        if (A$ === 'PRO BEZ' && Q === 3) { t("The well-known road drunk Fanda Blesk. When they took the papers for his double-silenced pram, he couldn't take it and had a mental breakdown."); return; }
+
+        if (A$ === 'PRO BEN' && Q === 4) { t("An ordinary gas station, but after the explosion it's quite peaceful here now."); return; }
+        if (A$ === 'PRO PUM' && Q === 4) { t("Emil, the attendant who lit a cigarette right by the pump. Now he is a lump of charcoal."); return; }
+        if (A$ === 'PRO CIG' && Q === 4) { t("The brand -CANCER-. The last thing Emil saw was the glowing ash."); return; }
+
+        if ((A$ === 'PRO ZX' || A$ === 'PRO ZXS') && Q === 5) { t("ZX-soft – once famous, today barely holding together."); return; }
+        if (A$ === 'PRO VRA' && Q === 5) { t("A regular customer at the institute for the mentally ill. He will soon receive an award for the 1000th customer."); return; }
+
+        if ((A$ === 'PRO KAN' && Q === 6)) { t("The ZX-soft office – a ham, not a computer."); return; }
+        if ((A$ === 'PRO PC' || A$ === 'PRO PC0' || A$ === 'PRO PC ') && Q === 6) { t("PC 086ZX – a museum piece. But it still works!"); return; }
+
+        if (A$ === 'PRO BUD' && Q === 7) { t("-Juvenile delinquent institute- Those corpses will probably be the supervisors."); return; }
+        if (A$ === 'PRO MRT' && Q === 7) { t("Blue corpses lying around here. They are probably waiting for a snack."); return; }
+
+        if (A$ === 'PRO KRY' && Q === 8) { t("Drop a coin and a rag doll comes out! (Maybe...)"); return; }
+
+        if (A$ === 'PRO FRE' && Q === 9) { t("You want a shave too, why not! And your cone-head is already being planed."); return; }
+        if (A$ === 'PRO MLA' && Q === 9) { t("Poor young man, now he has a few extra scars on his head."); return; }
+
+        if (A$ === 'PRO ZOO' && Q === 10) { t("ZOO – here you were welcomed by an old hag with a shotgun."); return; }
+        if (A$ === 'PRO BAB' && Q === 10) { t("A well-known fan of 3D shooters, especially of big BOOMs. It marked her for life, and now she only sleeps with a shotgun under her pillow."); return; }
+        if (A$ === 'PRO BRO' && Q === 10) { t("An old shotgun that gave you quite a workout."); return; }
+
+        if (A$ === 'PRO PAV' && Q === 11) { t("Monkey pavilion full of apes – orangutans, baboons, chimpanzees... and hairy perverts."); return; }
+        if (A$ === 'PRO UCH' && Q === 11) { t("They are all around you."); return; }
+
+        if (A$ === 'PRO PAR' && Q === 12) { t("The local little park, where the man in the long coat shows off his hairy chest."); return; }
+        if (A$ === 'PRO PAN' && Q === 12) {
+            t("HUH!, he jumped out at you. #Look at me' and bared his hairy chest. There is a tattoo on it:#FUCKER'. 'Hey!', you growled, 'I know you, you're from ZX-soft, aren't you?' and you kicked him where it hurts. (hint: the FUCKER tattoo is the password)"); H = true;
+            return;
+        }
+
+        if (A$ === 'PRO HRI' && Q === 13) { t("Children's playground full of bloody little rhymes."); return; }
+        if (A$ === 'PRO VER' && Q === 13) {
+            t("A young man was fiddling with a knife, sharp as a razor, and he stabbed it between his ribs. Now he's headed for the autopsy.");
+            return;
+        }
+
+        if (A$ === 'PRO SKO' && Q === 14) { t("Kindergarten, where the children play at lumberjacks."); return; }
+        if (A$ === 'PRO CHL' && Q === 14) {
+            if (M5) { t("Get lost! You old murderer, said the boy."); }
+            else {
+                t("Go on, mister, try it too. So you don't look stupid, you've messed up the teacher with a chainsaw. 'Well, you're a good one. That saw will come in handy,' said the little boy of unknown origin.");
+                M5 = true; M1 = true;
+            }
+            return;
+        }
+        if (A$ === 'PRO MOT' && Q === 14) {
+            if (M1) { t("A notorious brand - NO-FINGER -. It is bought mainly for small children aged 6-9, because of its high resistance around playful kids."); }
+            else { t("There is no saw here... yet."); }
+            return;
+        }
+
+        if (A$ === 'PRO DOU' && Q === 15) {
+            if (K2) { t("Kamil, drugs, pills, Kamil, drugs.."); }
+            else {
+                t("HUGH!! A used condom. HMM! Doesn't matter. And you took it.");
+                K2 = true; K = true;
+            }
+            return;
+        }
+        if (A$ === 'PRO KAM' && Q === 15) { t("He's sniffing as if his life depended on it. And it does."); return; }
+
+        if (A$ === 'PRO DIV' && Q === 16) { t("Another one who'd like to catch some poor sucker for life. Unfortunately she doesn't have as white a veil as she'd like, you silly cow."); return; }
+        if (A$ === 'PRO ZAV' && Q === 16) { t("A grey, grubby veil that the girl has on her head."); return; }
+
+        if (A$ === 'PRO ZBO' && Q === 17) { t("Assorted electronic junk – mostly second-hand."); return; }
+        if (A$ === 'PRO ELE' && Q === 17) { t("They are labelled: #The best of the tubes. They don't last a mere 5 minutes like the others, but a full 5 minutes and 24 seconds!!!!'"); return; }
+
+        if (A$ === 'PRO DIV' && Q === 18) { t("She is poor girl Amálka, who decided to be independent of her husband Rumcajs, the local robber and thief."); return; }
+        if (A$ === 'PRO AMA' && Q === 18) { t("Amálka – Rumcajs's wife, now standing here by the wall."); return; }
+
+        if (A$ === 'PRO DAV' && Q === 19) { t("Yes!! It's group sex!! Several people are already completely torn up from being dragged across the asphalt."); return; }
+        if (A$ === 'PRO SEX' && Q === 19) { t("Group sex on the scorching asphalt. Isn't it weird??"); return; }
+
+        if (A$ === 'PRO LEC' && Q === 20) { t("Anti-alcohol clinic. Now two leather-clad lads without ID cards are lying here."); return; }
+        if (A$ === 'PRO POS' && Q === 20) { t("Two ZP deputies who wanted to sniff the rum. Now they're constipated."); return; }
+
+        if (A$ === 'PRO CHL' && Q === 21) { t("Well, well, what rosy cheeks you have!"); return; }
+        if (A$ === 'PRO ZIL' && Q === 21) { t("A sharp razor blade. The little boy handles it skilfully."); return; }
+
+        if (A$ === 'PRO AUT' && Q === 22) {
+            t("You stepped up to the machine intending to try its SUPER BOMB GAME!!!!! You dropped in a metal fifty-crown coin and got ready for the SUPER DARE!. Well, what a party, eh?!! Carnage!! Mega!! A voice from the crowd shouted: BEAT HIM UP! HAJZLA!!!");
+            gameOver(); return;
+        }
+        if ((A$ === 'PRO ZX' || A$ === 'PRO ZXS') && Q === 22) { t("A machine from ZX-soft. Their games are BOMB!"); return; }
+
+        if (A$ === 'PRO WC' && Q === 23) { t("Public WC – Gents. It stinks here to high heaven."); return; }
+        if (A$ === 'PRO PIS' && Q === 23) {
+            if (L2) { t("The thug who grabbed your hand couldn't take it any more and peed on your head. Shampoo probably won't work on that!"); }
+            else {
+                t("HUH! A little bottle! After a minor incident involving your person (one thug grabbed your hand), you managed to take the little bottle.");
+                L = true; L2 = true;
+            }
+            return;
+        }
+
+        if (A$ === 'PRO SLO' && Q === 24) { t("Reinforced concrete pillars. You feel like you've just run face first into one of them."); return; }
+
+        if (A$ === 'PRO ROZ' && Q === 25) { t("A picturesque crossroads. If only the lunatic weren't hanging here."); return; }
+        if (A$ === 'PRO UKA' && Q === 25) { t("A guy nailed up hangs on the signposts. Could that be Baby Jesus?"); return; }
+
+        if ((A$ === 'PRO HRB' || A$ === 'PRO HRO') && Q === 26) { t("The local little cemetery full of little graves."); return; }
+        if ((A$ === 'PRO EDU' || A$ === 'PRO EDA') && Q === 26) {
+            if (J2) { t("You want another one? Well, why not. BANG! That's a hell of a whack!"); }
+            else {
+                t("'What do you want, you pest?' Eda barked at you good-naturedly. Aha! I know now, here are five crowns and a whack for pestering. BANG!");
+                J = true; J2 = true;
+            }
+            return;
+        }
+
+        if (A$ === 'PRO MAR' && Q === 27) { t("Morgue. The little corpses are warming themselves in liquid nitrogen."); return; }
+        if (A$ === 'PRO MRT' && Q === 27) { t("Little corpses in a puddle of liquid nitrogen. Someone might say it's a shower."); return; }
+        if (A$ === 'PRO DOK' && Q === 27) { t("A well-known stitcher and makeup artist for corpses. Right now he wants to give one of the corpses a facelift."); return; }
+
+        if (A$ === 'PRO PIT' && Q === 28) { t("Autopsy room. The pale faces of the dead are winking at you."); return; }
+        if (A$ === 'PRO NEB' && Q === 28) { t("Blink! Blink! Blink! Blink! and another blink! Blink! Blink!....."); return; }
+
+        if (A$ === 'PRO PON' && P) { t("They have spent a long time in various rubbish bins."); return; }
+        if (A$ === 'PRO PER' && P1) { t("Another piece of junk from the company ACID Ltd. with the slogan:#YOU GAPE, WE RUN AWAY!'"); return; }
+        if (A$ === 'PRO MEJ' && M2) { t("A makeup kit that fits in your hand."); return; }
+        if (A$ === 'PRO LAH' && L) { t("It's full of hot, yellow liquid. What is it??"); return; }
+        if (A$ === 'PRO PEN' && J) { t("5 CZK. I see you're literally bathing in that dough!"); return; }
+        if (A$ === 'PRO SAD' && S) { t("Yum! Come on! You don't need to keep examining it that much! Right?"); return; }
+        if (A$ === 'PRO DIS' && D1) { t("That slob slobbered all over it, so you can't even see it under that layer of slime"); return; }
+        if (A$ === 'PRO DIS' && D2) { t("Beware of the RYMA virus, it's very dangerous!!"); return; }
+        if (A$ === 'PRO KON' && K) { t("It seems the one in the junkie's den didn't get a moment's rest."); return; }
+        if (A$ === 'PRO OBC' && O) { t("A horrible photo of some gorilla disfigures this ID card."); return; }
+        if (A$ === 'PRO PAN' && R) { t("A well-known fairy-tale character, POCHCÁNEK (Little Pisser)."); return; }
+        if (A$ === 'PRO MOT' && M1) { t("A notorious brand - NO-FINGER -. It is bought mainly for small children aged 6-9, because of its high resistance around playful kids."); return; }
+
+        if (A$ === 'DEJ PER' && P1 && Q === 16) {
+            t("'Yippee!' squealed the girl, running off to catch some bloke. She didn't even take her makeup with her, so you took it, you little sissy.");
+            M2 = true; P1 = false; M3 = true; return;
+        }
+        if (A$ === 'PRO LID' && Q === 2) { t("This is the shock force of a group called -KAMIKAZE-"); return; }
+        if (A$ === 'PRO DIR') { t("However you look at it, you won't see the end."); return; }
+        if (A$ === 'POU KON' && Q === 18 && K && D1) {
+            t("So you'd like a junkie girl, huh?? Hmmm?! Why not!! And now you're smoking, you rascal! However, in the middle of the action something unexpected happened: the condom, which had already seen a thing or two, couldn't take the pressure and caused a massive explosion. Luckily you were so quick-witted that you instantly pulled out the floppy disk and caught the escaping RYMA virus on it. PHEW! That was close.");
+            D1 = false; K = false; D2 = true; return;
+        }
+        if (A$ === 'POU KON' && Q === 18 && K) {
+            t("Amid the terrible yelling of both participants, something interesting happened: the condom couldn't take the tremendous strain and tore like a plastic bag. So that's it, dude, you're finished! That woman is positive for the RYMA virus. Admit it, as another positive case you can't continue your mission. Sorry about that. (Or maybe not?)");
+            gameOver(); return;
+        }
+        if (A$ === 'DEJ SAD' && S && Q === 19) {
+            t("As soon as you pulled out the plaster cast, someone yanked it out of your hand, and the whole group became interested only in that plaster. Isn't that weird??....It is!!!");
+            S = false; C = true; return;
+        }
+        if (A$ === 'DEJ LAH' && L && Q === 20) {
+            t("As soon as the two of them spotted the yellowish contents of the little bottle, they rushed at it and drank the whole thing down to the last drop. They fell to the floor and got first-class constipation. They're not moving any more. You took their ID cards. They certainly won't do any harm.");
+            L = false; V = true; O = true; return;
+        }
+        if (A$ === 'DEJ PAN' && R && Q === 3) {
+            t("'I'm not alone any more, thanks,' he mumbled and shoved a slobbery floppy disk into your hand.");
+            D1 = true; R = false; return;
+        }
+        if (A$ === 'DEJ PON' && P && Q === 15) {
+            t("WOW!! That's power!!, yelled Kamil and immediately tossed it into an empty powder packet. As he sniffed, it totally got him high. You took the powder next to Kamil. It smells great! It's Speed!!");
+            P1 = true; P = false; return;
+        }
+        if (A$ === 'POU PEN' && J && Q === 8) {
+            t("Clink! The coin vanished into the black hole. When waiting got boring, you nudged the cube with your foot and right away out popped a rag doll, ugly, but still a rag doll.");
+            R = true; J = false; return;
+        }
+        if (A$ === 'DEJ OBC' && O && Q === 5) {
+            t("Pardon me, Mr Deputy, I didn't know it was you. That's fine, you crawler, you replied kindly and turned him into a doormat.");
+            F = true; O = false; return;
+        }
+        if (A$ === 'DEJ MOT' && M1 && Q === 10) {
+            t("She's beautiful - and big!, said the hag and disappeared into her hut to carve little hearts for the children.");
+            G2 = true; M1 = false; return;
+        }
+        if (A$ === 'DEJ MEJ' && M2 && Q === 27) {
+            t("Thanks, bro, here's some spare plaster for filling the holes in your head. I see you've got one of those holes too.");
+            S = true; M2 = false; return;
+        }
+        if (A$ === 'POU DIS' && D2 && HE && Q === 6) {
+            sep();
+            t("CONGRATULATIONS!!", '', true);
+            t("^^^^^^^^^^^^^", '', true);
+            br();
+            t("Just so you know, you've just finished the main text of the game. I hope it wasn't boring, and that you had at least a bit of fun.");
+            t("Right now I'll reveal the password for the third and final part of the game.");
+            t("The password is - FUCKER");
+            win = true; return;
+        }
+
+        t("Huh??");
+        syncInventory();
+    }
+
+    function inventory() {
+        br();
+        let items = [];
+        if (P) items.push("a sock");
+        if (P1) items.push("some Speed");
+        if (M2) items.push("some makeup");
+        if (L) items.push("a little bottle");
+        if (J) items.push("some cash");
+        if (S) items.push("a plaster cast");
+        if (D1) items.push("a floppy disk");
+        if (D2) items.push("a floppy disk with a virus");
+        if (K) items.push("a used condom");
+        if (O) items.push("an ID card");
+        if (R) items.push("a rag doll");
+        if (M1) items.push("a chainsaw");
+        t("You're lugging around: " + (items.length ? items.join(', ') : 'a hole in your head'));
+        br();
+    }
+
+    const HELP_STEPS = [
+          "1. On the street (room 1) examine the trash can and take the sock.",
+          "2. At the kindergarten (room 14) examine the little boy. You will get the chainsaw.",
+          "3. In the den (room 15) give Kamil the sock (you will get Speed) and examine the den (condom).",
+          "4. Give the Speed to the girl with the veil (room 16). You will get makeup.",
+          "5. In the morgue (room 27) give Doctor Mortal the makeup. You will get the plaster cast.",
+          "6. In the crowd (room 19) give the plaster cast. The crowd disperses.",
+          "7. In the toilets (room 23) examine the urinals and take the little bottle. In the clinic (room 20) give it to the lads lying there. You will take their ID cards.",
+          "8. At the ZX-soft doorman (room 5) give the ID card. You will get into the office (room 6).",
+          "9. At the cemetery (room 26) examine gravedigger Eda. You will get 5 CZK.",
+          "10. At the cube (room 8) use the 5 CZK. You will get the rag doll.",
+          "11. Give the rag doll to the homeless man (room 3). You will get the floppy disk.",
+          "12. Give the chainsaw to the hag at the ZOO (room 10), otherwise she shoots you on the way through. In the park (room 12) examine the man with the tattoo on his chest.",
+          "13. Use the condom on the girl by the wall (room 18). You must carry the floppy disk, which then gets infected with the RYMA virus.",
+          "14. In the office (room 6) open USE and choose Enter password. Then, in USE, choose the floppy disk with the virus. The game ends in victory."
+    ];
+    function help() {
+        br();
+        t("HINT – how to finish the game", '', true);
+        HELP_STEPS.forEach(x => t(x, '', true));
+        br();
+    }
+
+    // Dotykové nabídky: stejný princip vysouvací ikonové nabídky jako ve Vietnamské misi.
+    const roomObjects={
+      1:[['Trash can','POP','img/prozkoumat/01_POPLENICE.webp'],['Bums','POB','img/prozkoumat/02_POBUDOVE.webp']],
+      2:[['Hospital','NEM','img/prozkoumat/03_NEMOCNICE.webp'],['Windows','OKN','img/prozkoumat/04_OKNA_NEMOCNICE.webp'],['People','LID','img/prozkoumat/05_LIDE_PRED_NEMOCNICI.webp']],
+      3:[['Homeless man','BEZ','img/prozkoumat/06_BEZDOMOVEC.webp']],
+      4:[['Gas station','BEN','img/prozkoumat/13_BENZINOVA_PUMPA.webp'],['Attendant Emil','PUM','img/prozkoumat/14_PUMPARE_EMIL.webp'],['Cigarette','CIG','img/prozkoumat/15_CIGARETA.webp']],
+      5:[['ZX-soft','ZX','img/prozkoumat/16_ZX_SOFT.webp'],['Doorman','VRA','img/prozkoumat/17_VRATNY.webp']],
+      6:[['Office','KAN','img/prozkoumat/38_KANCELAR_KAN.webp'],['Computer','PC','img/prozkoumat/43_PC_086ZX.webp']],
+      7:[['Building','BUD','img/prozkoumat/19_BUDOVA_USTAV.webp'],['Corpses','MRT','img/prozkoumat/20_MRTVOLY.webp']],
+      8:[['Cube','KRY','img/prozkoumat/08_KRYCHLE.webp']],
+      9:[['Fredy Krueger','FRE','img/prozkoumat/22_FREDY_KRUEGER.webp'],['Young man','MLA','img/prozkoumat/23_MLADIK.webp']],
+      10:[['ZOO','ZOO','img/prozkoumat/24_ZOO.webp'],['Hag','BAB','img/prozkoumat/25_BABA_ZOO.webp'],['Shotgun','BRO','img/prozkoumat/26_BROKOVNICE.webp']],
+      11:[['Monkey pavilion','PAV','img/prozkoumat/27_PAVILON_OPIC.webp'],['Perverts','UCH','img/prozkoumat/28_UCHYLACI.webp']],
+      12:[['Little park','PAR','img/prozkoumat/29_PARCik.webp'],['Gentleman','PAN','img/prozkoumat/30_PAN_V_KABATU.webp']],
+      13:[['Playground','HRI','img/prozkoumat/31_HRISTE.webp'],['Rhymes','VER','img/prozkoumat/32_VERSIKY.webp']],
+      14:[['Kindergarten','SKO','img/prozkoumat/33_SKOLKA.webp'],['Little boy','CHL','img/prozkoumat/34_CHLAPECEK.webp'],['Chainsaw','MOT','img/prozkoumat/35_MOTOROVA_PILA.webp']],
+      15:[['Den','DOU','img/prozkoumat/36_DOUPE_KAMIL.webp'],['Kamil','KAM','img/prozkoumat/36_DOUPE_KAMIL.webp']],
+      16:[['Girl','DIV','img/prozkoumat/39_DIVCINA.webp'],['Veil','ZAV','img/prozkoumat/40_ZAVOJ.webp']],
+      17:[['Goods','ZBO','img/prozkoumat/41_ELEKTRONICKE_ZBOZI.webp'],['Tubes','ELE','img/prozkoumat/42_ELEKTRONKY.webp']],
+      18:[['Girl','DIV','img/prozkoumat/18_DIVKA_U_ZDI.webp'],['Amálka','AMA','img/prozkoumat/44_AMALKA.webp']],
+      19:[['Crowd','DAV','img/prozkoumat/19_DAV.webp'],['Sex','SEX','img/prozkoumat/19_DAV.webp']],
+      20:[['Clinic','LEC','img/prozkoumat/45_LECEBNA.webp'],['Deputies','POS','img/prozkoumat/46_POSLANCI.webp']],
+      21:[['Little boy','CHL','img/prozkoumat/21_CHLAPECEK.webp'],['Razor blade','ZIL','img/prozkoumat/47_ZILETKA.webp']],
+      22:[['Machine','AUT','img/prozkoumat/48_AUTOMAT.webp'],['ZX-soft','ZX','img/prozkoumat/64_ZX_SOFT.webp']],
+      23:[['WC','WC','img/prozkoumat/49_WC.webp'],['Urinals','PIS','img/prozkoumat/50_PISOARY.webp']],
+      24:[['Pillars','SLO','img/prozkoumat/51_SLOUPY.webp']],
+      25:[['Crossroads','ROZ','img/prozkoumat/52_ROZCESTI.webp'],['Signposts','UKA','img/prozkoumat/61_UKAZATELE.webp']],
+      26:[['Cemetery','HRB','img/prozkoumat/53_HRBITUVEK.webp'],['Gravedigger Eda','EDA','img/prozkoumat/55_HROBNIK_EDA.webp']],
+      27:[['Morgue','MAR','img/prozkoumat/54_MARNICE.webp'],['Little corpses','MRT','img/prozkoumat/58_MRTVOLKY.webp'],['Doctor Mortal','DOK','img/prozkoumat/57_DOKTOR_MORTAL.webp']],
+      28:[['Autopsy room','PIT','img/prozkoumat/59_PITEVNA.webp'],['The dead','NEB','img/prozkoumat/60_NEBOZTICI.webp']]
+    };
+    const itemRows=[
+      ['P','Sock','PON'],['P1','Speed','PER'],['M2','Makeup','MEJ'],['L','Little bottle','LAH'],['J','5 CZK','PEN'],['S','Plaster cast','SAD'],['D1','Floppy disk','DIS'],['D2','Floppy disk with virus','DIS'],['K','Condom','KON'],['O','ID card','OBC'],['R','Rag doll','PAN'],['M1','Chainsaw','MOT']
+    ];
+    const itemImgs={P:'ponozka',P1:'pervul',M2:'mejkap',L:'lahvicka',J:'penize',S:'sadra',D1:'disketa',D2:'disketa-virus',K:'kondom',O:'obcanka',R:'pandulak',M1:'motorovka'};
+    const popup=document.getElementById('popup'), optionBox=document.getElementById('options'), subBox=document.getElementById('sheetSub');
+    function closeTouchMenu(){document.getElementById('closeMenu').style.display='';popup.style.display='none';optionBox.innerHTML='';optionBox.style.display='';subBox.textContent='';}
+    function runTouch(cmd){parse(cmd);syncInventory();}
+    function openTouchMenu(rows,title){subBox.textContent=title||'';optionBox.innerHTML='';optionBox.style.display='';rows.forEach(row=>{const b=document.createElement('button');b.type='button';b.className='option'+(row.disabled?' disabled':'');if(row.img){const im=document.createElement('img');im.src=assetUrl(row.img);im.alt='';b.appendChild(im);}if(row.inv){const bd=document.createElement('div');bd.className='inv-badge';bd.innerHTML='<span>INV</span>';b.appendChild(bd);}const tx=document.createElement('span');tx.textContent=row.label;b.appendChild(tx);if(!row.disabled)b.addEventListener('click',()=>{closeTouchMenu();row.run();});optionBox.appendChild(b);});popup.style.display='flex';}
+    function itemRowsNow(){return itemRows.filter(x=>({P,P1,M2,L,J,S,D1,D2,K,O,R,M1})[x[0]]);}
+    function showRoomMenu(){const rows=(roomObjects[Q]||[]).map(x=>({label:x[0],img:x[2],run:()=>runTouch('PRO '+x[1])}));openTouchMenu(rows.length?rows:[{label:'Nothing to examine here',img:'assets/actions/inspect.svg',disabled:true}],'EXAMINE');}
+    function showInventoryMenu(){const rows=itemRowsNow().map(x=>({label:x[1],img:'assets/items/'+itemImgs[x[0]]+'.webp',inv:true,run:()=>runTouch('PRO '+x[2])}));openTouchMenu(rows.length?rows:[{label:'Your inventory is empty',img:'assets/actions/inv.svg',disabled:true}],'INVENTORY');}
+    function showItemActionMenu(action){const rows=itemRowsNow().map(x=>({label:x[1],img:'assets/items/'+itemImgs[x[0]]+'.webp',inv:true,run:()=>runTouch(action+' '+x[2])}));if(action==='POU'&&Q===6&&!HE)rows.unshift({label:'Enter password',img:'assets/actions/pou.svg',run:()=>runTouch('ZADAT HESLO')});openTouchMenu(rows.length?rows:[{label:'You have no item',img:'assets/actions/inv.svg',disabled:true}],action==='DEJ'?'GIVE':'USE');}
+    // ---- MAPA (podle Vietnamské mise): navštívené místnosti a cesty mezi nimi ----
+    const visitedRooms = {}, visitedEdges = new Set();
+    function markVisited(){ if(!visitedRooms[Q]) visitedRooms[Q] = {x: A, y: B}; }
+    const ICON_CENTER = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/><circle cx="12" cy="12" r="1.5"/></svg>';
+    const ICON_LIST = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="3" height="3" rx=".3"/><path d="M10 6h10M10 12h10M10 18h10"/><rect x="3.5" y="10.5" width="3" height="3" rx=".3"/><rect x="3.5" y="16.5" width="3" height="3" rx=".3"/></svg>';
+    function showMap(){
+        const GAP = 170, PAD = 150, MIN_X = 0, MAX_X = 5, MIN_Y = 0, MAX_Y = 6, MIN_S = 0.35, MAX_S = 2.2;
+        const W = (MAX_X - MIN_X) * GAP + PAD * 2, H = (MAX_Y - MIN_Y) * GAP + PAD * 2;
+        const ns = 'http://www.w3.org/2000/svg';
+        const ids = Object.keys(visitedRooms).map(Number);
+        const pos = id => ({x: PAD + (visitedRooms[id].x - MIN_X) * GAP, y: PAD + (visitedRooms[id].y - MIN_Y) * GAP});
+        const name = id => roomTitles[id] || ('Room ' + id);
+        const dirs = [{dx: 0, dy: 1}, {dx: 0, dy: -1}, {dx: 1, dy: 0}, {dx: -1, dy: 0}];
+        const svg = document.createElementNS(ns, 'svg');
+        svg.id = 'bmap-svg';
+        svg.setAttribute('width', W); svg.setAttribute('height', H);
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.style.width = W + 'px'; svg.style.height = H + 'px';
+        const add = (tag, attrs) => { const e = document.createElementNS(ns, tag); Object.keys(attrs).forEach(k => e.setAttribute(k, attrs[k])); svg.appendChild(e); return e; };
+        add('rect', {width: W, height: H, fill: '#070707'});
+        visitedEdges.forEach(key => {
+            const [a, b] = key.split(':').map(Number), p = pos(a), q = pos(b);
+            add('line', {x1: p.x, y1: p.y, x2: q.x, y2: q.y, stroke: '#d9b66b', 'stroke-width': 8, 'stroke-linecap': 'round'});
+        });
+        // Zlatý zářez = známý východ z aktuální místnosti do dosud neobjevené místnosti.
+        dirs.forEach(d => {
+            const nq = getNewQ(A + d.dx, B + d.dy);
+            if (nq === -1 || visitedRooms[nq]) return;
+            const p = pos(Q);
+            add('line', {x1: p.x + d.dx * 34, y1: p.y + d.dy * 34, x2: p.x + d.dx * 62, y2: p.y + d.dy * 62, stroke: '#d9b66b', 'stroke-width': 7, 'stroke-linecap': 'round'});
+        });
+        ids.forEach(id => {
+            const p = pos(id), cur = id === Q;
+            const c = add('circle', {cx: p.x, cy: p.y, r: cur ? 29 : 23, fill: cur ? '#e32727' : '#17150f', stroke: cur ? '#ff4b4b' : '#e1bd70', 'stroke-width': cur ? 7 : 5});
+            if (cur) c.setAttribute('data-cur', '1');
+            const t = add('text', {x: p.x, y: p.y + 7, 'text-anchor': 'middle', 'font-size': 20, fill: '#ead9bc'});
+            t.textContent = id;
+        });
+
+        // Hlavička s nadpisem a křížkem (jako v Skinhead Story)
+        const head = document.createElement('div'); head.className = 'bmap-head';
+        const title = document.createElement('h2'); title.textContent = 'GAME MAP';
+        const xb = document.createElement('button'); xb.type = 'button'; xb.className = 'bmap-x'; xb.textContent = '✕'; xb.setAttribute('aria-label', 'Close map');
+        xb.onclick = closeTouchMenu;
+        head.append(title, xb);
+
+        const wrap = document.createElement('div'); wrap.id = 'bmap-wrap';
+        const vp = document.createElement('div'); vp.id = 'bmap-viewport';
+        vp.appendChild(svg); wrap.appendChild(vp);
+        const controls = document.createElement('div'); controls.className = 'bmap-controls';
+        const mk = (txt, title) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.title = title; return b; };
+        const minus = mk('−', 'Zoom out'), plus = mk('+', 'Zoom in');
+        const center = document.createElement('button'); center.type = 'button'; center.title = 'Center on current room'; center.className = 'bmap-icon'; center.innerHTML = ICON_CENTER;
+        const listBtn = document.createElement('button'); listBtn.type = 'button'; listBtn.title = 'Discovered places'; listBtn.className = 'bmap-icon'; listBtn.innerHTML = ICON_LIST;
+        controls.append(minus, plus, center, listBtn);
+        wrap.appendChild(controls);
+
+        // Seznam objevených míst (jako v Skinhead Story)
+        const list = document.createElement('div'); list.className = 'bmap-list';
+        const top = document.createElement('div'); top.className = 'bmap-list-top';
+        const cnt = document.createElement('span'); cnt.textContent = 'Discovered rooms: ' + ids.length;
+        const back = document.createElement('button'); back.type = 'button'; back.className = 'bmap-back'; back.textContent = 'BACK TO MAP';
+        top.append(cnt, back);
+        list.appendChild(top);
+        ids.slice().sort((a, b) => a - b).forEach(id => {
+            const row = document.createElement('div'); row.className = 'bmap-row' + (id === Q ? ' current' : '');
+            const num = document.createElement('span'); num.className = 'bmap-num'; num.textContent = String(id).padStart(2, '0');
+            const nm = document.createElement('span'); nm.textContent = name(id);
+            row.append(num, nm);
+            if (id === Q) { const now = document.createElement('span'); now.className = 'bmap-now'; now.textContent = 'NOW'; row.appendChild(now); }
+            list.appendChild(row);
+        });
+        wrap.appendChild(list);
+        listBtn.onclick = e => { e.stopPropagation(); vp.style.display = 'none'; controls.style.display = 'none'; list.style.display = 'block'; };
+        back.onclick = e => { e.stopPropagation(); list.style.display = 'none'; vp.style.display = ''; controls.style.display = ''; };
+
+        const info = document.createElement('div'); info.className = 'bmap-info';
+        const infoNum = document.createElement('b'); infoNum.textContent = Q;
+        info.append(infoNum, ' – ' + name(Q));
+
+        optionBox.innerHTML = ''; optionBox.style.display = 'block';
+        optionBox.append(head, wrap, info);
+        subBox.textContent = '';
+        popup.style.display = 'flex';
+
+        let scale = MIN_S, ox = 0, oy = 0, drag = null, pinch = null;
+        const pts = new Map();
+        const apply = () => { svg.style.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + scale + ')'; };
+        const zoomAt = (n, cx, cy) => { n = Math.max(MIN_S, Math.min(MAX_S, n)); const k = n / scale; ox = cx - (cx - ox) * k; oy = cy - (cy - oy) * k; scale = n; apply(); };
+        const centerCur = () => { const p = pos(Q); ox = vp.clientWidth / 2 - p.x * scale; oy = vp.clientHeight / 2 - p.y * scale; apply(); };
+        minus.onclick = e => { e.stopPropagation(); zoomAt(scale - 0.1, vp.clientWidth / 2, vp.clientHeight / 2); };
+        plus.onclick = e => { e.stopPropagation(); zoomAt(scale + 0.1, vp.clientWidth / 2, vp.clientHeight / 2); };
+        center.onclick = e => { e.stopPropagation(); centerCur(); };
+        vp.addEventListener('pointerdown', e => {
+            if (e.target.closest('button')) return;
+            try { vp.setPointerCapture(e.pointerId); } catch (_) {}
+            pts.set(e.pointerId, {x: e.clientX, y: e.clientY});
+            if (pts.size === 1) drag = {x: e.clientX, y: e.clientY, ox, oy};
+            else if (pts.size === 2) {
+                const a = [...pts.values()], r = vp.getBoundingClientRect();
+                const mx = (a[0].x + a[1].x) / 2 - r.left, my = (a[0].y + a[1].y) / 2 - r.top;
+                pinch = {d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y), s: scale, sx: (mx - ox) / scale, sy: (my - oy) / scale};
+                drag = null;
+            }
+        });
+        vp.addEventListener('pointermove', e => {
+            if (!pts.has(e.pointerId)) return;
+            pts.set(e.pointerId, {x: e.clientX, y: e.clientY});
+            if (pts.size === 1 && drag) { ox = drag.ox + e.clientX - drag.x; oy = drag.oy + e.clientY - drag.y; apply(); }
+            else if (pts.size === 2 && pinch && pinch.d) {
+                const a = [...pts.values()], r = vp.getBoundingClientRect();
+                const d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+                const mx = (a[0].x + a[1].x) / 2 - r.left, my = (a[0].y + a[1].y) / 2 - r.top;
+                scale = Math.max(MIN_S, Math.min(MAX_S, pinch.s * d / pinch.d));
+                ox = mx - pinch.sx * scale; oy = my - pinch.sy * scale; apply();
+            }
+        });
+        const endPtr = e => {
+            pts.delete(e.pointerId); pinch = null; drag = null;
+            if (pts.size === 1) { const p = [...pts.values()][0]; drag = {x: p.x, y: p.y, ox, oy}; }
+        };
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => vp.addEventListener(ev, endPtr));
+        vp.addEventListener('wheel', e => { e.preventDefault(); const r = vp.getBoundingClientRect(); zoomAt(scale * (e.deltaY < 0 ? 1.1 : 0.9), e.clientX - r.left, e.clientY - r.top); }, {passive: false});
+        centerCur();
+    }
+    function showMoreMenu(){openTouchMenu([{label:'End game',img:'assets/actions/kon.svg',run:()=>runTouch('KON')}],'MENU');}
+    document.querySelectorAll('#touch-panel [data-cmd]').forEach(b=>b.addEventListener('click',()=>runTouch(b.dataset.cmd)));
+    document.querySelectorAll('#dpad [data-cmd]').forEach(b=>b.addEventListener('click',()=>runTouch(b.dataset.cmd)));
+    document.querySelectorAll('#touch-panel [data-menu]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.menu;if(a==='PRO')showRoomMenu();else if(a==='POL')showItemActionMenu('DEJ');else if(a==='POU')showItemActionMenu('POU');}));
+    document.querySelectorAll('#touch-panel [data-sit]').forEach(b=>b.addEventListener('click',()=>runTouch('SIT')));
+    document.querySelectorAll('#touch-panel [data-inv]').forEach(b=>b.addEventListener('click',showInventoryMenu));
+    const STORY = {
+        eng: { title: 'STORY', next: 'Next', close: 'Close', pages: [
+            { rows: [['Name','Ada'],['Surname','Ramboofet'],['Born','19??'],['IQ','toilet-plunger level'],['Residence','Brutalice'],['Hobbies','stealing manhole covers from the sewers'],['Special sign','hole in the head']] },
+            { paras: [
+                'He was a mysterious gamer, but only until he got the game. That game was so "divine" that he neglected sleep and food for it. After long weeks of playing he was finally supposed to finish the game. He no longer knows why he hesitated before defeating the game. Now he only recalls a few unstable stripes on the monitor and the disk being formatted afterwards... Then he collapsed...',
+                'After being hospitalised in the "NEMÁŠ ŠANCI" ("YOU HAVE NO CHANCE") hospital, he went after only the company that published the game. Its name is... ZX-soft.......' ] },
+            { paras: [
+                'And as usual, the avenger will be YOU! Your task is to destroy the cursed company ZX-soft....',
+                'The game is minimally logical, but with a bit of patience you will totally finish it.' ] }
+        ]}
+    };
+    function openStory(){
+        const lang = 'eng';
+        const S = STORY[lang]; let i = 0;
+        document.getElementById('closeMenu').style.display = 'none';
+        subBox.textContent = S.title;
+        const render = () => {
+            optionBox.innerHTML = ''; optionBox.style.display = 'block';
+            const page = S.pages[i];
+            const box = document.createElement('div');
+            box.style.cssText = 'text-align:left;color:#e7d2b1;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.45;padding:4px 6px;min-height:260px;';
+            const hr = document.createElement('div'); hr.style.cssText = 'height:1px;background:#795a40;margin:0 0 12px;'; box.appendChild(hr);
+            (page.rows || []).forEach(([k, v]) => {
+                const r = document.createElement('div'); r.style.cssText = 'display:flex;gap:8px;margin:0 0 8px;';
+                const a = document.createElement('span'); a.style.cssText = 'flex:0 0 42%;color:#d2bea3;'; a.textContent = k + ' :';
+                const b2 = document.createElement('span'); b2.textContent = v;
+                r.appendChild(a); r.appendChild(b2); box.appendChild(r);
+            });
+            (page.paras || []).forEach(x => { const p = document.createElement('p'); p.textContent = x; p.style.margin = '0 0 10px'; box.appendChild(p); });
+            optionBox.appendChild(box);
+            const btn = document.createElement('button'); btn.type = 'button';
+            btn.textContent = i < S.pages.length - 1 ? S.next : S.close;
+            btn.style.cssText = 'width:100%;min-height:48px;margin-top:10px;border:2px solid #55514c;border-radius:9px;background:linear-gradient(#292827,#151515);color:#f0dfc4;font-family:Georgia,serif;font-weight:900;font-size:16px;cursor:pointer;';
+            btn.addEventListener('click', () => { if (i < S.pages.length - 1) { i++; render(); } else { closeTouchMenu(); } });
+            optionBox.appendChild(btn);
+            const pg = document.createElement('div'); pg.textContent = (i + 1) + ' / ' + S.pages.length;
+            pg.style.cssText = 'text-align:center;color:#bda993;font-size:12px;margin-top:8px;'; optionBox.appendChild(pg);
+            document.getElementById('sheet').scrollTop = 0;
+        };
+        render(); popup.style.display = 'flex';
+    }
+    function showHelpMenu(){subBox.textContent='';optionBox.innerHTML='';optionBox.style.display='';const box=document.createElement('div');box.style.cssText='text-align:left;color:#e7d2b1;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.4;padding:4px 6px;';const sub=document.createElement('div');sub.textContent='Walkthrough';sub.style.cssText='text-align:center;font-size:17px;font-weight:700;letter-spacing:.04em;margin:0 0 8px;';box.appendChild(sub);const hr=document.createElement('div');hr.style.cssText='height:1px;background:#795a40;margin:0 0 12px;';box.appendChild(hr);HELP_STEPS.forEach(x=>{const p=document.createElement('p');p.textContent=x;p.style.margin='0 0 9px';box.appendChild(p);});optionBox.appendChild(box);popup.style.display='flex';document.getElementById('sheet').scrollTop=0;}
+    document.querySelectorAll('#touch-panel [data-help]').forEach(b=>b.addEventListener('click',showHelpMenu));
+    document.querySelectorAll('#touch-panel [data-map]').forEach(b=>b.addEventListener('click',()=>showMap()));
+    // Celá obrazovka: tlačítko vpravo nahoře nad obrazem (jako v CHAINIQ)
+    (function(){
+        const btn = document.getElementById('fsBtn'); if (!btn) return;
+        const el = document.documentElement;
+        const can = !!(el.requestFullscreen || el.webkitRequestFullscreen) && !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+        if (!can) { btn.style.display = 'none'; return; }
+        const EXP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+        const COL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>';
+        const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+        const render = () => { btn.innerHTML = isFs() ? COL : EXP; btn.title = isFs() ? 'Exit full screen' : 'Full screen'; };
+        btn.addEventListener('click', () => {
+            let p;
+            if (isFs()) p = (document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen && document.webkitExitFullscreen());
+            else p = (el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen && el.webkitRequestFullscreen());
+            if (p && p.catch) p.catch(() => {});
+        });
+        document.addEventListener('fullscreenchange', render);
+        document.addEventListener('webkitfullscreenchange', render);
+        render();
+    })();
+    // Titulní obrazovka: logo, PŘÍBĚH a START HRY; patička zůstává dole vidět
+    (function(){
+        const ts = document.getElementById('titleScreen'); if (!ts) return;
+        const fit = () => { const f = document.getElementById('game-footer'); ts.style.bottom = (f ? f.getBoundingClientRect().height : 0) + 'px'; };
+        window.addEventListener('resize', fit); fit();
+        document.getElementById('titleStart').addEventListener('click', () => { ts.style.display = 'none'; });
+        document.getElementById('titlePribeh').addEventListener('click', () => openStory());
+    })();
+    document.getElementById('endBtn').addEventListener('click',showMoreMenu);
+    document.getElementById('closeMenu').addEventListener('click',closeTouchMenu);
+    popup.addEventListener('click',e=>{if(e.target===popup)closeTouchMenu();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTouchMenu();});
+
+    showRoom();
+})();
+</script>
+
+
+
+</body>
+</html>
