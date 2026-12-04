@@ -423,7 +423,7 @@ html,body,#game-container{background:#000!important}
 html[data-lang="eng"] .title-buttons button.tb .lbl-cz{display:none!important}
 html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
 /* v1.66: patička v angličtině (Visit our homepage) */
-.act-head{color:#e32727!important;font-weight:700!important;letter-spacing:.02em}.act-gap{height:8px}
+.act-head{color:#e7d2b1!important;font-weight:700!important;letter-spacing:.02em}.act-gap{height:8px}
 #options .option{background:#000!important;border-color:#2a2a2a!important;box-shadow:none!important}
 #options .option img{mix-blend-mode:screen}
 #sheet{background:#000!important;border-color:#2a2a2a!important}
@@ -483,7 +483,7 @@ html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
 <span>© 2026</span>
 <span id="footerLink" data-cz="Visit our homepage" data-eng="Visit our homepage">Visit our homepage</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.91</span>
+<span class="footer-version">ver. 1.92</span>
 </footer>
 </div>
 <script>
@@ -1058,9 +1058,10 @@ html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
     function runTouch(cmd,head){if(head){gap();t('<div class="act-head">&gt; '+head+'</div>','',true);}noHl2=!!head;parse(cmd);noHl2=false;syncInventory();}
     function openTouchMenu(rows,title){subBox.textContent=title||'';optionBox.innerHTML='';optionBox.style.display='';rows.forEach(row=>{const b=document.createElement('button');b.type='button';b.className='option'+(row.disabled?' disabled':'');if(row.img){const im=document.createElement('img');im.src=assetUrl(row.img);im.alt='';b.appendChild(im);}if(row.inv){const bd=document.createElement('div');bd.className='inv-badge';bd.innerHTML='<span>INV</span>';b.appendChild(bd);}const tx=document.createElement('span');tx.textContent=row.label;b.appendChild(tx);if(!row.disabled)b.addEventListener('click',()=>{closeTouchMenu();row.run();});optionBox.appendChild(b);});popup.style.display='flex';}
     function itemRowsNow(){return itemRows.filter(x=>({P,P1,M2,L,J,S,D1,D2,K,O,R,M1})[x[0]]);}
-    function showRoomMenu(){const rows=(roomObjects[Q]||[]).map(x=>({label:x[0],img:x[2],run:()=>runTouch('PRO '+x[1],'EXAMINE '+x[0].toUpperCase())}));openTouchMenu(rows.length?rows:[{label:'Nothing to examine here',img:'assets/actions/empty-x.png',disabled:true}],'EXAMINE');}
-    function showInventoryMenu(){const rows=itemRowsNow().map(x=>({label:x[1],img:'assets/items/'+itemImgs[x[0]]+'.webp',inv:true,run:()=>runTouch('PRO '+x[2],'EXAMINE '+x[1].toUpperCase())}));openTouchMenu(rows.length?rows:[{label:'Your inventory is empty',img:'assets/actions/empty-x.png',disabled:true}],'INVENTORY');}
-    function showItemActionMenu(action){const rows=itemRowsNow().map(x=>({label:x[1],img:'assets/items/'+itemImgs[x[0]]+'.webp',inv:true,run:()=>runTouch(action+' '+x[2],(action==='DEJ'?'GIVE':'USE')+' '+x[1].toUpperCase())}));if(action==='POU'&&Q===6&&!HE)rows.unshift({label:'Enter password',img:'assets/actions/pou.svg',run:()=>runTouch('ZADAT HESLO','ENTER PASSWORD')});openTouchMenu(rows.length?rows:[{label:'You have no item',img:'assets/actions/empty-x.png',disabled:true}],action==='DEJ'?'GIVE':'USE');}
+    const low = s => s.toLowerCase().replace('kč','Kč');
+    function showRoomMenu(){const rows=(roomObjects[Q]||[]).map(x=>({label:x[0],img:x[2],run:()=>runTouch('PRO '+x[1],'Examine '+low(x[0]))}));openTouchMenu(rows.length?rows:[{label:'Nothing to examine here',img:'assets/actions/empty-x.png',disabled:true}],'EXAMINE');}
+    function showInventoryMenu(){const rows=itemRowsNow().map(x=>({label:x[1],img:'assets/items/'+itemImgs[x[0]]+'.webp',inv:true,run:()=>runTouch('PRO '+x[2],'Examine '+low(x[1]))}));openTouchMenu(rows.length?rows:[{label:'Your inventory is empty',img:'assets/actions/empty-x.png',disabled:true}],'INVENTORY');}
+    function showItemActionMenu(action){const rows=itemRowsNow().map(x=>({label:x[1],img:'assets/items/'+itemImgs[x[0]]+'.webp',inv:true,run:()=>runTouch(action+' '+x[2],(action==='DEJ'?'Give':'Use')+' '+low(x[1]))}));if(action==='POU'&&Q===6&&!HE)rows.unshift({label:'Enter password',img:'assets/actions/pou.svg',run:()=>runTouch('ZADAT HESLO','Enter password')});openTouchMenu(rows.length?rows:[{label:'You have no item',img:'assets/actions/empty-x.png',disabled:true}],action==='DEJ'?'GIVE':'USE');}
     // ---- MAPA (podle Vietnamské mise): navštívené místnosti a cesty mezi nimi ----
     const visitedRooms = {}, visitedEdges = new Set();
     function markVisited(){ if(!visitedRooms[Q]) visitedRooms[Q] = {x: A, y: B}; }
