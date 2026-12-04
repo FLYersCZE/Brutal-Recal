@@ -337,6 +337,16 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 #scene-wrap{border-radius:0;overflow:hidden;border:1px solid #5b513f;box-sizing:border-box}
 #scene,#scene-image{border-radius:0}
 #scene-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;box-shadow:inset 0 0 28px rgba(0,0,0,.8)}
+/* v1.29: černé pozadí všude mimo obraz, obraz bez rámečků */
+html,body,#game-container{background:#000!important}
+#scene-wrap{background:#000!important;border:0!important;padding:0!important;position:relative;z-index:0;box-shadow:0 0 0 100vmax #000!important}
+#scene-wrap::after{display:none!important}
+#scene,#scene-image{border-radius:0!important}
+#game-panels{position:relative;z-index:1;background:#000!important;border:0!important;box-shadow:none!important}
+#output{background:#000!important;border-left:0!important;border-right:0!important;box-shadow:none!important}
+#touch-panel{background:#000!important;border-top:0!important;box-shadow:none!important;position:relative;z-index:2}
+#touch-panel .touch-btn{background:rgba(0,0,0,.75)!important}
+#game-footer{position:relative;z-index:2}
 </style>
 </head>
 <body>
@@ -376,7 +386,7 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.28</span>
+<span class="footer-version">ver. 1.29</span>
 </footer>
 </div>
 <script>
