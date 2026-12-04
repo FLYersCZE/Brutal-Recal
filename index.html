@@ -333,9 +333,10 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 #touch-panel .touch-btn{height:50px!important;border:1px solid rgba(117,88,60,.45)!important;background:rgba(24,22,19,.5)!important;box-shadow:none!important;border-radius:8px!important;padding:2px!important}
 #touch-panel .touch-btn img{max-height:34px!important;max-width:84%!important}
 #touch-panel .touch-btn.menu{font-size:22px}
-/* v1.27: zaoblené rohy obrazu místnosti */
-#scene-wrap{border-radius:14px;overflow:hidden}
-#scene,#scene-image{border-radius:14px}
+/* v1.28: tenký rámeček a ztmavené okraje místo zaoblení */
+#scene-wrap{border-radius:0;overflow:hidden;border:1px solid #5b513f;box-sizing:border-box}
+#scene,#scene-image{border-radius:0}
+#scene-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;box-shadow:inset 0 0 28px rgba(0,0,0,.8)}
 </style>
 </head>
 <body>
@@ -375,7 +376,7 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.27</span>
+<span class="footer-version">ver. 1.28</span>
 </footer>
 </div>
 <script>
