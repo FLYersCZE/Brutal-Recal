@@ -243,6 +243,12 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 #game-footer{background:#000!important;border-top:0!important;padding:3px 6px!important;font-size:10px!important;}
 #game-footer a{text-decoration:none!important;}
 #game-footer a.flyers-link{font-size:10px!important;color:#ff453b!important;text-shadow:none!important;}
+
+/* === Ikony na funkčních tlačítkách (v1.07) === */
+#touch-panel .touch-btn.ic-only{display:flex!important;align-items:center;justify-content:center;}
+#touch-panel .touch-btn.ic{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 2px;}
+#touch-panel .touch-btn img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 2px #000);pointer-events:none;}
+#touch-panel .touch-btn.ic span{font-size:10px;line-height:1;letter-spacing:.04em;}
 </style>
 </head>
 <body>
@@ -251,23 +257,23 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 <div id="game-panels"><div aria-live="polite" id="output"></div></div>
 <div id="touch-panel">
 <div class="touch-row moves">
-<button class="touch-btn" data-cmd="s">S</button>
-<button class="touch-btn" data-cmd="j">J</button>
-<button class="touch-btn" data-cmd="v">V</button>
-<button class="touch-btn" data-cmd="z">Z</button>
+<button class="touch-btn ic-only" data-cmd="s" aria-label="Sever"><img src="assets/actions/s.svg" alt=""></button>
+<button class="touch-btn ic-only" data-cmd="j" aria-label="Jih"><img src="assets/actions/j.svg" alt=""></button>
+<button class="touch-btn ic-only" data-cmd="v" aria-label="Východ"><img src="assets/actions/v.svg" alt=""></button>
+<button class="touch-btn ic-only" data-cmd="z" aria-label="Západ"><img src="assets/actions/z.svg" alt=""></button>
 <button class="touch-btn disabled" data-cmd="n" disabled>N</button>
 <button class="touch-btn disabled" data-cmd="d" disabled>D</button>
 </div>
 <div class="touch-row actions">
-<button class="touch-btn" data-menu="PRO">PRO</button>
+<button class="touch-btn ic" data-menu="PRO"><img src="assets/actions/pro.svg" alt=""><span>PRO</span></button>
 <button class="touch-btn disabled" data-menu="VEZ" disabled>VEZ</button>
-<button class="touch-btn" data-menu="POL">POL</button>
-<button class="touch-btn" data-menu="POU">POU</button>
+<button class="touch-btn ic" data-menu="POL"><img src="assets/actions/dej.svg" alt=""><span>POL</span></button>
+<button class="touch-btn ic" data-menu="POU"><img src="assets/actions/pou.svg" alt=""><span>POU</span></button>
 </div>
 <div class="touch-row tools">
-<button class="touch-btn" data-sit="1">SIT</button>
-<button class="touch-btn" data-inv="1">INV</button>
-<button class="touch-btn" data-help="1">POM</button>
+<button class="touch-btn ic" data-sit="1"><img src="assets/actions/sit.svg" alt=""><span>SIT</span></button>
+<button class="touch-btn ic" data-inv="1"><img src="assets/actions/inv.svg" alt=""><span>INV</span></button>
+<button class="touch-btn ic" data-help="1"><img src="assets/actions/help.svg" alt=""><span>POM</span></button>
 <button class="touch-btn menu" id="endBtn">☰</button>
 </div>
 </div>
@@ -282,7 +288,7 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.06</span>
+<span class="footer-version">ver. 1.07</span>
 </footer>
 </div>
 <script>
