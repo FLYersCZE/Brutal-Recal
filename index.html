@@ -387,6 +387,7 @@ html,body,#game-container{background:#000!important}
 /* v1.46: místnost 20 – po vzetí občanek jiný obrázek (room-20-po) */
 /* v1.47: volba Zadat heslo je vždy v POUŽÍT u počítače; bez nalezeného tetování hláška, že heslo neznáš */
 /* v1.48: nápověda (POM) vypíše návod na dohrání */
+/* v1.49: POM otevře okno s návodem na dohrání */
 </style>
 </head>
 <body>
@@ -434,7 +435,7 @@ html,body,#game-container{background:#000!important}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.48</span>
+<span class="footer-version">ver. 1.49</span>
 </footer>
 </div>
 <script>
@@ -940,10 +941,7 @@ html,body,#game-container{background:#000!important}
         br();
     }
 
-    function help() {
-        br();
-        t("NÁPOVĚDA – jak hru dohrát", '', true);
-        [
+    const HELP_STEPS = [
           "1. Na ulici (místnost 1) prozkoumej popelnici a vezmi si ponožku.",
           "2. Ve školce (místnost 14) prozkoumej chlapečka. Dostaneš motorovou pilu.",
           "3. V doupěti (místnost 15) daruj Kamilovi ponožku (dostaneš Pervůl) a prozkoumej doupě (kondom).",
@@ -958,7 +956,11 @@ html,body,#game-container{background:#000!important}
           "12. Babě v ZOO (místnost 10) daruj motorovou pilu, jinak tě při průchodu zastřelí. V parku (místnost 12) prozkoumej pána s tetováním: heslo je FUCKER.",
           "13. U dívky u zdi (místnost 18) použij kondom s disketou. Disketa dostane virus RYMA.",
           "14. V kanceláři (místnost 6) použij počítač a zvol Zadat heslo. Potom použij disketu s virem. Hra skončí výhrou."
-        ].forEach(x => t(x, '', true));
+    ];
+    function help() {
+        br();
+        t("NÁPOVĚDA – jak hru dohrát", '', true);
+        HELP_STEPS.forEach(x => t(x, '', true));
         br();
     }
 
@@ -1136,7 +1138,8 @@ html,body,#game-container{background:#000!important}
     document.querySelectorAll('#touch-panel [data-menu]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.menu;if(a==='PRO')showRoomMenu();else if(a==='POL')showItemActionMenu('DEJ');else if(a==='POU')showItemActionMenu('POU');}));
     document.querySelectorAll('#touch-panel [data-sit]').forEach(b=>b.addEventListener('click',()=>runTouch('SIT')));
     document.querySelectorAll('#touch-panel [data-inv]').forEach(b=>b.addEventListener('click',showInventoryMenu));
-    document.querySelectorAll('#touch-panel [data-help]').forEach(b=>b.addEventListener('click',()=>runTouch('SLO')));
+    function showHelpMenu(){subBox.textContent='NÁPOVĚDA';optionBox.innerHTML='';optionBox.style.display='';const box=document.createElement('div');box.style.cssText='text-align:left;color:var(--text,#e8dcc0);font-size:14px;line-height:1.4;max-height:60vh;overflow-y:auto;padding:4px 6px;';HELP_STEPS.forEach(x=>{const p=document.createElement('p');p.textContent=x;p.style.margin='0 0 8px';box.appendChild(p);});optionBox.appendChild(box);popup.style.display='flex';}
+    document.querySelectorAll('#touch-panel [data-help]').forEach(b=>b.addEventListener('click',showHelpMenu));
     document.querySelectorAll('#touch-panel [data-map]').forEach(b=>b.addEventListener('click',()=>showMap()));
     // Celá obrazovka: tlačítko vpravo nahoře nad obrazem (jako v CHAINIQ)
     (function(){
