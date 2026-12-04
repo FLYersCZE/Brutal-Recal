@@ -408,6 +408,8 @@ html,body,#game-container{background:#000!important}
 /* v1.58: tlačítka PŘÍBĚH a START HRY mají pevný poměr stran, takže při přepnutí jazyka se titulka nehýbe */
 .title-buttons button{aspect-ratio:420/300!important;height:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important}
 .title-buttons button img{width:100%!important;height:100%!important;object-fit:contain!important;display:block}
+/* v1.59: PŘÍBĚH jako tři stránky (osobní údaje, úvod, ovládání podle tlačítek), CZ i ENG; po třetí stránce se okno zavře */
+/* v1.60: příběh – jedna sloupec (ne mřížka) */
 </style>
 </head>
 <body>
@@ -455,7 +457,7 @@ html,body,#game-container{background:#000!important}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.58</span>
+<span class="footer-version">ver. 1.60</span>
 </footer>
 </div>
 <script>
@@ -1020,7 +1022,7 @@ html,body,#game-container{background:#000!important}
     ];
     const itemImgs={P:'ponozka',P1:'pervul',M2:'mejkap',L:'lahvicka',J:'penize',S:'sadra',D1:'disketa',D2:'disketa-virus',K:'kondom',O:'obcanka',R:'pandulak',M1:'motorovka'};
     const popup=document.getElementById('popup'), optionBox=document.getElementById('options'), subBox=document.getElementById('sheetSub');
-    function closeTouchMenu(){popup.style.display='none';optionBox.innerHTML='';optionBox.style.display='';subBox.textContent='';}
+    function closeTouchMenu(){document.getElementById('closeMenu').style.display='';popup.style.display='none';optionBox.innerHTML='';optionBox.style.display='';subBox.textContent='';}
     function runTouch(cmd){parse(cmd);syncInventory();}
     function openTouchMenu(rows,title){subBox.textContent=title||'';optionBox.innerHTML='';optionBox.style.display='';rows.forEach(row=>{const b=document.createElement('button');b.type='button';b.className='option'+(row.disabled?' disabled':'');if(row.img){const im=document.createElement('img');im.src=assetUrl(row.img);im.alt='';b.appendChild(im);}if(row.inv){const bd=document.createElement('div');bd.className='inv-badge';bd.innerHTML='<span>INV</span>';b.appendChild(bd);}const tx=document.createElement('span');tx.textContent=row.label;b.appendChild(tx);if(!row.disabled)b.addEventListener('click',()=>{closeTouchMenu();row.run();});optionBox.appendChild(b);});popup.style.display='flex';}
     function itemRowsNow(){return itemRows.filter(x=>({P,P1,M2,L,J,S,D1,D2,K,O,R,M1})[x[0]]);}
@@ -1158,6 +1160,58 @@ html,body,#game-container{background:#000!important}
     document.querySelectorAll('#touch-panel [data-menu]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.menu;if(a==='PRO')showRoomMenu();else if(a==='POL')showItemActionMenu('DEJ');else if(a==='POU')showItemActionMenu('POU');}));
     document.querySelectorAll('#touch-panel [data-sit]').forEach(b=>b.addEventListener('click',()=>runTouch('SIT')));
     document.querySelectorAll('#touch-panel [data-inv]').forEach(b=>b.addEventListener('click',showInventoryMenu));
+    const STORY = {
+        cz: { title: 'PŘÍBĚH', next: 'Dál', close: 'Zavřít', pages: [
+            { rows: [['Jméno','Ada'],['Příjmení','Ramboofet'],['Narozen','19??'],['IQ','záchodového špontu'],['Bydliště','Brutalice'],['Záliby','krádení poklopů z kanálů'],['Zvl. znamení','díra v hlavě']] },
+            { paras: [
+                'Byl to záhadný gamesník, avšak až do té doby, než dostal to ARU. Ta hra byla tzv. „božÍ“, tak božÍ, že kvůli ní nespal ani nejedl. Po dlouhých týdnech hraní měl ARU konečně dohrát. Už ani neví, proč tak váhal před pokračováním hry. Teď se mu vybavují jen pár nestabilních prvků na monitoru a následné zformátování disku... Pak zkolaboval...',
+                 'Po následné hospitalizaci v nemocnici „NEMÁŠ ŠANCI“ šel jen po té firmě, která ARU vydala. Její jméno zní... ZX-soft.......' ] },
+            { paras: [
+                'A jak to obvykle chodí, tím mstitelem budeš TY! Tvým úkolem je zničit proklatou firmu ZX-soft....',
+                'Ovládání: hraješ jen klepáním na tlačítka dole. Směry S, J, V a Z znamenají sever, jih, východ a západ. PROZKOUMAT ukáže věci v místnosti, DAROVAT a POUŽÍT pracují s předměty z inventáře. INVENTÁŘ ukáže tvé věci, MAPA objevené místnosti a POM návod.',
+                'Hra je minimálně logická, ale při trošce trpělivosti ji totálně dohraješ.' ] }
+        ]},
+        eng: { title: 'STORY', next: 'Next', close: 'Close', pages: [
+            { rows: [['Name','Ada'],['Surname','Ramboofet'],['Born','19??'],['IQ','toilet-plunger level'],['Residence','Brutalice'],['Hobbies','stealing manhole covers from the sewers'],['Special sign','hole in the head']] },
+            { paras: [
+                'He was a mysterious gamer, but only until he got ARU. That game was so "divine" that he neglected sleep and food for it. After long weeks of playing he was supposed to finish it at last. He no longer knows why he hesitated before going on. Now he only recalls a few unstable things on the monitor and the disk being formatted afterwards... Then he collapsed...',
+                'After being hospitalised in the "NEMÁŠ ŠANCI" ("YOU HAVE NO CHANCE") hospital, he went after only the company that released ARU. Its name is... ZX-soft.......' ] },
+            { paras: [
+                'And as usual, the avenger will be YOU! Your task is to destroy the cursed company ZX-soft....',
+                'Controls: you play only by tapping the buttons at the bottom. S, J, V and Z mean north, south, east and west. EXAMINE shows things in the room; GIVE and USE work with items from your inventory. INVENTORY shows your things, MAP shows discovered rooms, HELP shows the walkthrough.',
+                'The game is minimally logical, but with a bit of patience you will totally finish it.' ] }
+        ]}
+    };
+    function openStory(){
+        const lang = document.documentElement.dataset.lang === 'eng' ? 'eng' : 'cz';
+        const S = STORY[lang]; let i = 0;
+        document.getElementById('closeMenu').style.display = 'none';
+        subBox.textContent = S.title;
+        const render = () => {
+            optionBox.innerHTML = ''; optionBox.style.display = 'block';
+            const page = S.pages[i];
+            const box = document.createElement('div');
+            box.style.cssText = 'text-align:left;color:#e7d2b1;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.45;padding:4px 6px;min-height:260px;';
+            const hr = document.createElement('div'); hr.style.cssText = 'height:1px;background:#795a40;margin:0 0 12px;'; box.appendChild(hr);
+            (page.rows || []).forEach(([k, v]) => {
+                const r = document.createElement('div'); r.style.cssText = 'display:flex;gap:8px;margin:0 0 8px;';
+                const a = document.createElement('span'); a.style.cssText = 'flex:0 0 42%;color:#d2bea3;'; a.textContent = k + ' :';
+                const b2 = document.createElement('span'); b2.textContent = v;
+                r.appendChild(a); r.appendChild(b2); box.appendChild(r);
+            });
+            (page.paras || []).forEach(x => { const p = document.createElement('p'); p.textContent = x; p.style.margin = '0 0 10px'; box.appendChild(p); });
+            optionBox.appendChild(box);
+            const btn = document.createElement('button'); btn.type = 'button';
+            btn.textContent = i < S.pages.length - 1 ? S.next : S.close;
+            btn.style.cssText = 'width:100%;min-height:48px;margin-top:10px;border:2px solid #55514c;border-radius:9px;background:linear-gradient(#292827,#151515);color:#f0dfc4;font-family:Georgia,serif;font-weight:900;font-size:16px;cursor:pointer;';
+            btn.addEventListener('click', () => { if (i < S.pages.length - 1) { i++; render(); } else { closeTouchMenu(); } });
+            optionBox.appendChild(btn);
+            const pg = document.createElement('div'); pg.textContent = (i + 1) + ' / ' + S.pages.length;
+            pg.style.cssText = 'text-align:center;color:#bda993;font-size:12px;margin-top:8px;'; optionBox.appendChild(pg);
+            document.getElementById('sheet').scrollTop = 0;
+        };
+        render(); popup.style.display = 'flex';
+    }
     function showHelpMenu(){subBox.textContent='';optionBox.innerHTML='';optionBox.style.display='';const box=document.createElement('div');box.style.cssText='text-align:left;color:#e7d2b1;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.4;padding:4px 6px;';const sub=document.createElement('div');sub.textContent='Návod na hru';sub.style.cssText='text-align:center;font-size:17px;font-weight:700;letter-spacing:.04em;margin:0 0 8px;';box.appendChild(sub);const hr=document.createElement('div');hr.style.cssText='height:1px;background:#795a40;margin:0 0 12px;';box.appendChild(hr);HELP_STEPS.forEach(x=>{const p=document.createElement('p');p.textContent=x;p.style.margin='0 0 9px';box.appendChild(p);});optionBox.appendChild(box);popup.style.display='flex';document.getElementById('sheet').scrollTop=0;}
     document.querySelectorAll('#touch-panel [data-help]').forEach(b=>b.addEventListener('click',showHelpMenu));
     document.querySelectorAll('#touch-panel [data-map]').forEach(b=>b.addEventListener('click',()=>showMap()));
@@ -1187,7 +1241,7 @@ html,body,#game-container{background:#000!important}
         const fit = () => { const f = document.getElementById('game-footer'); ts.style.bottom = (f ? f.getBoundingClientRect().height : 0) + 'px'; };
         window.addEventListener('resize', fit); fit();
         document.getElementById('titleStart').addEventListener('click', () => { ts.style.display = 'none'; });
-        document.getElementById('titlePribeh').addEventListener('click', () => { openTouchMenu([{label: 'Příběh bude doplněn.', disabled: true}], 'PŘÍBĚH'); });
+        document.getElementById('titlePribeh').addEventListener('click', () => openStory());
     })();
     // Přepínání CZ / ENG na titulní obrazovce (mění grafiku titulu)
     (function(){
@@ -1197,7 +1251,7 @@ html,body,#game-container{background:#000!important}
             eng: {logo: 'assets/en/title/logo.png', pribeh: 'assets/en/title/story.png', start: 'assets/en/title/start.png', pAlt: 'Story', sAlt: 'Start game'}
         };
         const setLang = l => {
-            const t = T[l];
+            const t = T[l]; document.documentElement.dataset.lang = l;
             // logo je pro obě jazyky stejné (anglické)
             document.getElementById('titlePribehImg').src = t.pribeh; document.getElementById('titlePribehImg').alt = t.pAlt;
             document.getElementById('titleStartImg').src = t.start; document.getElementById('titleStartImg').alt = t.sAlt;
