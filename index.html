@@ -380,6 +380,7 @@ html,body,#game-container{background:#000!important}
 /* v1.40: obě verze loga stejně velké (anglické logo srovnáno na stejné plátno 900x365) */
 #titleLogo{width:min(90vw,380px)!important;height:auto!important}
 /* v1.41: jedno logo pro obě verze (anglické, světlejší a opravené) */
+/* v1.42: heslo jde zadat z nabídky POUŽÍT (po nalezení tetování v místnosti 12) */
 </style>
 </head>
 <body>
@@ -427,7 +428,7 @@ html,body,#game-container{background:#000!important}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.41</span>
+<span class="footer-version">ver. 1.42</span>
 </footer>
 </div>
 <script>
@@ -443,7 +444,7 @@ html,body,#game-container{background:#000!important}
     let P = false, P1 = false, P3 = false, M2 = false, L = false, J = false,
         S = false, D1 = false, D2 = false, K = false, O = false, R = false,
         M1 = false, F = false, V = false, EX = false, M3 = false, G2 = false,
-        J2 = false, L2 = false, C = false, C2 = false, HE = false, M5 = false,
+        J2 = false, L2 = false, C = false, C2 = false, HE = false, M5 = false, H = false,
         K2 = false;
 
     const roomTitles = {1:"Popelnice",2:"Nemocnice NEMÁŠANCI",3:"Bezdomovec Fanda",4:"Benzínová pumpa",5:"ZX-soft",6:"Kancelář ZX-soft",7:"Ústav pro mladistvé",8:"Krychle",9:"Fredy Krueger",10:"Vchod do ZOO",11:"Pavilón opic",12:"Parčík",13:"Dětské hřiště",14:"Mateřská školka",15:"Narkomanské doupě",16:"Dívčina se závojem",17:"Stánek s elektronikou",18:"Amálka",19:"Dav",20:"Protialkoholická léčebna",21:"Chlapeček se žiletkou",22:"Automat ZX-soft",23:"Pánské WC",24:"Sloupy",25:"Rozcestí",26:"Hřbitůvek",27:"Márnice",28:"Pitevna"};
@@ -697,6 +698,7 @@ html,body,#game-container{background:#000!important}
         if (A$ === 'SLO') { help(); return; }
 
         // Speciální příkazy pro kancl
+        if (A$ === 'ZADAT HESLO' && Q === 6 && H && !HE) { t("Vyťukáváš heslo z tetování: FUCKER. O.K. Můžete vložit disketu."); HE = true; return; }
         if ((A$ === 'POU PC' || A$ === 'PRO HES') && Q === 6) {
             t("Ohó! On ten počítač ještě funguje, podivil jses. Hned jsi ho zapl. #VSTUPNÍ HESLO PROSÍM' zablikalo na monitoru.");
             waitingFor = 'heslo'; return;
@@ -744,7 +746,7 @@ html,body,#game-container{background:#000!important}
 
         if (A$ === 'PRO PAR' && Q === 12) { t("Místní parčík, kde pán v dlouhém kabátu ukazuje svou chlupatou hruď."); return; }
         if (A$ === 'PRO PAN' && Q === 12) {
-            t("HU!, vybafl na tebe. #Podívej se na mě' a odhalil svoji chlupatou hruď. Má na ní vytetováno:#FUCKER'. 'Hele!', zahučels, 'tebe já znám, ty jseš přeci ze ZX-softu' a kopl jsi ho do krajiny spodní. (nápověda: tetování FUCKER je heslo)");
+            t("HU!, vybafl na tebe. #Podívej se na mě' a odhalil svoji chlupatou hruď. Má na ní vytetováno:#FUCKER'. 'Hele!', zahučels, 'tebe já znám, ty jseš přeci ze ZX-softu' a kopl jsi ho do krajiny spodní. (nápověda: tetování FUCKER je heslo)"); H = true;
             return;
         }
 
@@ -978,7 +980,7 @@ html,body,#game-container{background:#000!important}
     function itemRowsNow(){return itemRows.filter(x=>({P,P1,M2,L,J,S,D1,D2,K,O,R,M1})[x[0]]);}
     function showRoomMenu(){const rows=(roomObjects[Q]||[]).map(x=>({label:x[0],img:x[2],run:()=>runTouch('PRO '+x[1])}));openTouchMenu(rows.length?rows:[{label:'Tady nic k prozkoumání',img:'assets/actions/inspect.svg',disabled:true}],'PROZKOUMAT');}
     function showInventoryMenu(){const rows=itemRowsNow().map(x=>({label:x[1],img:'assets/items/'+itemImgs[x[0]]+'.webp',run:()=>runTouch('PRO '+x[2])}));openTouchMenu(rows.length?rows:[{label:'Inventář je prázdný',img:'assets/actions/inv.svg',disabled:true}],'INVENTÁŘ');}
-    function showItemActionMenu(action){const rows=itemRowsNow().map(x=>({label:x[1],img:'assets/items/'+itemImgs[x[0]]+'.webp',run:()=>runTouch(action+' '+x[2])}));openTouchMenu(rows.length?rows:[{label:'Nemáš žádný předmět',img:'assets/actions/inv.svg',disabled:true}],action==='DEJ'?'DAROVAT':'POUŽÍT');}
+    function showItemActionMenu(action){const rows=itemRowsNow().map(x=>({label:x[1],img:'assets/items/'+itemImgs[x[0]]+'.webp',run:()=>runTouch(action+' '+x[2])}));if(action==='POU'&&Q===6&&H&&!HE)rows.unshift({label:'Zadat heslo',img:'assets/actions/pou.svg',run:()=>runTouch('ZADAT HESLO')});openTouchMenu(rows.length?rows:[{label:'Nemáš žádný předmět',img:'assets/actions/inv.svg',disabled:true}],action==='DEJ'?'DAROVAT':'POUŽÍT');}
     // ---- MAPA (podle Vietnamské mise): navštívené místnosti a cesty mezi nimi ----
     const visitedRooms = {}, visitedEdges = new Set();
     function markVisited(){ if(!visitedRooms[Q]) visitedRooms[Q] = {x: A, y: B}; }
