@@ -249,6 +249,10 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 #touch-panel .touch-btn.ic{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 2px;}
 #touch-panel .touch-btn img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 2px #000);pointer-events:none;}
 #touch-panel .touch-btn.ic span{font-size:10px;line-height:1;letter-spacing:.04em;}
+
+/* === Odstraněno N, D a VEZ; řádky přizpůsobeny počtu tlačítek (v1.08) === */
+#touch-panel .touch-row.moves{grid-template-columns:repeat(4,1fr)!important;}
+#touch-panel .touch-row.actions{grid-template-columns:repeat(3,1fr)!important;}
 </style>
 </head>
 <body>
@@ -261,12 +265,9 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 <button class="touch-btn ic-only" data-cmd="j" aria-label="Jih"><img src="assets/actions/j.svg" alt=""></button>
 <button class="touch-btn ic-only" data-cmd="v" aria-label="Východ"><img src="assets/actions/v.svg" alt=""></button>
 <button class="touch-btn ic-only" data-cmd="z" aria-label="Západ"><img src="assets/actions/z.svg" alt=""></button>
-<button class="touch-btn disabled" data-cmd="n" disabled>N</button>
-<button class="touch-btn disabled" data-cmd="d" disabled>D</button>
 </div>
 <div class="touch-row actions">
 <button class="touch-btn ic" data-menu="PRO"><img src="assets/actions/pro.svg" alt=""><span>PRO</span></button>
-<button class="touch-btn disabled" data-menu="VEZ" disabled>VEZ</button>
 <button class="touch-btn ic" data-menu="POL"><img src="assets/actions/dej.svg" alt=""><span>POL</span></button>
 <button class="touch-btn ic" data-menu="POU"><img src="assets/actions/pou.svg" alt=""><span>POU</span></button>
 </div>
@@ -288,7 +289,7 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.07</span>
+<span class="footer-version">ver. 1.08</span>
 </footer>
 </div>
 <script>
