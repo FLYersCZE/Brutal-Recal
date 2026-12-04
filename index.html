@@ -354,9 +354,22 @@ html,body,#game-container{background:#000!important}
 /* v1.32: seznam objevených míst jako ve Vietnamské misi (počet 12 px, názvy 16 px) */
 .bmap-list-top{font:700 12px Georgia,serif!important;color:#d9b66b!important;margin-bottom:8px!important}
 .bmap-row{font:16px Georgia,serif!important}
+/* v1.33: titulní obrazovka */
+#titleScreen{position:fixed;left:0;right:0;top:0;bottom:0;z-index:30;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4vh 10px 10px;box-sizing:border-box;overflow:hidden}
+#titleLogo{width:min(94vw,560px);height:auto;display:block}
+.title-buttons{display:flex;gap:14px;justify-content:center;align-items:flex-end}
+.title-buttons button{background:none;border:0;padding:0;cursor:pointer;width:min(42vw,200px)}
+.title-buttons img{width:100%;height:auto;display:block}
 </style>
 </head>
 <body>
+<div id="titleScreen">
+<img id="titleLogo" src="assets/title/logo.png" alt="Brutal Story">
+<div class="title-buttons">
+<button type="button" id="titlePribeh"><img src="assets/title/pribeh.png" alt="Příběh"></button>
+<button type="button" id="titleStart"><img src="assets/title/start.png" alt="Start hry"></button>
+</div>
+</div>
 <div id="game-container">
 <div id="scene-wrap"><div id="scene"><div aria-hidden="true" class="ambient-fx"><i></i><b></b><em></em></div><img alt="Ilustrace místnosti" id="scene-image" src="assets/rooms/room-01.webp"/></div>
 <button id="fsBtn" type="button" aria-label="Celá obrazovka"></button>
@@ -393,7 +406,7 @@ html,body,#game-container{background:#000!important}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.32</span>
+<span class="footer-version">ver. 1.33</span>
 </footer>
 </div>
 <script>
@@ -1097,6 +1110,14 @@ html,body,#game-container{background:#000!important}
         document.addEventListener('fullscreenchange', render);
         document.addEventListener('webkitfullscreenchange', render);
         render();
+    })();
+    // Titulní obrazovka: logo, PŘÍBĚH a START HRY; patička zůstává dole vidět
+    (function(){
+        const ts = document.getElementById('titleScreen'); if (!ts) return;
+        const fit = () => { const f = document.getElementById('game-footer'); ts.style.bottom = (f ? f.getBoundingClientRect().height : 0) + 'px'; };
+        window.addEventListener('resize', fit); fit();
+        document.getElementById('titleStart').addEventListener('click', () => { ts.style.display = 'none'; });
+        document.getElementById('titlePribeh').addEventListener('click', () => { openTouchMenu([{label: 'Příběh bude doplněn.', disabled: true}], 'PŘÍBĚH'); });
     })();
     document.getElementById('endBtn').addEventListener('click',showMoreMenu);
     document.getElementById('closeMenu').addEventListener('click',closeTouchMenu);
