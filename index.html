@@ -288,18 +288,35 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 #touch-panel .touch-btn{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
 #touch-panel .touch-btn:active{filter:brightness(1.4)!important;transform:none!important}
 #touch-panel .touch-btn.menu{color:#ead7b8}
+/* v1.18: šipky v pravém dolním rohu obrazu, přepínání od sebe / k sobě */
+#scene-wrap{position:relative}
+#dirToggle{position:absolute;right:8px;top:8px;z-index:6;width:40px;height:40px;border:2px solid #735e40;border-radius:8px;background:rgba(17,16,14,.85);color:#ead7b8;font:20px Georgia,serif;cursor:pointer}
+#dpad{position:absolute;right:10px;bottom:10px;z-index:6}
+#dpad.together{display:grid;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px);gap:4px}
+#dpad.apart{display:flex;gap:12px}
+#dpad.together [data-cmd="j"]{grid-column:2;grid-row:1}
+#dpad.together [data-cmd="z"]{grid-column:1;grid-row:2}
+#dpad.together [data-cmd="v"]{grid-column:3;grid-row:2}
+#dpad.together [data-cmd="s"]{grid-column:2;grid-row:3}
+.dir-btn{width:50px;height:50px;padding:0;border:0;background:rgba(17,16,14,.7);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.dir-btn img{width:100%;height:100%;object-fit:contain}
+#touch-panel .touch-row.r1{grid-template-columns:repeat(2,64px)!important;justify-content:center!important}
 </style>
 </head>
 <body>
 <div id="game-container">
-<div id="scene-wrap"><div id="scene"><div aria-hidden="true" class="ambient-fx"><i></i><b></b><em></em></div><img alt="Ilustrace místnosti" id="scene-image" src="assets/rooms/room-01.webp"/></div></div>
+<div id="scene-wrap"><div id="scene"><div aria-hidden="true" class="ambient-fx"><i></i><b></b><em></em></div><img alt="Ilustrace místnosti" id="scene-image" src="assets/rooms/room-01.webp"/></div>
+<button id="dirToggle" type="button" title="Přepnout rozložení šipek">✚</button>
+<div id="dpad" class="together">
+<button class="dir-btn" data-cmd="s" aria-label="Sever"><img src="assets/buttons/s.png" alt=""></button>
+<button class="dir-btn" data-cmd="j" aria-label="Jih"><img src="assets/buttons/j.png" alt=""></button>
+<button class="dir-btn" data-cmd="v" aria-label="Východ"><img src="assets/buttons/v.png" alt=""></button>
+<button class="dir-btn" data-cmd="z" aria-label="Západ"><img src="assets/buttons/z.png" alt=""></button>
+</div>
+</div>
 <div id="game-panels"><div aria-live="polite" id="output"></div></div>
 <div id="touch-panel">
 <div class="touch-row r1">
-<button class="touch-btn ic-only" data-cmd="s" aria-label="Sever"><img src="assets/buttons/s.png" alt=""></button>
-<button class="touch-btn ic-only" data-cmd="j" aria-label="Jih"><img src="assets/buttons/j.png" alt=""></button>
-<button class="touch-btn ic-only" data-cmd="v" aria-label="Východ"><img src="assets/buttons/v.png" alt=""></button>
-<button class="touch-btn ic-only" data-cmd="z" aria-label="Západ"><img src="assets/buttons/z.png" alt=""></button>
 <button class="touch-btn ic" data-menu="PRO"><img src="assets/buttons/pro.png" alt=""><span>PRO</span></button>
 <button class="touch-btn ic" data-menu="POL"><img src="assets/buttons/dej.png" alt=""><span>POL</span></button>
 </div>
@@ -323,7 +340,7 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.17</span>
+<span class="footer-version">ver. 1.18</span>
 </footer>
 </div>
 <script>
@@ -983,6 +1000,8 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
     }
     function showMoreMenu(){openTouchMenu([{label:'Konec hry',img:'assets/actions/kon.svg',run:()=>runTouch('KON')}]);}
     document.querySelectorAll('#touch-panel [data-cmd]').forEach(b=>b.addEventListener('click',()=>runTouch(b.dataset.cmd)));
+    document.querySelectorAll('#dpad [data-cmd]').forEach(b=>b.addEventListener('click',()=>runTouch(b.dataset.cmd)));
+    document.getElementById('dirToggle').addEventListener('click',()=>{const d=document.getElementById('dpad'),t=document.getElementById('dirToggle');const apart=d.classList.toggle('apart');d.classList.toggle('together',!apart);t.textContent=apart?'↔':'✚';});
     document.querySelectorAll('#touch-panel [data-menu]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.menu;if(a==='PRO')showRoomMenu();else if(a==='POL')showItemActionMenu('DEJ');else if(a==='POU')showItemActionMenu('POU');}));
     document.querySelectorAll('#touch-panel [data-sit]').forEach(b=>b.addEventListener('click',()=>runTouch('SIT')));
     document.querySelectorAll('#touch-panel [data-inv]').forEach(b=>b.addEventListener('click',showInventoryMenu));
