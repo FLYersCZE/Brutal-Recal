@@ -304,6 +304,24 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 /* v1.19: nadpisy v bublinách zpět (bez křížku) */
 #sheetSub{font-size:20px!important;font-weight:700;color:#e7d2b1!important;letter-spacing:.06em;text-align:center;margin:0 0 10px!important;font-family:Georgia,serif}
 #sheetSub:empty{display:none}
+/* v1.20: mapa v podobě Skinhead Story (nadpis, křížek, seznam s NYNÍ) */
+#sheet:has(#bmap-wrap) #closeMenu{display:none!important}
+.bmap-head{position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;margin:0 0 12px}
+.bmap-head h2{margin:0;color:#c83b3b;font:700 30px Georgia,"Times New Roman",serif;letter-spacing:2px;text-align:center}
+.bmap-x{position:absolute;right:0;top:0;width:52px;height:52px;background:#111;color:#ead9bc;border:1px solid #735e40;border-radius:8px;font:24px Georgia,serif;cursor:pointer}
+#bmap-wrap{height:min(60dvh,520px)!important}
+.bmap-controls button{display:flex;align-items:center;justify-content:center;padding:0}
+.bmap-icon svg{width:20px;height:20px;display:block;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bmap-list{position:absolute;inset:0;z-index:8;background:#0a0a0a;padding:12px;box-sizing:border-box;overflow-y:auto;display:none}
+.bmap-list-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;color:#e1bd70;font:700 16px Georgia,serif}
+.bmap-back{background:#111;color:#ead9bc;border:2px solid #735e40;border-radius:6px;padding:8px 10px;font:700 14px Georgia,serif;letter-spacing:.5px;cursor:pointer;white-space:nowrap}
+.bmap-row{display:flex;align-items:center;gap:12px;padding:10px 8px;border-bottom:1px solid #403426;color:#ead9bc;font:17px Georgia,serif}
+.bmap-num{flex:0 0 34px;width:34px;height:34px;border:2px solid #e1bd70;border-radius:50%;text-align:center;line-height:30px;box-sizing:border-box;font:700 16px Georgia,serif;color:#f1dfbf}
+.bmap-row.current{background:#321416;border-radius:6px;color:#fff}
+.bmap-row.current .bmap-num{background:#e32727;border-color:#ff4b4b;color:#fff}
+.bmap-now{margin-left:auto;color:#f0a0a0;font:15px Georgia,serif}
+.bmap-info{margin-top:10px;padding:14px 12px;border:1px solid #6c5a3e;border-radius:6px;background:#111;color:#ead9bc;text-align:center;font:20px Georgia,serif}
+.bmap-info b{color:#e33a3a;font-weight:400}
 </style>
 </head>
 <body>
@@ -343,7 +361,7 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.19</span>
+<span class="footer-version">ver. 1.20</span>
 </footer>
 </div>
 <script>
@@ -898,6 +916,8 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
     // ---- MAPA (podle Vietnamské mise): navštívené místnosti a cesty mezi nimi ----
     const visitedRooms = {}, visitedEdges = new Set();
     function markVisited(){ if(!visitedRooms[Q]) visitedRooms[Q] = {x: A, y: B}; }
+    const ICON_CENTER = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/><circle cx="12" cy="12" r="1.5"/></svg>';
+    const ICON_LIST = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="3" height="3" rx=".3"/><path d="M10 6h10M10 12h10M10 18h10"/><rect x="3.5" y="10.5" width="3" height="3" rx=".3"/><rect x="3.5" y="16.5" width="3" height="3" rx=".3"/></svg>';
     function showMap(){
         const GAP = 170, PAD = 150, MIN_X = 0, MAX_X = 5, MIN_Y = 0, MAX_Y = 6, MIN_S = 0.35, MAX_S = 2.2;
         const W = (MAX_X - MIN_X) * GAP + PAD * 2, H = (MAX_Y - MIN_Y) * GAP + PAD * 2;
@@ -931,46 +951,63 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
             const t = add('text', {x: p.x, y: p.y + 7, 'text-anchor': 'middle', 'font-size': 20, fill: '#ead9bc'});
             t.textContent = id;
         });
+
+        // Hlavička s nadpisem a křížkem (jako v Skinhead Story)
+        const head = document.createElement('div'); head.className = 'bmap-head';
+        const title = document.createElement('h2'); title.textContent = 'MAPA HRY';
+        const xb = document.createElement('button'); xb.type = 'button'; xb.className = 'bmap-x'; xb.textContent = '✕'; xb.setAttribute('aria-label', 'Zavřít mapu');
+        xb.onclick = closeTouchMenu;
+        head.append(title, xb);
+
         const wrap = document.createElement('div'); wrap.id = 'bmap-wrap';
         const vp = document.createElement('div'); vp.id = 'bmap-viewport';
         vp.appendChild(svg); wrap.appendChild(vp);
         const controls = document.createElement('div'); controls.className = 'bmap-controls';
         const mk = (txt, title) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.title = title; return b; };
-        const minus = mk('−', 'Oddálit'), plus = mk('+', 'Přiblížit'), center = mk('⌖', 'Vycentrovat na aktuální místnost'), list = mk('≡', 'Objevená místa');
-        controls.append(minus, plus, center, list);
+        const minus = mk('−', 'Oddálit'), plus = mk('+', 'Přiblížit');
+        const center = document.createElement('button'); center.type = 'button'; center.title = 'Vycentrovat na aktuální místnost'; center.className = 'bmap-icon'; center.innerHTML = ICON_CENTER;
+        const listBtn = document.createElement('button'); listBtn.type = 'button'; listBtn.title = 'Objevená místa'; listBtn.className = 'bmap-icon'; listBtn.innerHTML = ICON_LIST;
+        controls.append(minus, plus, center, listBtn);
         wrap.appendChild(controls);
+
+        // Seznam objevených míst (jako v Skinhead Story)
+        const list = document.createElement('div'); list.className = 'bmap-list';
+        const top = document.createElement('div'); top.className = 'bmap-list-top';
+        const cnt = document.createElement('span'); cnt.textContent = 'Objevené místnosti: ' + ids.length;
+        const back = document.createElement('button'); back.type = 'button'; back.className = 'bmap-back'; back.textContent = 'ZPĚT NA MAPU';
+        top.append(cnt, back);
+        list.appendChild(top);
+        ids.slice().sort((a, b) => a - b).forEach(id => {
+            const row = document.createElement('div'); row.className = 'bmap-row' + (id === Q ? ' current' : '');
+            const num = document.createElement('span'); num.className = 'bmap-num'; num.textContent = String(id).padStart(2, '0');
+            const nm = document.createElement('span'); nm.textContent = name(id);
+            row.append(num, nm);
+            if (id === Q) { const now = document.createElement('span'); now.className = 'bmap-now'; now.textContent = 'NYNÍ'; row.appendChild(now); }
+            list.appendChild(row);
+        });
+        wrap.appendChild(list);
+        listBtn.onclick = e => { e.stopPropagation(); vp.style.display = 'none'; controls.style.display = 'none'; list.style.display = 'block'; };
+        back.onclick = e => { e.stopPropagation(); list.style.display = 'none'; vp.style.display = ''; controls.style.display = ''; };
+
         const info = document.createElement('div'); info.className = 'bmap-info';
-        info.textContent = Q + ' – ' + name(Q);
+        const infoNum = document.createElement('b'); infoNum.textContent = Q;
+        info.append(infoNum, ' – ' + name(Q));
+
         optionBox.innerHTML = ''; optionBox.style.display = 'block';
-        optionBox.append(wrap, info);
-        subBox.textContent = 'MAPA HRY';
+        optionBox.append(head, wrap, info);
+        subBox.textContent = '';
         popup.style.display = 'flex';
 
-        let scale = 0.6, ox = 0, oy = 0, drag = null, pinch = null, touched = false;
+        let scale = 0.6, ox = 0, oy = 0, drag = null, pinch = null;
         const pts = new Map();
         const apply = () => { svg.style.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + scale + ')'; };
         const zoomAt = (n, cx, cy) => { n = Math.max(MIN_S, Math.min(MAX_S, n)); const k = n / scale; ox = cx - (cx - ox) * k; oy = cy - (cy - oy) * k; scale = n; apply(); };
         const centerCur = () => { const p = pos(Q); ox = vp.clientWidth / 2 - p.x * scale; oy = vp.clientHeight / 2 - p.y * scale; apply(); };
-        minus.onclick = e => { e.stopPropagation(); touched = true; zoomAt(scale - 0.1, vp.clientWidth / 2, vp.clientHeight / 2); };
-        plus.onclick = e => { e.stopPropagation(); touched = true; zoomAt(scale + 0.1, vp.clientWidth / 2, vp.clientHeight / 2); };
-        center.onclick = e => { e.stopPropagation(); touched = true; centerCur(); };
-        list.onclick = e => {
-            e.stopPropagation();
-            const old = wrap.querySelector('.bmap-places');
-            if (old) { old.remove(); return; }
-            const panel = document.createElement('div'); panel.className = 'bmap-places';
-            const cnt = document.createElement('div'); cnt.className = 'bmap-count'; cnt.textContent = 'Objevené místnosti: ' + ids.length;
-            panel.appendChild(cnt);
-            ids.slice().sort((a, b) => a - b).forEach(id => {
-                const row = document.createElement('div'); row.className = 'bmap-place' + (id === Q ? ' current' : '');
-                row.textContent = id + ' – ' + name(id); panel.appendChild(row);
-            });
-            panel.addEventListener('click', () => panel.remove());
-            wrap.appendChild(panel);
-        };
+        minus.onclick = e => { e.stopPropagation(); zoomAt(scale - 0.1, vp.clientWidth / 2, vp.clientHeight / 2); };
+        plus.onclick = e => { e.stopPropagation(); zoomAt(scale + 0.1, vp.clientWidth / 2, vp.clientHeight / 2); };
+        center.onclick = e => { e.stopPropagation(); centerCur(); };
         vp.addEventListener('pointerdown', e => {
             if (e.target.closest('button')) return;
-            touched = true;
             try { vp.setPointerCapture(e.pointerId); } catch (_) {}
             pts.set(e.pointerId, {x: e.clientX, y: e.clientY});
             if (pts.size === 1) drag = {x: e.clientX, y: e.clientY, ox, oy};
@@ -998,7 +1035,7 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
             if (pts.size === 1) { const p = [...pts.values()][0]; drag = {x: p.x, y: p.y, ox, oy}; }
         };
         ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => vp.addEventListener(ev, endPtr));
-        vp.addEventListener('wheel', e => { e.preventDefault(); touched = true; const r = vp.getBoundingClientRect(); zoomAt(scale * (e.deltaY < 0 ? 1.1 : 0.9), e.clientX - r.left, e.clientY - r.top); }, {passive: false});
+        vp.addEventListener('wheel', e => { e.preventDefault(); const r = vp.getBoundingClientRect(); zoomAt(scale * (e.deltaY < 0 ? 1.1 : 0.9), e.clientX - r.left, e.clientY - r.top); }, {passive: false});
         centerCur();
     }
     function showMoreMenu(){openTouchMenu([{label:'Konec hry',img:'assets/actions/kon.svg',run:()=>runTouch('KON')}],'MENU');}
