@@ -405,6 +405,9 @@ html,body,#game-container{background:#000!important}
 #options .option span{font-size:16px;line-height:1.15}
 #options .option .inv-badge{position:absolute;top:0;left:0;width:48px;height:48px;overflow:hidden;pointer-events:none;z-index:2}
 #options .option .inv-badge span{position:absolute;left:-16px;top:9px;width:66px;text-align:center;transform:rotate(-45deg);background:#e32727;color:#fff;font:700 10px Arial,sans-serif;letter-spacing:.08em;padding:2px 0;box-shadow:0 1px 3px #000}
+/* v1.58: tlačítka PŘÍBĚH a START HRY mají pevný poměr stran, takže při přepnutí jazyka se titulka nehýbe */
+.title-buttons button{aspect-ratio:420/300!important;height:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important}
+.title-buttons button img{width:100%!important;height:100%!important;object-fit:contain!important;display:block}
 </style>
 </head>
 <body>
@@ -452,7 +455,7 @@ html,body,#game-container{background:#000!important}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.57</span>
+<span class="footer-version">ver. 1.58</span>
 </footer>
 </div>
 <script>
