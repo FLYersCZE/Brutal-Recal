@@ -26,7 +26,7 @@ body{padding:0}
 #game-container{border-radius:0;border-left:0;border-right:0}
 #scene-wrap{padding:7px 7px 0}
 }
-.brand-banner{display:block;width:100%;height:auto;max-height:112px;object-fit:cover;border:1px solid #5b3442;border-radius:7px;box-shadow:0 4px 16px #0008}
+.brand-banner{display:block;width:100%;height:auto;max-height:112px;object-fit:cover;border:1px solid #2a2a2a;border-radius:7px;box-shadow:0 4px 16px #0008}
 /* === BRUTAL STORY: dialogové panely a atmosférické efekty === */
 #scene{
   border:0;
@@ -101,7 +101,7 @@ body{padding:0!important;min-height:100dvh;background:#090807!important;}
 #game-panels{display:flex;flex-direction:column;}
 }
 /* === Ovládání: stejná konstrukce ===*/
-#touch-panel{grid-row:3;padding:8px 5% calc(9px + env(safe-area-inset-bottom));background:linear-gradient(#191411,#080706);border-top:1px solid #79563c;box-shadow:0 -9px 24px #000;z-index:20}
+#touch-panel{grid-row:3;padding:8px 5% calc(9px + env(safe-area-inset-bottom));background:linear-gradient(#191411,#080706);border-top:1px solid #2a2a2a;box-shadow:0 -9px 24px #000;z-index:20}
 .touch-row{display:grid;gap:7px;margin-bottom:7px}
 .touch-row.moves{grid-template-columns:repeat(6,1fr)}
 .touch-row.actions,.touch-row.tools{grid-template-columns:repeat(4,1fr)}
@@ -110,16 +110,16 @@ body{padding:0!important;min-height:100dvh;background:#090807!important;}
 .touch-btn.disabled{opacity:.45;color:#6a635b;border-color:#37332f}
 .touch-btn.menu{font-size:25px}
 #popup{display:none;position:fixed;inset:0;align-items:flex-end;justify-content:center;background:#000b;z-index:100}
-#sheet{width:min(760px,100%);max-height:78dvh;overflow:auto;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#181615,#080807);border:2px solid #795a40;border-bottom:0;border-radius:22px 22px 0 0;box-shadow:0 -15px 38px #000}
+#sheet{width:min(760px,100%);max-height:78dvh;overflow:auto;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#181615,#080807);border:2px solid #2a2a2a;border-bottom:0;border-radius:22px 22px 0 0;box-shadow:0 -15px 38px #000}
 .handle{display:none!important}
 #sheetTitle{margin:0 0 3px;color:#f1dfbf;font-family:Georgia,serif;font-size:26px}
 #sheetSub{color:#d2bea3;font-size:13px;margin-bottom:9px}
 #options{display:grid;grid-template-columns:1fr;gap:6px}
-.option{min-height:62px;display:flex;align-items:center;gap:12px;padding:6px 12px;border:2px solid #55514c;border-radius:9px;background:linear-gradient(#292827,#151515);color:#f0dfc4;box-shadow:0 3px 9px #000;font-family:Georgia,serif;font-weight:900;text-align:left}
+.option{min-height:62px;display:flex;align-items:center;gap:12px;padding:6px 12px;border:2px solid #2a2a2a;border-radius:9px;background:linear-gradient(#292827,#151515);color:#f0dfc4;box-shadow:0 3px 9px #000;font-family:Georgia,serif;font-weight:900;text-align:left}
 .option .ico{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;background:#17120f;border-radius:7px;font-size:26px;color:#ead9bb}
 .option .ico .item-svg{width:40px;height:40px;color:#ead9bb;display:block}
 .option small{display:block;margin-top:2px;color:#bda993;font-family:"Courier New",monospace;font-weight:400;font-size:11px}
-#closeMenu{width:100%;min-height:48px;margin-top:9px;border:2px solid #55514c;border-radius:9px;background:linear-gradient(#292827,#151515);color:#f0dfc4;font-family:Georgia,serif;font-weight:900}
+#closeMenu{width:100%;min-height:48px;margin-top:9px;border:2px solid #2a2a2a;border-radius:9px;background:linear-gradient(#292827,#151515);color:#f0dfc4;font-family:Georgia,serif;font-weight:900}
 #popup{
   background:rgba(0,0,0,.72)!important;
   backdrop-filter:blur(3px)!important;
@@ -135,7 +135,7 @@ body{padding:0!important;min-height:100dvh;background:#090807!important;}
   background:
     radial-gradient(circle at 50% 0%,rgba(116,72,43,.16),transparent 42%),
     linear-gradient(180deg,#151310 0%,#0b0a09 100%)!important;
-  border:1px solid rgba(153,111,72,.72)!important;
+  border:1px solid #2a2a2a!important;
   border-radius:18px!important;
   box-shadow:0 -8px 30px rgba(0,0,0,.82), inset 0 1px rgba(255,255,255,.045)!important;
 }
@@ -154,7 +154,7 @@ body{padding:0!important;min-height:100dvh;background:#090807!important;}
   width:100%!important;
   min-height:42px!important;
   margin-top:9px!important;
-  border:1px solid rgba(116,91,68,.58)!important;
+  border:1px solid #2a2a2a!important;
   border-radius:9px!important;
   background:#11100e!important;
   color:#a99b89!important;
@@ -166,14 +166,14 @@ body{padding:0!important;min-height:100dvh;background:#090807!important;}
 #touch-panel{
   padding:10px 5% calc(11px + env(safe-area-inset-bottom))!important;
   background:linear-gradient(180deg,#141311 0%,#0b0a09 100%)!important;
-  border-top:1px solid rgba(177,132,82,.34)!important;
+  border-top:1px solid #2a2a2a!important;
   box-shadow:0 -12px 30px rgba(0,0,0,.72)!important;
 }
 .touch-row{gap:10px!important;margin:0 0 9px!important;}
 .touch-row:last-child{margin-bottom:0!important;}
 .touch-btn{
   min-height:49px!important;
-  border:1px solid #76583c!important;
+  border:1px solid #2a2a2a!important;
   border-radius:7px!important;
   background:linear-gradient(180deg,#26221e 0%,#151310 48%,#0e0d0b 100%)!important;
   color:#e8d5b4!important;
@@ -185,17 +185,17 @@ body{padding:0!important;min-height:100dvh;background:#090807!important;}
   transition:transform .08s,filter .08s!important;
 }
 .touch-btn:active{transform:translateY(1px)!important;filter:brightness(1.15)!important;}
-.touch-btn.accent{border-color:#8d6844!important;color:#f0dcc0!important;background:linear-gradient(180deg,#302923,#17130f)!important;box-shadow:inset 0 1px rgba(255,255,255,.08),0 4px 10px rgba(0,0,0,.42)!important;}
+.touch-btn.accent{border-color:#2a2a2a!important;color:#f0dcc0!important;background:linear-gradient(180deg,#302923,#17130f)!important;box-shadow:inset 0 1px rgba(255,255,255,.08),0 4px 10px rgba(0,0,0,.42)!important;}
 .touch-btn.disabled{opacity:.27!important;color:#756c62!important;border-color:#39332d!important;}
 .touch-btn.menu{font-size:27px!important;line-height:1!important;}
 #popup{background:rgba(0,0,0,.72)!important;}
 #sheet{
-  border:1px solid #76583c!important;border-bottom:0!important;border-radius:18px 18px 0 0!important;
+  border:1px solid #2a2a2a!important;border-bottom:0!important;border-radius:18px 18px 0 0!important;
   background:linear-gradient(180deg,#181613,#0a0908)!important;
   box-shadow:0 -18px 42px rgba(0,0,0,.82)!important;
 }
 #sheetTitle{font-family:Georgia,serif!important;color:#e7d2b1!important;letter-spacing:.06em!important;}
-.option{border:1px solid #76583c!important;border-radius:7px!important;background:linear-gradient(180deg,#27231e,#11100e)!important;box-shadow:inset 0 1px rgba(255,255,255,.07),0 4px 10px #0008!important;}
+.option{border:1px solid #2a2a2a!important;border-radius:7px!important;background:linear-gradient(180deg,#27231e,#11100e)!important;box-shadow:inset 0 1px rgba(255,255,255,.07),0 4px 10px #0008!important;}
 @media(max-width:600px){
 .touch-row{gap:8px!important;}
 .touch-btn{min-height:47px!important;border-radius:7px!important;}
@@ -268,16 +268,16 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 @media(max-width:700px){#output .line{font-size:12px!important;}}
 /* v1.15: pětisloupcová řada nástrojů + mapa (podle Vietnamské mise) */
 .touch-row.tools{grid-template-columns:repeat(5,1fr)!important}
-#bmap-wrap{position:relative;width:100%;height:min(52dvh,460px);min-height:220px;background:#070707;border:1px solid #5b513f;border-radius:8px;overflow:hidden;box-sizing:border-box}
+#bmap-wrap{position:relative;width:100%;height:min(52dvh,460px);min-height:220px;background:#070707;border:1px solid #2a2a2a;border-radius:8px;overflow:hidden;box-sizing:border-box}
 #bmap-viewport{position:absolute;inset:0;overflow:hidden;touch-action:none}
 #bmap-svg{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-select:none}
 #bmap-svg text{font-family:Georgia,"Times New Roman",serif;pointer-events:none}
 .bmap-controls{position:absolute;right:10px;top:10px;z-index:5;display:flex;gap:6px}
-.bmap-controls button{width:38px;height:36px;background:#111;color:#ead9bc;border:1px solid #735e40;border-radius:6px;font:22px Georgia,serif;cursor:pointer}
-.bmap-info{margin-top:8px;padding:9px 12px;border:1px solid #6c5a3e;border-radius:6px;background:#111;color:#ead9bc;text-align:center;font:16px Georgia,serif}
+.bmap-controls button{width:38px;height:36px;background:#111;color:#ead9bc;border:1px solid #2a2a2a;border-radius:6px;font:22px Georgia,serif;cursor:pointer}
+.bmap-info{margin-top:8px;padding:9px 12px;border:1px solid #2a2a2a;border-radius:6px;background:#111;color:#ead9bc;text-align:center;font:16px Georgia,serif}
 .bmap-places{position:absolute;inset:0;z-index:8;background:rgba(7,7,7,.97);padding:54px 12px 12px;box-sizing:border-box;overflow-y:auto;color:#ead9bc;font:15px Georgia,serif;cursor:pointer}
 .bmap-count{margin-bottom:8px;text-align:center;color:#e1bd70}
-.bmap-place{padding:9px 8px;border-bottom:1px solid #403426}
+.bmap-place{padding:9px 8px;border-bottom:1px solid #2a2a2a}
 .bmap-place.current{background:#321416;border-radius:6px;color:#fff}
 /* v1.16: dva řádky po šesti stejně velkých tlačítkách */
 #touch-panel .touch-row{grid-template-columns:repeat(6,1fr)!important;gap:6px!important;margin:0 0 6px!important}
@@ -291,7 +291,7 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 #touch-panel .touch-btn.menu{color:#ead7b8}
 /* v1.18: šipky v pravém dolním rohu obrazu, přepínání od sebe / k sobě */
 #scene-wrap{position:relative}
-#dirToggle{position:absolute;right:8px;top:8px;z-index:6;width:40px;height:40px;border:2px solid #735e40;border-radius:8px;background:rgba(17,16,14,.85);color:#ead7b8;font:20px Georgia,serif;cursor:pointer}
+#dirToggle{position:absolute;right:8px;top:8px;z-index:6;width:40px;height:40px;border:2px solid #2a2a2a;border-radius:8px;background:rgba(17,16,14,.85);color:#ead7b8;font:20px Georgia,serif;cursor:pointer}
 #dpad{position:absolute;right:10px;bottom:10px;z-index:6}
 #dpad.together{display:grid;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(3,50px);gap:4px}
 #dpad.apart{display:flex;gap:12px}
@@ -309,33 +309,33 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 #sheet:has(#bmap-wrap) #closeMenu{display:none!important}
 .bmap-head{position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;margin:0 0 12px}
 .bmap-head h2{margin:0;color:#c83b3b;font:700 30px Georgia,"Times New Roman",serif;letter-spacing:2px;text-align:center}
-.bmap-x{position:absolute;right:0;top:0;width:52px;height:52px;background:#111;color:#ead9bc;border:1px solid #735e40;border-radius:8px;font:24px Georgia,serif;cursor:pointer}
+.bmap-x{position:absolute;right:0;top:0;width:52px;height:52px;background:#111;color:#ead9bc;border:1px solid #2a2a2a;border-radius:8px;font:24px Georgia,serif;cursor:pointer}
 #bmap-wrap{height:min(42dvh,360px)!important}
 .bmap-controls button{display:flex;align-items:center;justify-content:center;padding:0}
 .bmap-icon svg{width:20px;height:20px;display:block;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bmap-list{position:absolute;inset:0;z-index:8;background:#0a0a0a;padding:12px;box-sizing:border-box;overflow-y:auto;display:none}
 .bmap-list-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;color:#e1bd70;font:700 16px Georgia,serif}
-.bmap-back{background:#111;color:#ead9bc;border:2px solid #735e40;border-radius:6px;padding:8px 10px;font:700 14px Georgia,serif;letter-spacing:.5px;cursor:pointer;white-space:nowrap}
-.bmap-row{display:flex;align-items:center;gap:12px;padding:10px 8px;border-bottom:1px solid #403426;color:#ead9bc;font:17px Georgia,serif}
+.bmap-back{background:#111;color:#ead9bc;border:2px solid #2a2a2a;border-radius:6px;padding:8px 10px;font:700 14px Georgia,serif;letter-spacing:.5px;cursor:pointer;white-space:nowrap}
+.bmap-row{display:flex;align-items:center;gap:12px;padding:10px 8px;border-bottom:1px solid #2a2a2a;color:#ead9bc;font:17px Georgia,serif}
 .bmap-num{flex:0 0 34px;width:34px;height:34px;border:2px solid #e1bd70;border-radius:50%;text-align:center;line-height:30px;box-sizing:border-box;font:700 16px Georgia,serif;color:#f1dfbf}
 .bmap-row.current{background:#321416;border-radius:6px;color:#fff}
 .bmap-row.current .bmap-num{background:#e32727;border-color:#ff4b4b;color:#fff}
 .bmap-now{margin-left:auto;color:#f0a0a0;font:15px Georgia,serif}
-.bmap-info{margin-top:10px;padding:14px 12px;border:1px solid #6c5a3e;border-radius:6px;background:#111;color:#ead9bc;text-align:center;font:20px Georgia,serif}
+.bmap-info{margin-top:10px;padding:14px 12px;border:1px solid #2a2a2a;border-radius:6px;background:#111;color:#ead9bc;text-align:center;font:20px Georgia,serif}
 .bmap-info b{color:#e33a3a;font-weight:400}
 /* v1.22: směry zpět dole, tři řady po čtyřech */
 #touch-panel .touch-row{grid-template-columns:repeat(4,1fr)!important}
 #touch-panel .touch-row.r1{grid-template-columns:repeat(4,1fr)!important;justify-content:stretch!important}
 /* v1.23: tlačítko celé obrazovky vpravo nahoře nad obrazem */
-#fsBtn{position:absolute;right:6px;top:6px;z-index:6;width:30px;height:30px;border-radius:6px!important;padding:0;border:2px solid #735e40;border-radius:8px;background:rgba(17,16,14,.85);display:flex;align-items:center;justify-content:center;cursor:pointer}
+#fsBtn{position:absolute;right:6px;top:6px;z-index:6;width:30px;height:30px;border-radius:6px!important;padding:0;border:2px solid #2a2a2a;border-radius:8px;background:rgba(17,16,14,.85);display:flex;align-items:center;justify-content:center;cursor:pointer}
 #fsBtn svg{width:16px;height:16px;display:block;stroke:#ead7b8;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 /* v1.24: spodní ikony znovu v rámečku, světlejší a menší */
 #touch-panel .touch-row{gap:5px!important;margin:0 0 5px!important}
-#touch-panel .touch-btn{height:50px!important;border:1px solid rgba(117,88,60,.45)!important;background:rgba(24,22,19,.5)!important;box-shadow:none!important;border-radius:8px!important;padding:2px!important}
+#touch-panel .touch-btn{height:50px!important;border:1px solid #2a2a2a!important;background:rgba(24,22,19,.5)!important;box-shadow:none!important;border-radius:8px!important;padding:2px!important}
 #touch-panel .touch-btn img{max-height:34px!important;max-width:84%!important}
 #touch-panel .touch-btn.menu{font-size:22px}
 /* v1.28: tenký rámeček a ztmavené okraje místo zaoblení */
-#scene-wrap{border-radius:0;overflow:hidden;border:1px solid #5b513f;box-sizing:border-box}
+#scene-wrap{border-radius:0;overflow:hidden;border:1px solid #2a2a2a;box-sizing:border-box}
 #scene,#scene-image{border-radius:0}
 #scene-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;box-shadow:inset 0 0 28px rgba(0,0,0,.8)}
 /* v1.29: černé pozadí všude mimo obraz, obraz bez rámečků */
@@ -481,7 +481,7 @@ html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
 <span>© 2026</span>
 <span id="footerLink" data-cz="Visit our homepage" data-eng="Visit our homepage">Visit our homepage</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.87</span>
+<span class="footer-version">ver. 1.88</span>
 </footer>
 </div>
 <script>
@@ -1218,7 +1218,7 @@ html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
             optionBox.appendChild(box);
             const btn = document.createElement('button'); btn.type = 'button';
             btn.textContent = i < S.pages.length - 1 ? S.next : S.close;
-            btn.style.cssText = 'width:100%;min-height:48px;margin-top:10px;border:2px solid #55514c;border-radius:9px;background:linear-gradient(#292827,#151515);color:#f0dfc4;font-family:Georgia,serif;font-weight:900;font-size:16px;cursor:pointer;';
+            btn.style.cssText = 'width:100%;min-height:48px;margin-top:10px;border:2px solid #2a2a2a;border-radius:9px;background:linear-gradient(#292827,#151515);color:#f0dfc4;font-family:Georgia,serif;font-weight:900;font-size:16px;cursor:pointer;';
             btn.addEventListener('click', () => { if (i < S.pages.length - 1) { i++; render(); } else { closeTouchMenu(); } });
             optionBox.appendChild(btn);
             const pg = document.createElement('div'); pg.textContent = (i + 1) + ' / ' + S.pages.length;
