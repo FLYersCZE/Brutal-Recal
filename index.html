@@ -366,6 +366,12 @@ html,body,#game-container{background:#000!important}
 #langSwitch button{background:none;border:0;padding:0;cursor:pointer;opacity:.5;width:58px}
 #langSwitch button.active{opacity:1}
 #langSwitch img{width:100%;height:auto;display:block}
+/* v1.36: logo a tlačítka pod sebou ve středu, menší; menší vlajky */
+#titleScreen{justify-content:center!important;padding:0 10px!important;gap:18px!important}
+#titleLogo{width:min(72vw,300px)!important}
+.title-buttons{flex-direction:column!important;align-items:center!important;gap:12px!important}
+.title-buttons button{width:min(46vw,180px)!important}
+#langSwitch button{width:40px!important}
 </style>
 </head>
 <body>
@@ -413,7 +419,7 @@ html,body,#game-container{background:#000!important}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.35</span>
+<span class="footer-version">ver. 1.36</span>
 </footer>
 </div>
 <script>
