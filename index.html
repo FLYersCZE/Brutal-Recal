@@ -278,6 +278,12 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 .bmap-count{margin-bottom:8px;text-align:center;color:#e1bd70}
 .bmap-place{padding:9px 8px;border-bottom:1px solid #403426}
 .bmap-place.current{background:#321416;border-radius:6px;color:#fff}
+/* v1.16: dva řádky po šesti stejně velkých tlačítkách */
+#touch-panel .touch-row{grid-template-columns:repeat(6,1fr)!important;gap:6px!important;margin:0 0 6px!important}
+#touch-panel .touch-row:last-child{margin-bottom:0!important}
+#touch-panel .touch-btn{height:64px!important;min-height:0!important;width:100%!important;padding:4px!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box}
+#touch-panel .touch-btn img{width:auto!important;height:auto!important;max-width:86%!important;max-height:46px!important;object-fit:contain}
+#touch-panel .touch-btn.menu{font-size:25px}
 </style>
 </head>
 <body>
@@ -285,18 +291,16 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 <div id="scene-wrap"><div id="scene"><div aria-hidden="true" class="ambient-fx"><i></i><b></b><em></em></div><img alt="Ilustrace místnosti" id="scene-image" src="assets/rooms/room-01.webp"/></div></div>
 <div id="game-panels"><div aria-live="polite" id="output"></div></div>
 <div id="touch-panel">
-<div class="touch-row moves">
+<div class="touch-row r1">
 <button class="touch-btn ic-only" data-cmd="s" aria-label="Sever"><img src="assets/buttons/s.png" alt=""></button>
 <button class="touch-btn ic-only" data-cmd="j" aria-label="Jih"><img src="assets/buttons/j.png" alt=""></button>
 <button class="touch-btn ic-only" data-cmd="v" aria-label="Východ"><img src="assets/buttons/v.png" alt=""></button>
 <button class="touch-btn ic-only" data-cmd="z" aria-label="Západ"><img src="assets/buttons/z.png" alt=""></button>
-</div>
-<div class="touch-row actions">
 <button class="touch-btn ic" data-menu="PRO"><img src="assets/buttons/pro.png" alt=""><span>PRO</span></button>
 <button class="touch-btn ic" data-menu="POL"><img src="assets/buttons/dej.png" alt=""><span>POL</span></button>
-<button class="touch-btn ic" data-menu="POU"><img src="assets/buttons/pou.png" alt=""><span>POU</span></button>
 </div>
-<div class="touch-row tools">
+<div class="touch-row r2">
+<button class="touch-btn ic" data-menu="POU"><img src="assets/buttons/pou.png" alt=""><span>POU</span></button>
 <button class="touch-btn ic" data-sit="1"><img src="assets/buttons/sit.png" alt=""><span>SIT</span></button>
 <button class="touch-btn ic" data-inv="1"><img src="assets/buttons/inv.png" alt=""><span>INV</span></button>
 <button class="touch-btn ic" data-help="1"><img src="assets/buttons/slo.png" alt=""><span>POM</span></button>
@@ -315,7 +319,7 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.15</span>
+<span class="footer-version">ver. 1.16</span>
 </footer>
 </div>
 <script>
