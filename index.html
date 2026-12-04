@@ -322,28 +322,30 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 .bmap-now{margin-left:auto;color:#f0a0a0;font:15px Georgia,serif}
 .bmap-info{margin-top:10px;padding:14px 12px;border:1px solid #6c5a3e;border-radius:6px;background:#111;color:#ead9bc;text-align:center;font:20px Georgia,serif}
 .bmap-info b{color:#e33a3a;font-weight:400}
+/* v1.22: směry zpět dole, tři řady po čtyřech */
+#touch-panel .touch-row{grid-template-columns:repeat(4,1fr)!important}
+#touch-panel .touch-row.r1{grid-template-columns:repeat(4,1fr)!important;justify-content:stretch!important}
 </style>
 </head>
 <body>
 <div id="game-container">
 <div id="scene-wrap"><div id="scene"><div aria-hidden="true" class="ambient-fx"><i></i><b></b><em></em></div><img alt="Ilustrace místnosti" id="scene-image" src="assets/rooms/room-01.webp"/></div>
-<button id="dirToggle" type="button" title="Přepnout rozložení šipek">✚</button>
-<div id="dpad" class="together">
-<button class="dir-btn" data-cmd="s" aria-label="Sever"><img src="assets/buttons/s.png" alt=""></button>
-<button class="dir-btn" data-cmd="j" aria-label="Jih"><img src="assets/buttons/j.png" alt=""></button>
-<button class="dir-btn" data-cmd="v" aria-label="Východ"><img src="assets/buttons/v.png" alt=""></button>
-<button class="dir-btn" data-cmd="z" aria-label="Západ"><img src="assets/buttons/z.png" alt=""></button>
-</div>
 </div>
 <div id="game-panels"><div aria-live="polite" id="output"></div></div>
 <div id="touch-panel">
 <div class="touch-row r1">
-<button class="touch-btn ic" data-menu="PRO"><img src="assets/buttons/pro.png" alt=""><span>PRO</span></button>
-<button class="touch-btn ic" data-menu="POL"><img src="assets/buttons/dej.png" alt=""><span>POL</span></button>
+<button class="touch-btn ic-only" data-cmd="s" aria-label="Sever"><img src="assets/buttons/s.png" alt=""></button>
+<button class="touch-btn ic-only" data-cmd="j" aria-label="Jih"><img src="assets/buttons/j.png" alt=""></button>
+<button class="touch-btn ic-only" data-cmd="v" aria-label="Východ"><img src="assets/buttons/v.png" alt=""></button>
+<button class="touch-btn ic-only" data-cmd="z" aria-label="Západ"><img src="assets/buttons/z.png" alt=""></button>
 </div>
 <div class="touch-row r2">
+<button class="touch-btn ic" data-menu="PRO"><img src="assets/buttons/pro.png" alt=""><span>PRO</span></button>
+<button class="touch-btn ic" data-menu="POL"><img src="assets/buttons/dej.png" alt=""><span>POL</span></button>
 <button class="touch-btn ic" data-menu="POU"><img src="assets/buttons/pou.png" alt=""><span>POU</span></button>
 <button class="touch-btn ic" data-sit="1"><img src="assets/buttons/sit.png" alt=""><span>SIT</span></button>
+</div>
+<div class="touch-row r3">
 <button class="touch-btn ic" data-inv="1"><img src="assets/buttons/inv.png" alt=""><span>INV</span></button>
 <button class="touch-btn ic" data-help="1"><img src="assets/buttons/slo.png" alt=""><span>POM</span></button>
 <button class="touch-btn ic" data-map="1"><img src="assets/buttons/mapa.png" alt=""><span>MAPA</span></button>
@@ -361,7 +363,7 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.21</span>
+<span class="footer-version">ver. 1.22</span>
 </footer>
 </div>
 <script>
@@ -1041,7 +1043,6 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
     function showMoreMenu(){openTouchMenu([{label:'Konec hry',img:'assets/actions/kon.svg',run:()=>runTouch('KON')}],'MENU');}
     document.querySelectorAll('#touch-panel [data-cmd]').forEach(b=>b.addEventListener('click',()=>runTouch(b.dataset.cmd)));
     document.querySelectorAll('#dpad [data-cmd]').forEach(b=>b.addEventListener('click',()=>runTouch(b.dataset.cmd)));
-    document.getElementById('dirToggle').addEventListener('click',()=>{const d=document.getElementById('dpad'),t=document.getElementById('dirToggle');const apart=d.classList.toggle('apart');d.classList.toggle('together',!apart);t.textContent=apart?'↔':'✚';});
     document.querySelectorAll('#touch-panel [data-menu]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.menu;if(a==='PRO')showRoomMenu();else if(a==='POL')showItemActionMenu('DEJ');else if(a==='POU')showItemActionMenu('POU');}));
     document.querySelectorAll('#touch-panel [data-sit]').forEach(b=>b.addEventListener('click',()=>runTouch('SIT')));
     document.querySelectorAll('#touch-panel [data-inv]').forEach(b=>b.addEventListener('click',showInventoryMenu));
