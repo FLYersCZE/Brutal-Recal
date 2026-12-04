@@ -382,6 +382,7 @@ html,body,#game-container{background:#000!important}
 /* v1.41: jedno logo pro obě verze (anglické, světlejší a opravené) */
 /* v1.42: heslo jde zadat z nabídky POUŽÍT (po nalezení tetování v místnosti 12) */
 /* v1.43: místnost 4 – před výbuchem jiný obrázek (room-04-pred), po výbuchu room-04 */
+/* v1.44: místnost 10 – po předání motorovky jiný obrázek (room-10-po) */
 </style>
 </head>
 <body>
@@ -429,7 +430,7 @@ html,body,#game-container{background:#000!important}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.43</span>
+<span class="footer-version">ver. 1.44</span>
 </footer>
 </div>
 <script>
@@ -457,7 +458,7 @@ html,body,#game-container{background:#000!important}
         img.alt='Ilustrace místnosti '+q;
         img.style.display='block';
         img.onerror=()=>{img.alt='Ilustraci místnosti '+q+' se nepodařilo načíst';};
-        img.src=assetUrl(Q===4&&!EX?'assets/rooms/room-04-pred.webp':'assets/rooms/room-'+q+'.webp');
+        img.src=assetUrl(Q===4&&!EX?'assets/rooms/room-04-pred.webp':(Q===10&&G2?'assets/rooms/room-10-po.webp':'assets/rooms/room-'+q+'.webp'));
     }
     function syncInventory(){}
 
