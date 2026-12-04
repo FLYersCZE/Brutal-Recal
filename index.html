@@ -477,7 +477,7 @@ html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
 <span>© 2026</span>
 <span id="footerLink" data-cz="Navštivte naši stránku" data-eng="Visit our homepage">Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.83</span>
+<span class="footer-version">ver. 1.84</span>
 </footer>
 </div>
 <script>
@@ -1048,9 +1048,9 @@ html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
     function runTouch(cmd,head){if(head){gap();t('<div class="act-head">&gt; '+head+'</div>','',true);}noHl2=!!head;parse(cmd);noHl2=false;syncInventory();}
     function openTouchMenu(rows,title){subBox.textContent=title||'';optionBox.innerHTML='';optionBox.style.display='';rows.forEach(row=>{const b=document.createElement('button');b.type='button';b.className='option'+(row.disabled?' disabled':'');if(row.img){const im=document.createElement('img');im.src=assetUrl(row.img);im.alt='';b.appendChild(im);}if(row.inv){const bd=document.createElement('div');bd.className='inv-badge';bd.innerHTML='<span>INV</span>';b.appendChild(bd);}const tx=document.createElement('span');tx.textContent=row.label;b.appendChild(tx);if(!row.disabled)b.addEventListener('click',()=>{closeTouchMenu();row.run();});optionBox.appendChild(b);});popup.style.display='flex';}
     function itemRowsNow(){return itemRows.filter(x=>({P,P1,M2,L,J,S,D1,D2,K,O,R,M1})[x[0]]);}
-    function showRoomMenu(){const rows=(roomObjects[Q]||[]).map(x=>({label:x[0],img:x[2],run:()=>runTouch('PRO '+x[1],'PRO '+x[0].toUpperCase())}));openTouchMenu(rows.length?rows:[{label:'Tady nic k prozkoumání',img:'assets/actions/inspect.svg',disabled:true}],'PROZKOUMAT');}
-    function showInventoryMenu(){const rows=itemRowsNow().map(x=>({label:x[1],img:'assets/items/'+itemImgs[x[0]]+'.webp',inv:true,run:()=>runTouch('PRO '+x[2],'PRO '+x[1].toUpperCase())}));openTouchMenu(rows.length?rows:[{label:'Inventář je prázdný',img:'assets/actions/inv.svg',disabled:true}],'INVENTÁŘ');}
-    function showItemActionMenu(action){const rows=itemRowsNow().map(x=>({label:x[1],img:'assets/items/'+itemImgs[x[0]]+'.webp',inv:true,run:()=>runTouch(action+' '+x[2],action+' '+x[1].toUpperCase())}));if(action==='POU'&&Q===6&&!HE)rows.unshift({label:'Zadat heslo',img:'assets/actions/pou.svg',run:()=>runTouch('ZADAT HESLO','ZADAT HESLO')});openTouchMenu(rows.length?rows:[{label:'Nemáš žádný předmět',img:'assets/actions/inv.svg',disabled:true}],action==='DEJ'?'DAROVAT':'POUŽÍT');}
+    function showRoomMenu(){const rows=(roomObjects[Q]||[]).map(x=>({label:x[0],img:x[2],run:()=>runTouch('PRO '+x[1],'PRO '+x[0].toUpperCase())}));openTouchMenu(rows.length?rows:[{label:'Tady nic k prozkoumání',img:'assets/actions/empty-x.png',disabled:true}],'PROZKOUMAT');}
+    function showInventoryMenu(){const rows=itemRowsNow().map(x=>({label:x[1],img:'assets/items/'+itemImgs[x[0]]+'.webp',inv:true,run:()=>runTouch('PRO '+x[2],'PRO '+x[1].toUpperCase())}));openTouchMenu(rows.length?rows:[{label:'Inventář je prázdný',img:'assets/actions/empty-x.png',disabled:true}],'INVENTÁŘ');}
+    function showItemActionMenu(action){const rows=itemRowsNow().map(x=>({label:x[1],img:'assets/items/'+itemImgs[x[0]]+'.webp',inv:true,run:()=>runTouch(action+' '+x[2],action+' '+x[1].toUpperCase())}));if(action==='POU'&&Q===6&&!HE)rows.unshift({label:'Zadat heslo',img:'assets/actions/pou.svg',run:()=>runTouch('ZADAT HESLO','ZADAT HESLO')});openTouchMenu(rows.length?rows:[{label:'Nemáš žádný předmět',img:'assets/actions/empty-x.png',disabled:true}],action==='DEJ'?'DAROVAT':'POUŽÍT');}
     // ---- MAPA (podle Vietnamské mise): navštívené místnosti a cesty mezi nimi ----
     const visitedRooms = {}, visitedEdges = new Set();
     function markVisited(){ if(!visitedRooms[Q]) visitedRooms[Q] = {x: A, y: B}; }
