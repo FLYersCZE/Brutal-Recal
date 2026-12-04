@@ -386,6 +386,7 @@ html,body,#game-container{background:#000!important}
 /* v1.45: místnost 16 – po předání mejkapu jiný obrázek (room-16-po) */
 /* v1.46: místnost 20 – po vzetí občanek jiný obrázek (room-20-po) */
 /* v1.47: volba Zadat heslo je vždy v POUŽÍT u počítače; bez nalezeného tetování hláška, že heslo neznáš */
+/* v1.48: nápověda (POM) vypíše návod na dohrání */
 </style>
 </head>
 <body>
@@ -433,7 +434,7 @@ html,body,#game-container{background:#000!important}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.47</span>
+<span class="footer-version">ver. 1.48</span>
 </footer>
 </div>
 <script>
@@ -941,9 +942,23 @@ html,body,#game-container{background:#000!important}
 
     function help() {
         br();
-        t("Příkazy: PROZKOUMEJ (PRO), DEJ, POUŽIJ (POU), SITUACE, INVENTÁŘ, SLOVNÍK, KONEC");
-        t("Směry: S, J, V, Z");
-        t("Zkratky: PRO POP, PRO POB, PRO LID, DEJ PER, DEJ PON, POU PEN, POU KON, atd.");
+        t("NÁPOVĚDA – jak hru dohrát", '', true);
+        [
+          "1. Na ulici (místnost 1) prozkoumej popelnici a vezmi si ponožku.",
+          "2. Ve školce (místnost 14) prozkoumej chlapečka. Dostaneš motorovou pilu.",
+          "3. V doupěti (místnost 15) daruj Kamilovi ponožku (dostaneš Pervůl) a prozkoumej doupě (kondom).",
+          "4. Dívce se závojem (místnost 16) daruj Pervůl. Dostaneš mejkap.",
+          "5. V márnici (místnost 27) daruj doktoru Mortalovi mejkap. Dostaneš sádru.",
+          "6. V davu (místnost 19) daruj sádru. Dav se rozejde.",
+          "7. Na toaletách (místnost 23) prozkoumej pisoáry a vezmi lahvičku. V léčebně (místnost 20) ji daruj ležícím hochům. Vezmeš občanky.",
+          "8. U vrátného v ZX-softu (místnost 5) daruj občanku. Dostaneš se do kanceláře (místnost 6).",
+          "9. Na hřbitově (místnost 26) prozkoumej hrobníka Edu. Dostaneš 5 Kč.",
+          "10. U krychle (místnost 8) použij 5 Kč. Dostaneš panďuláka.",
+          "11. Bezdomovci (místnost 3) daruj panďuláka. Dostaneš disketu.",
+          "12. Babě v ZOO (místnost 10) daruj motorovou pilu, jinak tě při průchodu zastřelí. V parku (místnost 12) prozkoumej pána s tetováním: heslo je FUCKER.",
+          "13. U dívky u zdi (místnost 18) použij kondom s disketou. Disketa dostane virus RYMA.",
+          "14. V kanceláři (místnost 6) použij počítač a zvol Zadat heslo. Potom použij disketu s virem. Hra skončí výhrou."
+        ].forEach(x => t(x, '', true));
         br();
     }
 
