@@ -414,6 +414,13 @@ html,body,#game-container{background:#000!important}
 /* v1.62: text stránky 2 příběhu podle nové verze (CZ i ENG) */
 /* v1.63: z třetí stránky příběhu odstraněn odstavec o ovládání */
 /* v1.64: rok v patičce 2026 */
+/* v1.65: titulní tlačítka = jedna deska + text přes ni; CZ a ENG text se jen přepíná, obrázek se nemění (bez blikání) */
+.title-buttons button.tb{aspect-ratio:auto!important;display:block!important;height:auto!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;position:relative!important}
+.title-buttons button.tb .tb-plate{display:block!important;width:100%!important;height:auto!important;position:static!important}
+.title-buttons button.tb .tb-lbl{position:absolute!important;left:50%!important;top:80%!important;transform:translate(-50%,-50%)!important;width:80%!important;height:25%!important;object-fit:contain!important;display:block!important}
+.title-buttons button.tb .lbl-eng{display:none!important}
+html[data-lang="eng"] .title-buttons button.tb .lbl-cz{display:none!important}
+html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
 </style>
 </head>
 <body>
@@ -421,8 +428,8 @@ html,body,#game-container{background:#000!important}
 <img id="titleLogo" src="assets/title/logo.png" alt="Brutal Story">
 <div id="langSwitch"><button type="button" data-lang="cz" aria-label="Čeština"><img src="assets/lang/cz.png" alt="CZ"></button><button type="button" data-lang="eng" aria-label="English"><img src="assets/lang/eng.png" alt="ENG"></button></div>
 <div class="title-buttons">
-<button type="button" id="titlePribeh"><img id="titlePribehImg" src="assets/title/pribeh.png" alt="Příběh"></button>
-<button type="button" id="titleStart"><img id="titleStartImg" src="assets/title/start.png" alt="Start hry"></button>
+<button type="button" id="titlePribeh" class="tb"><img class="tb-plate" src="assets/title/plate-pribeh.png" alt=""><img class="tb-lbl lbl-cz" src="assets/title/lbl-cz-pribeh.png" alt="Příběh"><img class="tb-lbl lbl-eng" src="assets/en/title/lbl-en-story.png" alt="Story"></button>
+<button type="button" id="titleStart" class="tb"><img class="tb-plate" src="assets/title/plate-start.png" alt=""><img class="tb-lbl lbl-cz" src="assets/title/lbl-cz-start.png" alt="Start hry"><img class="tb-lbl lbl-eng" src="assets/en/title/lbl-en-start.png" alt="Start game"></button>
 </div>
 </div>
 <div id="game-container">
@@ -461,7 +468,7 @@ html,body,#game-container{background:#000!important}
 <span>© 2026</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.64</span>
+<span class="footer-version">ver. 1.65</span>
 </footer>
 </div>
 <script>
@@ -1255,8 +1262,6 @@ html,body,#game-container{background:#000!important}
         const setLang = l => {
             const t = T[l]; document.documentElement.dataset.lang = l;
             // logo je pro obě jazyky stejné (anglické)
-            document.getElementById('titlePribehImg').src = t.pribeh; document.getElementById('titlePribehImg').alt = t.pAlt;
-            document.getElementById('titleStartImg').src = t.start; document.getElementById('titleStartImg').alt = t.sAlt;
             sw.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
         };
         sw.querySelectorAll('button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
