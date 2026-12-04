@@ -421,6 +421,7 @@ html,body,#game-container{background:#000!important}
 .title-buttons button.tb .lbl-eng{display:none!important}
 html[data-lang="eng"] .title-buttons button.tb .lbl-cz{display:none!important}
 html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
+/* v1.66: patička v angličtině (Visit our homepage) */
 </style>
 </head>
 <body>
@@ -466,9 +467,9 @@ html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
 </div>
 <footer id="game-footer">
 <span>© 2026</span>
-<span>Navštivte naši stránku</span>
+<span id="footerLink" data-cz="Navštivte naši stránku" data-eng="Visit our homepage">Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.65</span>
+<span class="footer-version">ver. 1.66</span>
 </footer>
 </div>
 <script>
@@ -1261,6 +1262,7 @@ html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
         };
         const setLang = l => {
             const t = T[l]; document.documentElement.dataset.lang = l;
+            const fl = document.getElementById('footerLink'); if (fl) fl.textContent = fl.dataset[l === 'eng' ? 'eng' : 'cz'];
             // logo je pro obě jazyky stejné (anglické)
             sw.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
         };
