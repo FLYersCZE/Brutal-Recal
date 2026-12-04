@@ -231,14 +231,18 @@ headings remain centered. */
 @media(max-width:700px){#output{padding:10px!important}#output .line{font-size:14px}}
 
 /* === Úpravy rozestupů a patičky (v1.05) === */
-#game-panels{flex:0 0 auto!important;}
-#output{flex:0 0 auto!important;height:auto!important;min-height:0!important;max-height:none!important;}
-#output .separator{margin:4px 0!important;}
-#touch-panel{margin-top:10px!important;padding:5px 4% calc(6px + env(safe-area-inset-bottom))!important;}
+html,body{height:100%;margin:0!important;overflow:hidden;}
+#game-container{height:100dvh!important;min-height:0!important;}
+#scene-wrap{flex:0 0 auto!important;}
+#game-panels{flex:1 1 0px!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;}
+#output{flex:1 1 0px!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;padding-top:6px!important;}
+#output .separator{margin:0 0 4px!important;}
+#touch-panel{flex:0 0 auto!important;margin-top:0!important;padding:5px 4% calc(6px + env(safe-area-inset-bottom))!important;}
 #touch-panel .touch-row{gap:6px!important;margin:0 0 6px!important;}
 #touch-panel .touch-row:last-child{margin-bottom:0!important;}
 #game-footer{background:#000!important;border-top:0!important;padding:3px 6px!important;font-size:10px!important;}
-#game-footer a.flyers-link{font-size:10px!important;color:#d7c7b1!important;text-shadow:none!important;}
+#game-footer a{text-decoration:none!important;}
+#game-footer a.flyers-link{font-size:10px!important;color:#ff453b!important;text-shadow:none!important;}
 </style>
 </head>
 <body>
@@ -278,7 +282,7 @@ headings remain centered. */
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.05</span>
+<span class="footer-version">ver. 1.06</span>
 </footer>
 </div>
 <script>
