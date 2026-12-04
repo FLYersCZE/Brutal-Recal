@@ -385,6 +385,7 @@ html,body,#game-container{background:#000!important}
 /* v1.44: místnost 10 – po předání motorovky jiný obrázek (room-10-po) */
 /* v1.45: místnost 16 – po předání mejkapu jiný obrázek (room-16-po) */
 /* v1.46: místnost 20 – po vzetí občanek jiný obrázek (room-20-po) */
+/* v1.47: volba Zadat heslo je vždy v POUŽÍT u počítače; bez nalezeného tetování hláška, že heslo neznáš */
 </style>
 </head>
 <body>
@@ -432,7 +433,7 @@ html,body,#game-container{background:#000!important}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.46</span>
+<span class="footer-version">ver. 1.47</span>
 </footer>
 </div>
 <script>
@@ -702,7 +703,11 @@ html,body,#game-container{background:#000!important}
         if (A$ === 'SLO') { help(); return; }
 
         // Speciální příkazy pro kancl
-        if (A$ === 'ZADAT HESLO' && Q === 6 && H && !HE) { t("Vyťukáváš heslo z tetování: FUCKER. O.K. Můžete vložit disketu."); HE = true; return; }
+        if (A$ === 'ZADAT HESLO' && Q === 6 && !HE) {
+            if (H) { t("Vybavil sis heslo z tetování a zadals ho: FUCKER. O.K. Můžete vložit disketu."); HE = true; }
+            else { t("Heslo neznáš. Nevíš, co bys měl zadat."); }
+            return;
+        }
         if ((A$ === 'POU PC' || A$ === 'PRO HES') && Q === 6) {
             t("Ohó! On ten počítač ještě funguje, podivil jses. Hned jsi ho zapl. #VSTUPNÍ HESLO PROSÍM' zablikalo na monitoru.");
             waitingFor = 'heslo'; return;
@@ -984,7 +989,7 @@ html,body,#game-container{background:#000!important}
     function itemRowsNow(){return itemRows.filter(x=>({P,P1,M2,L,J,S,D1,D2,K,O,R,M1})[x[0]]);}
     function showRoomMenu(){const rows=(roomObjects[Q]||[]).map(x=>({label:x[0],img:x[2],run:()=>runTouch('PRO '+x[1])}));openTouchMenu(rows.length?rows:[{label:'Tady nic k prozkoumání',img:'assets/actions/inspect.svg',disabled:true}],'PROZKOUMAT');}
     function showInventoryMenu(){const rows=itemRowsNow().map(x=>({label:x[1],img:'assets/items/'+itemImgs[x[0]]+'.webp',run:()=>runTouch('PRO '+x[2])}));openTouchMenu(rows.length?rows:[{label:'Inventář je prázdný',img:'assets/actions/inv.svg',disabled:true}],'INVENTÁŘ');}
-    function showItemActionMenu(action){const rows=itemRowsNow().map(x=>({label:x[1],img:'assets/items/'+itemImgs[x[0]]+'.webp',run:()=>runTouch(action+' '+x[2])}));if(action==='POU'&&Q===6&&H&&!HE)rows.unshift({label:'Zadat heslo',img:'assets/actions/pou.svg',run:()=>runTouch('ZADAT HESLO')});openTouchMenu(rows.length?rows:[{label:'Nemáš žádný předmět',img:'assets/actions/inv.svg',disabled:true}],action==='DEJ'?'DAROVAT':'POUŽÍT');}
+    function showItemActionMenu(action){const rows=itemRowsNow().map(x=>({label:x[1],img:'assets/items/'+itemImgs[x[0]]+'.webp',run:()=>runTouch(action+' '+x[2])}));if(action==='POU'&&Q===6&&!HE)rows.unshift({label:'Zadat heslo',img:'assets/actions/pou.svg',run:()=>runTouch('ZADAT HESLO')});openTouchMenu(rows.length?rows:[{label:'Nemáš žádný předmět',img:'assets/actions/inv.svg',disabled:true}],action==='DEJ'?'DAROVAT':'POUŽÍT');}
     // ---- MAPA (podle Vietnamské mise): navštívené místnosti a cesty mezi nimi ----
     const visitedRooms = {}, visitedEdges = new Set();
     function markVisited(){ if(!visitedRooms[Q]) visitedRooms[Q] = {x: A, y: B}; }
