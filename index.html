@@ -265,6 +265,19 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 /* === Text 12 px, bez mezer mezi řádky (v1.14) === */
 #output .line{font-size:12px!important;line-height:1.2!important;margin:0!important;}
 @media(max-width:700px){#output .line{font-size:12px!important;}}
+/* v1.15: pětisloupcová řada nástrojů + mapa (podle Vietnamské mise) */
+.touch-row.tools{grid-template-columns:repeat(5,1fr)!important}
+#bmap-wrap{position:relative;width:100%;height:min(52dvh,460px);min-height:220px;background:#070707;border:1px solid #5b513f;border-radius:8px;overflow:hidden;box-sizing:border-box}
+#bmap-viewport{position:absolute;inset:0;overflow:hidden;touch-action:none}
+#bmap-svg{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-select:none}
+#bmap-svg text{font-family:Georgia,"Times New Roman",serif;pointer-events:none}
+.bmap-controls{position:absolute;right:10px;top:10px;z-index:5;display:flex;gap:6px}
+.bmap-controls button{width:38px;height:36px;background:#111;color:#ead9bc;border:1px solid #735e40;border-radius:6px;font:22px Georgia,serif;cursor:pointer}
+.bmap-info{margin-top:8px;padding:9px 12px;border:1px solid #6c5a3e;border-radius:6px;background:#111;color:#ead9bc;text-align:center;font:16px Georgia,serif}
+.bmap-places{position:absolute;inset:0;z-index:8;background:rgba(7,7,7,.97);padding:54px 12px 12px;box-sizing:border-box;overflow-y:auto;color:#ead9bc;font:15px Georgia,serif;cursor:pointer}
+.bmap-count{margin-bottom:8px;text-align:center;color:#e1bd70}
+.bmap-place{padding:9px 8px;border-bottom:1px solid #403426}
+.bmap-place.current{background:#321416;border-radius:6px;color:#fff}
 </style>
 </head>
 <body>
@@ -287,6 +300,7 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 <button class="touch-btn ic" data-sit="1"><img src="assets/buttons/sit.png" alt=""><span>SIT</span></button>
 <button class="touch-btn ic" data-inv="1"><img src="assets/buttons/inv.png" alt=""><span>INV</span></button>
 <button class="touch-btn ic" data-help="1"><img src="assets/buttons/slo.png" alt=""><span>POM</span></button>
+<button class="touch-btn ic" data-map="1"><img src="assets/buttons/mapa.png" alt=""><span>MAPA</span></button>
 <button class="touch-btn menu" id="endBtn">☰</button>
 </div>
 </div>
@@ -301,7 +315,7 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.14</span>
+<span class="footer-version">ver. 1.15</span>
 </footer>
 </div>
 <script>
@@ -390,6 +404,7 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
     }
 
     function showRoom() {
+        markVisited();
         renderScene();
         syncInventory();
         sep();
@@ -503,6 +518,7 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
             if (Q === 5 && nA === 2 && nB === 5 && !F) { t("Kampak, chlape! Nejprve se mi prokažte!"); return false; }
             t("Tam teda nepůjdeš ani omylem!"); return false;
         }
+        visitedEdges.add(Math.min(Q, newQ) + ':' + Math.max(Q, newQ));
         A = nA; B = nB; Q = newQ;
         return true;
     }
@@ -844,19 +860,126 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
     ];
     const itemImgs={P:'ponozka',P1:'pervul',M2:'mejkap',L:'lahvicka',J:'penize',S:'sadra',D1:'disketa',D2:'disketa-virus',K:'kondom',O:'obcanka',R:'pandulak',M1:'motorovka'};
     const popup=document.getElementById('popup'), optionBox=document.getElementById('options'), subBox=document.getElementById('sheetSub');
-    function closeTouchMenu(){popup.style.display='none';optionBox.innerHTML='';subBox.textContent='';}
+    function closeTouchMenu(){popup.style.display='none';optionBox.innerHTML='';optionBox.style.display='';subBox.textContent='';}
     function runTouch(cmd){parse(cmd);syncInventory();}
-    function openTouchMenu(rows){subBox.textContent='';optionBox.innerHTML='';rows.forEach(row=>{const b=document.createElement('button');b.type='button';b.className='option'+(row.disabled?' disabled':'');if(row.img){const im=document.createElement('img');im.src=assetUrl(row.img);im.alt='';b.appendChild(im);}const tx=document.createElement('span');tx.textContent=row.label;b.appendChild(tx);if(!row.disabled)b.addEventListener('click',()=>{closeTouchMenu();row.run();});optionBox.appendChild(b);});popup.style.display='flex';}
+    function openTouchMenu(rows){subBox.textContent='';optionBox.innerHTML='';optionBox.style.display='';rows.forEach(row=>{const b=document.createElement('button');b.type='button';b.className='option'+(row.disabled?' disabled':'');if(row.img){const im=document.createElement('img');im.src=assetUrl(row.img);im.alt='';b.appendChild(im);}const tx=document.createElement('span');tx.textContent=row.label;b.appendChild(tx);if(!row.disabled)b.addEventListener('click',()=>{closeTouchMenu();row.run();});optionBox.appendChild(b);});popup.style.display='flex';}
     function itemRowsNow(){return itemRows.filter(x=>({P,P1,M2,L,J,S,D1,D2,K,O,R,M1})[x[0]]);}
     function showRoomMenu(){const rows=(roomObjects[Q]||[]).map(x=>({label:x[0],img:x[2],run:()=>runTouch('PRO '+x[1])}));openTouchMenu(rows.length?rows:[{label:'Tady nic k prozkoumání',img:'assets/actions/inspect.svg',disabled:true}]);}
     function showInventoryMenu(){const rows=itemRowsNow().map(x=>({label:x[1],img:'assets/items/'+itemImgs[x[0]]+'.webp',run:()=>runTouch('PRO '+x[2])}));openTouchMenu(rows.length?rows:[{label:'Inventář je prázdný',img:'assets/actions/inv.svg',disabled:true}]);}
     function showItemActionMenu(action){const rows=itemRowsNow().map(x=>({label:x[1],img:'assets/items/'+itemImgs[x[0]]+'.webp',run:()=>runTouch(action+' '+x[2])}));openTouchMenu(rows.length?rows:[{label:'Nemáš žádný předmět',img:'assets/actions/inv.svg',disabled:true}]);}
+    // ---- MAPA (podle Vietnamské mise): navštívené místnosti a cesty mezi nimi ----
+    const visitedRooms = {}, visitedEdges = new Set();
+    function markVisited(){ if(!visitedRooms[Q]) visitedRooms[Q] = {x: A, y: B}; }
+    function showMap(){
+        const GAP = 170, PAD = 150, MIN_X = 0, MAX_X = 5, MIN_Y = 0, MAX_Y = 6, MIN_S = 0.35, MAX_S = 2.2;
+        const W = (MAX_X - MIN_X) * GAP + PAD * 2, H = (MAX_Y - MIN_Y) * GAP + PAD * 2;
+        const ns = 'http://www.w3.org/2000/svg';
+        const ids = Object.keys(visitedRooms).map(Number);
+        const pos = id => ({x: PAD + (visitedRooms[id].x - MIN_X) * GAP, y: PAD + (visitedRooms[id].y - MIN_Y) * GAP});
+        const name = id => roomTitles[id] || ('Místnost ' + id);
+        const dirs = [{dx: 0, dy: 1}, {dx: 0, dy: -1}, {dx: 1, dy: 0}, {dx: -1, dy: 0}];
+        const svg = document.createElementNS(ns, 'svg');
+        svg.id = 'bmap-svg';
+        svg.setAttribute('width', W); svg.setAttribute('height', H);
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.style.width = W + 'px'; svg.style.height = H + 'px';
+        const add = (tag, attrs) => { const e = document.createElementNS(ns, tag); Object.keys(attrs).forEach(k => e.setAttribute(k, attrs[k])); svg.appendChild(e); return e; };
+        add('rect', {width: W, height: H, fill: '#070707'});
+        visitedEdges.forEach(key => {
+            const [a, b] = key.split(':').map(Number), p = pos(a), q = pos(b);
+            add('line', {x1: p.x, y1: p.y, x2: q.x, y2: q.y, stroke: '#d9b66b', 'stroke-width': 8, 'stroke-linecap': 'round'});
+        });
+        // Zlatý zářez = známý východ z aktuální místnosti do dosud neobjevené místnosti.
+        dirs.forEach(d => {
+            const nq = getNewQ(A + d.dx, B + d.dy);
+            if (nq === -1 || visitedRooms[nq]) return;
+            const p = pos(Q);
+            add('line', {x1: p.x + d.dx * 34, y1: p.y + d.dy * 34, x2: p.x + d.dx * 62, y2: p.y + d.dy * 62, stroke: '#d9b66b', 'stroke-width': 7, 'stroke-linecap': 'round'});
+        });
+        ids.forEach(id => {
+            const p = pos(id), cur = id === Q;
+            const c = add('circle', {cx: p.x, cy: p.y, r: cur ? 29 : 23, fill: cur ? '#e32727' : '#17150f', stroke: cur ? '#ff4b4b' : '#e1bd70', 'stroke-width': cur ? 7 : 5});
+            if (cur) c.setAttribute('data-cur', '1');
+            const t = add('text', {x: p.x, y: p.y + 7, 'text-anchor': 'middle', 'font-size': 20, fill: '#ead9bc'});
+            t.textContent = id;
+        });
+        const wrap = document.createElement('div'); wrap.id = 'bmap-wrap';
+        const vp = document.createElement('div'); vp.id = 'bmap-viewport';
+        vp.appendChild(svg); wrap.appendChild(vp);
+        const controls = document.createElement('div'); controls.className = 'bmap-controls';
+        const mk = (txt, title) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.title = title; return b; };
+        const minus = mk('−', 'Oddálit'), plus = mk('+', 'Přiblížit'), center = mk('⌖', 'Vycentrovat na aktuální místnost'), list = mk('≡', 'Objevená místa');
+        controls.append(minus, plus, center, list);
+        wrap.appendChild(controls);
+        const info = document.createElement('div'); info.className = 'bmap-info';
+        info.textContent = Q + ' – ' + name(Q);
+        optionBox.innerHTML = ''; optionBox.style.display = 'block';
+        optionBox.append(wrap, info);
+        subBox.textContent = '';
+        popup.style.display = 'flex';
+
+        let scale = 0.6, ox = 0, oy = 0, drag = null, pinch = null, touched = false;
+        const pts = new Map();
+        const apply = () => { svg.style.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + scale + ')'; };
+        const zoomAt = (n, cx, cy) => { n = Math.max(MIN_S, Math.min(MAX_S, n)); const k = n / scale; ox = cx - (cx - ox) * k; oy = cy - (cy - oy) * k; scale = n; apply(); };
+        const centerCur = () => { const p = pos(Q); ox = vp.clientWidth / 2 - p.x * scale; oy = vp.clientHeight / 2 - p.y * scale; apply(); };
+        minus.onclick = e => { e.stopPropagation(); touched = true; zoomAt(scale - 0.1, vp.clientWidth / 2, vp.clientHeight / 2); };
+        plus.onclick = e => { e.stopPropagation(); touched = true; zoomAt(scale + 0.1, vp.clientWidth / 2, vp.clientHeight / 2); };
+        center.onclick = e => { e.stopPropagation(); touched = true; centerCur(); };
+        list.onclick = e => {
+            e.stopPropagation();
+            const old = wrap.querySelector('.bmap-places');
+            if (old) { old.remove(); return; }
+            const panel = document.createElement('div'); panel.className = 'bmap-places';
+            const cnt = document.createElement('div'); cnt.className = 'bmap-count'; cnt.textContent = 'Objevené místnosti: ' + ids.length;
+            panel.appendChild(cnt);
+            ids.slice().sort((a, b) => a - b).forEach(id => {
+                const row = document.createElement('div'); row.className = 'bmap-place' + (id === Q ? ' current' : '');
+                row.textContent = id + ' – ' + name(id); panel.appendChild(row);
+            });
+            panel.addEventListener('click', () => panel.remove());
+            wrap.appendChild(panel);
+        };
+        vp.addEventListener('pointerdown', e => {
+            if (e.target.closest('button')) return;
+            touched = true;
+            try { vp.setPointerCapture(e.pointerId); } catch (_) {}
+            pts.set(e.pointerId, {x: e.clientX, y: e.clientY});
+            if (pts.size === 1) drag = {x: e.clientX, y: e.clientY, ox, oy};
+            else if (pts.size === 2) {
+                const a = [...pts.values()], r = vp.getBoundingClientRect();
+                const mx = (a[0].x + a[1].x) / 2 - r.left, my = (a[0].y + a[1].y) / 2 - r.top;
+                pinch = {d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y), s: scale, sx: (mx - ox) / scale, sy: (my - oy) / scale};
+                drag = null;
+            }
+        });
+        vp.addEventListener('pointermove', e => {
+            if (!pts.has(e.pointerId)) return;
+            pts.set(e.pointerId, {x: e.clientX, y: e.clientY});
+            if (pts.size === 1 && drag) { ox = drag.ox + e.clientX - drag.x; oy = drag.oy + e.clientY - drag.y; apply(); }
+            else if (pts.size === 2 && pinch && pinch.d) {
+                const a = [...pts.values()], r = vp.getBoundingClientRect();
+                const d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+                const mx = (a[0].x + a[1].x) / 2 - r.left, my = (a[0].y + a[1].y) / 2 - r.top;
+                scale = Math.max(MIN_S, Math.min(MAX_S, pinch.s * d / pinch.d));
+                ox = mx - pinch.sx * scale; oy = my - pinch.sy * scale; apply();
+            }
+        });
+        const endPtr = e => {
+            pts.delete(e.pointerId); pinch = null; drag = null;
+            if (pts.size === 1) { const p = [...pts.values()][0]; drag = {x: p.x, y: p.y, ox, oy}; }
+        };
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => vp.addEventListener(ev, endPtr));
+        vp.addEventListener('wheel', e => { e.preventDefault(); touched = true; const r = vp.getBoundingClientRect(); zoomAt(scale * (e.deltaY < 0 ? 1.1 : 0.9), e.clientX - r.left, e.clientY - r.top); }, {passive: false});
+        centerCur();
+    }
     function showMoreMenu(){openTouchMenu([{label:'Konec hry',img:'assets/actions/kon.svg',run:()=>runTouch('KON')}]);}
     document.querySelectorAll('#touch-panel [data-cmd]').forEach(b=>b.addEventListener('click',()=>runTouch(b.dataset.cmd)));
     document.querySelectorAll('#touch-panel [data-menu]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.menu;if(a==='PRO')showRoomMenu();else if(a==='POL')showItemActionMenu('DEJ');else if(a==='POU')showItemActionMenu('POU');}));
     document.querySelectorAll('#touch-panel [data-sit]').forEach(b=>b.addEventListener('click',()=>runTouch('SIT')));
     document.querySelectorAll('#touch-panel [data-inv]').forEach(b=>b.addEventListener('click',showInventoryMenu));
     document.querySelectorAll('#touch-panel [data-help]').forEach(b=>b.addEventListener('click',()=>runTouch('SLO')));
+    document.querySelectorAll('#touch-panel [data-map]').forEach(b=>b.addEventListener('click',()=>showMap()));
     document.getElementById('endBtn').addEventListener('click',showMoreMenu);
     document.getElementById('closeMenu').addEventListener('click',closeTouchMenu);
     popup.addEventListener('click',e=>{if(e.target===popup)closeTouchMenu();});
