@@ -389,6 +389,7 @@ html,body,#game-container{background:#000!important}
 /* v1.48: nápověda (POM) vypíše návod na dohrání */
 /* v1.49: POM otevře okno s návodem na dohrání */
 /* v1.50: okno NÁVOD NA HRU ve stejném stylu jako ostatní nabídky (nadpis, čára, body v barvě nadpisů) */
+/* v1.51: velký nadpis NÁPOVĚDA, pod ním podnadpis Návod na hru */
 </style>
 </head>
 <body>
@@ -436,7 +437,7 @@ html,body,#game-container{background:#000!important}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.50</span>
+<span class="footer-version">ver. 1.51</span>
 </footer>
 </div>
 <script>
@@ -1139,7 +1140,7 @@ html,body,#game-container{background:#000!important}
     document.querySelectorAll('#touch-panel [data-menu]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.menu;if(a==='PRO')showRoomMenu();else if(a==='POL')showItemActionMenu('DEJ');else if(a==='POU')showItemActionMenu('POU');}));
     document.querySelectorAll('#touch-panel [data-sit]').forEach(b=>b.addEventListener('click',()=>runTouch('SIT')));
     document.querySelectorAll('#touch-panel [data-inv]').forEach(b=>b.addEventListener('click',showInventoryMenu));
-    function showHelpMenu(){subBox.textContent='NÁVOD NA HRU';optionBox.innerHTML='';optionBox.style.display='';const box=document.createElement('div');box.style.cssText='text-align:left;color:#e7d2b1;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.4;padding:4px 6px;';const hr=document.createElement('div');hr.style.cssText='height:1px;background:#795a40;margin:0 0 12px;';box.appendChild(hr);HELP_STEPS.forEach(x=>{const p=document.createElement('p');p.textContent=x;p.style.margin='0 0 9px';box.appendChild(p);});optionBox.appendChild(box);popup.style.display='flex';}
+    function showHelpMenu(){subBox.textContent='NÁPOVĚDA';optionBox.innerHTML='';optionBox.style.display='';const box=document.createElement('div');box.style.cssText='text-align:left;color:#e7d2b1;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.4;padding:4px 6px;';const sub=document.createElement('div');sub.textContent='Návod na hru';sub.style.cssText='text-align:center;font-size:17px;font-weight:700;letter-spacing:.04em;margin:0 0 8px;';box.appendChild(sub);const hr=document.createElement('div');hr.style.cssText='height:1px;background:#795a40;margin:0 0 12px;';box.appendChild(hr);HELP_STEPS.forEach(x=>{const p=document.createElement('p');p.textContent=x;p.style.margin='0 0 9px';box.appendChild(p);});optionBox.appendChild(box);popup.style.display='flex';}
     document.querySelectorAll('#touch-panel [data-help]').forEach(b=>b.addEventListener('click',showHelpMenu));
     document.querySelectorAll('#touch-panel [data-map]').forEach(b=>b.addEventListener('click',()=>showMap()));
     // Celá obrazovka: tlačítko vpravo nahoře nad obrazem (jako v CHAINIQ)
