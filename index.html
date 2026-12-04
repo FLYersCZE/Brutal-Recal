@@ -372,7 +372,7 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.24</span>
+<span class="footer-version">ver. 1.25</span>
 </footer>
 </div>
 <script>
@@ -923,7 +923,7 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
     function itemRowsNow(){return itemRows.filter(x=>({P,P1,M2,L,J,S,D1,D2,K,O,R,M1})[x[0]]);}
     function showRoomMenu(){const rows=(roomObjects[Q]||[]).map(x=>({label:x[0],img:x[2],run:()=>runTouch('PRO '+x[1])}));openTouchMenu(rows.length?rows:[{label:'Tady nic k prozkoumání',img:'assets/actions/inspect.svg',disabled:true}],'PROZKOUMAT');}
     function showInventoryMenu(){const rows=itemRowsNow().map(x=>({label:x[1],img:'assets/items/'+itemImgs[x[0]]+'.webp',run:()=>runTouch('PRO '+x[2])}));openTouchMenu(rows.length?rows:[{label:'Inventář je prázdný',img:'assets/actions/inv.svg',disabled:true}],'INVENTÁŘ');}
-    function showItemActionMenu(action){const rows=itemRowsNow().map(x=>({label:x[1],img:'assets/items/'+itemImgs[x[0]]+'.webp',run:()=>runTouch(action+' '+x[2])}));openTouchMenu(rows.length?rows:[{label:'Nemáš žádný předmět',img:'assets/actions/inv.svg',disabled:true}],action==='DEJ'?'CO CHCEŠ POLOŽIT?':'CO CHCEŠ POUŽÍT?');}
+    function showItemActionMenu(action){const rows=itemRowsNow().map(x=>({label:x[1],img:'assets/items/'+itemImgs[x[0]]+'.webp',run:()=>runTouch(action+' '+x[2])}));openTouchMenu(rows.length?rows:[{label:'Nemáš žádný předmět',img:'assets/actions/inv.svg',disabled:true}],action==='DEJ'?'DAROVAT':'POUŽÍT');}
     // ---- MAPA (podle Vietnamské mise): navštívené místnosti a cesty mezi nimi ----
     const visitedRooms = {}, visitedEdges = new Set();
     function markVisited(){ if(!visitedRooms[Q]) visitedRooms[Q] = {x: A, y: B}; }
