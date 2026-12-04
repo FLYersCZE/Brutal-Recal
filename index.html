@@ -410,6 +410,7 @@ html,body,#game-container{background:#000!important}
 .title-buttons button img{width:100%!important;height:100%!important;object-fit:contain!important;display:block}
 /* v1.59: PŘÍBĚH jako tři stránky (osobní údaje, úvod, ovládání podle tlačítek), CZ i ENG; po třetí stránce se okno zavře */
 /* v1.60: příběh – jedna sloupec (ne mřížka) */
+/* v1.61: oprava slova špuntu v osobních údajích */
 </style>
 </head>
 <body>
@@ -457,7 +458,7 @@ html,body,#game-container{background:#000!important}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.60</span>
+<span class="footer-version">ver. 1.61</span>
 </footer>
 </div>
 <script>
@@ -1162,7 +1163,7 @@ html,body,#game-container{background:#000!important}
     document.querySelectorAll('#touch-panel [data-inv]').forEach(b=>b.addEventListener('click',showInventoryMenu));
     const STORY = {
         cz: { title: 'PŘÍBĚH', next: 'Dál', close: 'Zavřít', pages: [
-            { rows: [['Jméno','Ada'],['Příjmení','Ramboofet'],['Narozen','19??'],['IQ','záchodového špontu'],['Bydliště','Brutalice'],['Záliby','krádení poklopů z kanálů'],['Zvl. znamení','díra v hlavě']] },
+            { rows: [['Jméno','Ada'],['Příjmení','Ramboofet'],['Narozen','19??'],['IQ','záchodového špuntu'],['Bydliště','Brutalice'],['Záliby','krádení poklopů z kanálů'],['Zvl. znamení','díra v hlavě']] },
             { paras: [
                 'Byl to záhadný gamesník, avšak až do té doby, než dostal to ARU. Ta hra byla tzv. „božÍ“, tak božÍ, že kvůli ní nespal ani nejedl. Po dlouhých týdnech hraní měl ARU konečně dohrát. Už ani neví, proč tak váhal před pokračováním hry. Teď se mu vybavují jen pár nestabilních prvků na monitoru a následné zformátování disku... Pak zkolaboval...',
                  'Po následné hospitalizaci v nemocnici „NEMÁŠ ŠANCI“ šel jen po té firmě, která ARU vydala. Její jméno zní... ZX-soft.......' ] },
