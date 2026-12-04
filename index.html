@@ -428,6 +428,8 @@ html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
 #sheet{background:#000!important;border-color:#2a2a2a!important}
 #closeMenu{background:#000!important;border-color:#2a2a2a!important}
 #options .option,#bmap-wrap,.bmap-info,.bmap-icon,#sheet,#closeMenu{border-color:#2a2a2a!important}
+.touch-btn,.touch-btn.accent,.touch-btn.disabled,#touch-panel .touch-btn,.bmap-back,.bmap-x,.bmap-list-top{border-color:#2a2a2a!important}
+#touch-panel{border-top-color:#2a2a2a!important}
 #popup{background:#000!important}
 *{scrollbar-width:none!important}
 *::-webkit-scrollbar{display:none!important}
@@ -478,7 +480,7 @@ html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
 <span>© 2026</span>
 <span id="footerLink" data-cz="Navštivte naši stránku" data-eng="Visit our homepage">Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.86</span>
+<span class="footer-version">ver. 1.87</span>
 </footer>
 </div>
 <script>
@@ -1213,7 +1215,7 @@ html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
             const page = S.pages[i];
             const box = document.createElement('div');
             box.style.cssText = 'text-align:left;color:#e7d2b1;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.45;padding:4px 6px;min-height:260px;';
-            const hr = document.createElement('div'); hr.style.cssText = 'height:1px;background:#795a40;margin:0 0 12px;'; box.appendChild(hr);
+            const hr = document.createElement('div'); hr.style.cssText = 'height:1px;background:#2a2a2a;margin:0 0 12px;'; box.appendChild(hr);
             (page.rows || []).forEach(([k, v]) => {
                 const r = document.createElement('div'); r.style.cssText = 'display:flex;gap:8px;margin:0 0 8px;';
                 const a = document.createElement('span'); a.style.cssText = 'flex:0 0 42%;color:#d2bea3;'; a.textContent = k + ' :';
@@ -1233,7 +1235,7 @@ html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
         };
         render(); popup.style.display = 'flex';
     }
-    function showHelpMenu(){subBox.textContent='';optionBox.innerHTML='';optionBox.style.display='block';const box=document.createElement('div');box.style.cssText='text-align:left;color:#e7d2b1;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.4;padding:4px 6px;';const sub=document.createElement('div');sub.textContent='Návod na hru';sub.style.cssText='text-align:center;font-size:17px;font-weight:700;letter-spacing:.04em;margin:0 0 8px;';box.appendChild(sub);const hr=document.createElement('div');hr.style.cssText='height:1px;background:#795a40;margin:0 0 12px;';box.appendChild(hr);HELP_STEPS.forEach(x=>{const p=document.createElement('p');p.textContent=x;p.style.margin='0 0 9px';box.appendChild(p);});optionBox.appendChild(box);popup.style.display='flex';document.getElementById('sheet').scrollTop=0;}
+    function showHelpMenu(){subBox.textContent='';optionBox.innerHTML='';optionBox.style.display='block';const box=document.createElement('div');box.style.cssText='text-align:left;color:#e7d2b1;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.4;padding:4px 6px;';const sub=document.createElement('div');sub.textContent='Návod na hru';sub.style.cssText='text-align:center;font-size:17px;font-weight:700;letter-spacing:.04em;margin:0 0 8px;';box.appendChild(sub);const hr=document.createElement('div');hr.style.cssText='height:1px;background:#2a2a2a;margin:0 0 12px;';box.appendChild(hr);HELP_STEPS.forEach(x=>{const p=document.createElement('p');p.textContent=x;p.style.margin='0 0 9px';box.appendChild(p);});optionBox.appendChild(box);popup.style.display='flex';document.getElementById('sheet').scrollTop=0;}
     document.querySelectorAll('#touch-panel [data-help]').forEach(b=>b.addEventListener('click',showHelpMenu));
     document.querySelectorAll('#touch-panel [data-map]').forEach(b=>b.addEventListener('click',()=>showMap()));
     // Celá obrazovka: tlačítko vpravo nahoře nad obrazem (jako v CHAINIQ)
