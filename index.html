@@ -325,11 +325,15 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 /* v1.22: směry zpět dole, tři řady po čtyřech */
 #touch-panel .touch-row{grid-template-columns:repeat(4,1fr)!important}
 #touch-panel .touch-row.r1{grid-template-columns:repeat(4,1fr)!important;justify-content:stretch!important}
+/* v1.23: tlačítko celé obrazovky vpravo nahoře nad obrazem */
+#fsBtn{position:absolute;right:8px;top:8px;z-index:6;width:40px;height:40px;padding:0;border:2px solid #735e40;border-radius:8px;background:rgba(17,16,14,.85);display:flex;align-items:center;justify-content:center;cursor:pointer}
+#fsBtn svg{width:22px;height:22px;display:block;stroke:#ead7b8;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
 <div id="game-container">
 <div id="scene-wrap"><div id="scene"><div aria-hidden="true" class="ambient-fx"><i></i><b></b><em></em></div><img alt="Ilustrace místnosti" id="scene-image" src="assets/rooms/room-01.webp"/></div>
+<button id="fsBtn" type="button" aria-label="Celá obrazovka"></button>
 </div>
 <div id="game-panels"><div aria-live="polite" id="output"></div></div>
 <div id="touch-panel">
@@ -363,7 +367,7 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
 <span>© 2016</span>
 <span>Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 1.22</span>
+<span class="footer-version">ver. 1.23</span>
 </footer>
 </div>
 <script>
@@ -1048,6 +1052,26 @@ html,body{height:100%;margin:0!important;overflow:hidden;}
     document.querySelectorAll('#touch-panel [data-inv]').forEach(b=>b.addEventListener('click',showInventoryMenu));
     document.querySelectorAll('#touch-panel [data-help]').forEach(b=>b.addEventListener('click',()=>runTouch('SLO')));
     document.querySelectorAll('#touch-panel [data-map]').forEach(b=>b.addEventListener('click',()=>showMap()));
+    // Celá obrazovka: tlačítko vpravo nahoře nad obrazem (jako v CHAINIQ)
+    (function(){
+        const btn = document.getElementById('fsBtn'); if (!btn) return;
+        const el = document.documentElement;
+        const can = !!(el.requestFullscreen || el.webkitRequestFullscreen) && !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+        if (!can) { btn.style.display = 'none'; return; }
+        const EXP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+        const COL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>';
+        const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+        const render = () => { btn.innerHTML = isFs() ? COL : EXP; btn.title = isFs() ? 'Ukončit celou obrazovku' : 'Celá obrazovka'; };
+        btn.addEventListener('click', () => {
+            let p;
+            if (isFs()) p = (document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen && document.webkitExitFullscreen());
+            else p = (el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen && el.webkitRequestFullscreen());
+            if (p && p.catch) p.catch(() => {});
+        });
+        document.addEventListener('fullscreenchange', render);
+        document.addEventListener('webkitfullscreenchange', render);
+        render();
+    })();
     document.getElementById('endBtn').addEventListener('click',showMoreMenu);
     document.getElementById('closeMenu').addEventListener('click',closeTouchMenu);
     popup.addEventListener('click',e=>{if(e.target===popup)closeTouchMenu();});
