@@ -386,10 +386,6 @@ html,body,#game-container{background:#000!important}
 /* v1.40: obě verze loga stejně velké (anglické logo srovnáno na stejné plátno 900x365) */
 #titleLogo{width:min(90vw,380px)!important;height:auto!important}
 #titleLogo{width:min(98vw,460px)!important;height:auto!important;margin-bottom:36px!important}
-#scene .r1-loop{display:none}
-#scene.room-01 .r1-loop{display:block;position:absolute;left:78.92%;top:-1.93%;width:7.78%;height:14.35%;z-index:2;pointer-events:none;filter:saturate(.94) contrast(1.035);background:url("assets/room1/chimney-loop.png") 0 0/1000% 100% no-repeat;animation:r1Loop 3.3s steps(10) infinite}
-@keyframes r1Loop{from{background-position:0 0}to{background-position:100% 0}}
-@media (prefers-reduced-motion:reduce){#scene.room-01 .r1-loop{animation:none}}
 @keyframes glowPulse{0%,100%{filter:drop-shadow(0 0 6px rgba(255,120,40,.25))}50%{filter:drop-shadow(0 0 16px rgba(255,150,60,.6))}}
 #titleLogo{animation:glowPulse 4s ease-in-out infinite}
 @keyframes smokeDrift{0%{transform:translate(-14px,6px) scale(1);opacity:.45}100%{transform:translate(20px,-18px) scale(1.2);opacity:.85}}
@@ -464,7 +460,7 @@ html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
 </div>
 </div>
 <div id="game-container">
-<div id="scene-wrap"><div id="scene"><div aria-hidden="true" class="ambient-fx"><i></i><b></b><em></em></div><div aria-hidden="true" class="r1-loop"></div><img alt="Room illustration" id="scene-image" src="assets/rooms/room-01.webp"/></div>
+<div id="scene-wrap"><div id="scene"><div aria-hidden="true" class="ambient-fx"><i></i><b></b><em></em></div><img alt="Room illustration" id="scene-image" src="assets/rooms/room-01.webp"/></div>
 <button id="fsBtn" type="button" aria-label="Full screen"></button>
 </div>
 <div id="game-panels"><div aria-live="polite" id="output"></div></div>
@@ -499,7 +495,7 @@ html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
 <span>© 2026</span>
 <span id="footerLink" data-cz="Visit our homepage" data-eng="Visit our homepage">Visit our homepage</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 2.21</span>
+<span class="footer-version">ver. 2.22</span>
 </footer>
 </div>
 <script>
