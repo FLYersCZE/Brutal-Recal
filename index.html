@@ -386,7 +386,7 @@ html,body,#game-container{background:#000!important}
 #titleLogo{width:min(90vw,380px)!important;height:auto!important}
 #titleLogo{width:min(98vw,460px)!important;height:auto!important;margin-bottom:36px!important}
 #scene.room-01 #scene-image{animation:room01Light 6s ease-in-out infinite}
-@keyframes room01Light{0%,100%{filter:saturate(.94) contrast(1.035) brightness(1)}50%{filter:saturate(1) contrast(1.05) brightness(1.08)}}
+@keyframes room01Light{0%,100%{filter:saturate(1) contrast(1.04) brightness(1)}50%{filter:saturate(1.15) contrast(1.1) brightness(1.25)}}
 #scene.room-01::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse 34% 26% at 28% 34%,rgba(190,190,190,.18),rgba(0,0,0,0) 70%);filter:blur(8px);animation:room01Smoke 11s ease-in-out infinite alternate}
 @keyframes room01Smoke{0%{transform:translate(-12px,4px) scale(1);opacity:.5}100%{transform:translate(18px,-12px) scale(1.15);opacity:.9}}
 @media (prefers-reduced-motion:reduce){#scene.room-01 #scene-image,#scene.room-01::after{animation:none!important}}
@@ -509,7 +509,7 @@ html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
 <span>© 2026</span>
 <span id="footerLink" data-cz="Navštivte naši stránku" data-eng="Visit our homepage">Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 2.13</span>
+<span class="footer-version">ver. 2.14</span>
 </footer>
 </div>
 <script>
