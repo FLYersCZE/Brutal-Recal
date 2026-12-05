@@ -402,6 +402,12 @@ html,body,#game-container{background:#000!important}
 @keyframes r1Rise{0%{transform:translateY(0) scale(.8);opacity:0}20%{opacity:1}100%{transform:translateY(-220%) scale(1.8);opacity:0}}
 @keyframes r1Flicker{0%,100%{opacity:.9}12%{opacity:.35}18%{opacity:1}40%{opacity:.6}55%{opacity:1}72%{opacity:.45}85%{opacity:.95}}
 @media (prefers-reduced-motion:reduce){#scene.room-01 .r1-fx s{animation:none!important}}
+#r1Smoke{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#scene.room-01 #r1Smoke{display:block}
+#scene.room-01 .r1-fx .r1-chim,#scene.room-01 .r1-fx .r1-chim2{display:none}
+#scene.room-01 .r1-fx .r1-sprite{display:block;left:80.2%;top:-4.3%;width:5.4%;height:14.5%;border-radius:0;filter:none;background:url("assets/room1/smoke-sheet.png") 0 0/800% 100% no-repeat;animation:r1Sheet 6s steps(8) infinite}
+#scene.room-01 #r1Smoke{display:none}
+@keyframes r1Sheet{from{background-position:0 0}to{background-position:100% 0}}
 @keyframes glowPulse{0%,100%{filter:drop-shadow(0 0 6px rgba(255,120,40,.25))}50%{filter:drop-shadow(0 0 16px rgba(255,150,60,.6))}}
 #titleLogo{animation:glowPulse 4s ease-in-out infinite}
 @keyframes smokeDrift{0%{transform:translate(-14px,6px) scale(1);opacity:.45}100%{transform:translate(20px,-18px) scale(1.2);opacity:.85}}
@@ -476,7 +482,7 @@ html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
 </div>
 </div>
 <div id="game-container">
-<div id="scene-wrap"><div id="scene"><div aria-hidden="true" class="ambient-fx"><i></i><b></b><em></em></div><div aria-hidden="true" class="r1-fx"><s class="r1-manhole"></s><s class="r1-chim"></s><s class="r1-chim2"></s><s class="r1-lamp"></s></div><img alt="Room illustration" id="scene-image" src="assets/rooms/room-01.webp"/></div>
+<div id="scene-wrap"><div id="scene"><div aria-hidden="true" class="ambient-fx"><i></i><b></b><em></em></div><div aria-hidden="true" class="r1-fx"><s class="r1-manhole"></s><s class="r1-chim"></s><s class="r1-chim2"></s><s class="r1-lamp"></s><s class="r1-sprite"></s></div><canvas aria-hidden="true" id="r1Smoke"></canvas><img alt="Room illustration" id="scene-image" src="assets/rooms/room-01.webp"/></div>
 <button id="fsBtn" type="button" aria-label="Full screen"></button>
 </div>
 <div id="game-panels"><div aria-live="polite" id="output"></div></div>
@@ -511,7 +517,7 @@ html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
 <span>© 2026</span>
 <span id="footerLink" data-cz="Visit our homepage" data-eng="Visit our homepage">Visit our homepage</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 2.16</span>
+<span class="footer-version">ver. 2.18</span>
 </footer>
 </div>
 <script>
@@ -533,6 +539,41 @@ html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
     const roomTitles = {1:"Trash can",2:"Hospital NEMÁŠANCI",3:"Homeless man Fanda",4:"Gas station",5:"ZX-soft",6:"ZX-soft office",7:"Juvenile institute",8:"Cube",9:"Fredy Krueger",10:"ZOO entrance",11:"Monkey pavilion",12:"Little park",13:"Playground",14:"Kindergarten",15:"Junkie den",16:"Girl with a veil",17:"Electronics stall",18:"Amálka",19:"Crowd",20:"Anti-alcohol clinic",21:"Boy with a razor",22:"ZX-soft arcade machine",23:"Gents WC",24:"Pillars",25:"Crossroads",26:"Little cemetery",27:"Morgue",28:"Autopsy room"};
     const itemAssets = {P:"ponozka",P1:"pervul",M2:"mejkap",L:"lahvicka",J:"penize",S:"sadra",D1:"disketa",D2:"disketa-virus",K:"kondom",O:"obcanka",R:"pandulak",M1:"motorovka"};
     const itemLabels = {ponozka:"Sock",pervul:"Speed",mejkap:"Makeup",lahvicka:"Little bottle",penize:"5 CZK",sadra:"Plaster cast",disketa:"Floppy disk", "disketa-virus":"Floppy disk with virus",kondom:"Condom",obcanka:"ID card",pandulak:"Rag doll",motorovka:"Chainsaw"};
+    let r1Raf=0,r1Last=0,r1Spawn=0,r1Parts=[];
+    function r1Smoke(on){
+      const cv=document.getElementById('r1Smoke'); if(!cv) return;
+      const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const ctx=cv.getContext('2d');
+      if(!on||reduce){ if(r1Raf) cancelAnimationFrame(r1Raf); r1Raf=0; r1Parts=[]; ctx.clearRect(0,0,cv.width,cv.height); return; }
+      if(r1Raf) return;
+      const srcs=[[0.815,0.1],[0.84,0.095]];
+      const step=(t)=>{
+        const d=Math.min(2,window.devicePixelRatio||1);
+        const w=Math.round(cv.clientWidth*d), h=Math.round(cv.clientHeight*d);
+        if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+        const W=cv.width,H=cv.height;
+        ctx.clearRect(0,0,W,H);
+        const dt=r1Last?Math.min(0.05,(t-r1Last)/1000):0; r1Last=t;
+        r1Spawn+=dt;
+        if(r1Spawn>0.08){ r1Spawn=0; srcs.forEach(([sx,sy])=>{ r1Parts.push({x:sx*W,y:sy*H,r:(3+Math.random()*2)*d,age:0,life:2.6+Math.random()*1.2,seed:Math.random()*6.283,sp:0.8+Math.random()*0.4}); }); }
+        r1Parts=r1Parts.filter(p=>p.age<p.life);
+        r1Parts.forEach(p=>{
+          p.age+=dt;
+          const k=p.age/p.life;
+          const wob=Math.sin(t/700+p.seed);
+          p.x+=(-(16*d)*p.sp+wob*5*d)*dt;
+          p.y+=(-(12*d)*p.sp+Math.cos(t/900+p.seed)*3*d)*dt;
+          p.r+=dt*3.5*d;
+          const a=Math.sin(Math.PI*Math.min(1,k))*0.42*(1-k*0.3);
+          const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*2.4);
+          g.addColorStop(0,`rgba(230,230,230,${a.toFixed(3)})`); g.addColorStop(1,'rgba(230,230,230,0)');
+          ctx.fillStyle=g; ctx.beginPath(); ctx.arc(p.x,p.y,p.r*2.4,0,6.283); ctx.fill();
+        });
+        r1Raf=requestAnimationFrame(step);
+      };
+      r1Last=0; r1Spawn=0;
+      r1Raf=requestAnimationFrame(step);
+    }
     function renderScene(){
         const img=document.getElementById('scene-image');
         const q=String(Q).padStart(2,'0');
