@@ -385,6 +385,11 @@ html,body,#game-container{background:#000!important}
 /* v1.40: obě verze loga stejně velké (anglické logo srovnáno na stejné plátno 900x365) */
 #titleLogo{width:min(90vw,380px)!important;height:auto!important}
 #titleLogo{width:min(98vw,460px)!important;height:auto!important;margin-bottom:36px!important}
+#scene.room-01 #scene-image{animation:room01Light 6s ease-in-out infinite}
+@keyframes room01Light{0%,100%{filter:saturate(.94) contrast(1.035) brightness(1)}50%{filter:saturate(1) contrast(1.05) brightness(1.08)}}
+#scene.room-01::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse 34% 26% at 28% 34%,rgba(190,190,190,.18),rgba(0,0,0,0) 70%);filter:blur(8px);animation:room01Smoke 11s ease-in-out infinite alternate}
+@keyframes room01Smoke{0%{transform:translate(-12px,4px) scale(1);opacity:.5}100%{transform:translate(18px,-12px) scale(1.15);opacity:.9}}
+@media (prefers-reduced-motion:reduce){#scene.room-01 #scene-image,#scene.room-01::after{animation:none!important}}
 @keyframes glowPulse{0%,100%{filter:drop-shadow(0 0 6px rgba(255,120,40,.25))}50%{filter:drop-shadow(0 0 16px rgba(255,150,60,.6))}}
 #titleLogo{animation:glowPulse 4s ease-in-out infinite}
 @keyframes smokeDrift{0%{transform:translate(-14px,6px) scale(1);opacity:.45}100%{transform:translate(20px,-18px) scale(1.2);opacity:.85}}
@@ -493,7 +498,7 @@ html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
 <span>© 2026</span>
 <span id="footerLink" data-cz="Navštivte naši stránku" data-eng="Visit our homepage">Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 2.10</span>
+<span class="footer-version">ver. 2.11</span>
 </footer>
 </div>
 <script>
@@ -520,6 +525,7 @@ html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
         const q=String(Q).padStart(2,'0');
         img.alt='Ilustrace místnosti '+q;
         img.style.display='block';
+        document.getElementById('scene').classList.toggle('room-01', Q===1);
         img.onerror=()=>{img.alt='Ilustraci místnosti '+q+' se nepodařilo načíst';};
         img.src=assetUrl(Q===4&&!EX?'assets/rooms/room-04-pred.webp':(Q===10&&G2?'assets/rooms/room-10-po.webp':(Q===16&&M3?'assets/rooms/room-16-po.webp':(Q===20&&V?'assets/rooms/room-20-po.webp':'assets/rooms/room-'+q+'.webp'))));
     }
