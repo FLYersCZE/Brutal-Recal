@@ -387,6 +387,11 @@ html,body,#game-container{background:#000!important}
 #titleLogo{width:min(98vw,460px)!important;height:auto!important;margin-bottom:36px!important}
 #titleScreen{justify-content:flex-start!important;padding-top:7vh!important;gap:0!important}
 #titleLogo{margin-bottom:18px!important}
+@keyframes glowPulse{0%,100%{filter:drop-shadow(0 0 6px rgba(255,120,40,.25))}50%{filter:drop-shadow(0 0 16px rgba(255,150,60,.6))}}
+#titleLogo{animation:glowPulse 4s ease-in-out infinite}
+@keyframes smokeDrift{0%{transform:translate(-14px,6px) scale(1);opacity:.45}100%{transform:translate(20px,-18px) scale(1.2);opacity:.85}}
+#titleScreen::before{content:'';position:absolute;left:18%;top:10%;width:64%;height:20%;background:radial-gradient(ellipse at center,rgba(170,170,170,.22),rgba(0,0,0,0) 70%);filter:blur(6px);animation:smokeDrift 9s ease-in-out infinite alternate;pointer-events:none;z-index:-1}
+@media (prefers-reduced-motion:reduce){#titleLogo,#titleScreen::before{animation:none!important}}
 /* v1.41: jedno logo pro obě verze (anglické, světlejší a opravené) */
 /* v1.42: heslo jde zadat z nabídky POUŽÍT (po nalezení tetování v místnosti 12) */
 /* v1.43: místnost 4 – před výbuchem jiný obrázek (room-04-pred), po výbuchu room-04 */
@@ -490,7 +495,7 @@ html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
 <span>© 2026</span>
 <span id="footerLink" data-cz="Navštivte naši stránku" data-eng="Visit our homepage">Navštivte naši stránku</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 2.08</span>
+<span class="footer-version">ver. 2.09</span>
 </footer>
 </div>
 <script>
