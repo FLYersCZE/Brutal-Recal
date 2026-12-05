@@ -395,11 +395,11 @@ html,body,#game-container{background:#000!important}
 #scene.room-01 .r1-fx{display:block;position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
 #scene.room-01 .r1-fx s{position:absolute;display:block;filter:blur(6px);border-radius:50%}
 .r1-manhole{left:83%;top:84%;width:9%;height:16%;background:radial-gradient(ellipse at 50% 100%,rgba(220,220,220,.7),rgba(0,0,0,0) 70%);animation:r1Rise 5s ease-out infinite}
-.r1-chim{left:77%;top:-4%;width:15%;height:26%;background:radial-gradient(ellipse at 50% 70%,rgba(225,225,225,.8),rgba(150,150,150,.35) 45%,rgba(0,0,0,0) 72%);filter:blur(5px);animation:r1Puff 8s ease-in infinite}
-.r1-chim2{left:83%;top:-6%;width:13%;height:22%;background:radial-gradient(ellipse at 50% 70%,rgba(225,225,225,.75),rgba(150,150,150,.3) 45%,rgba(0,0,0,0) 72%);filter:blur(5px);animation:r1Puff 8s ease-in infinite -4s}
+#scene.room-01 .r1-fx .r1-chim{left:77%;top:0;width:10%;height:15%;border-radius:0;filter:blur(1.5px);background:linear-gradient(176deg,rgba(0,0,0,0) 25%,rgba(235,235,235,.38) 45%,rgba(0,0,0,0) 62%) 0 0/100% 26px repeat-y;-webkit-mask-image:linear-gradient(to top,#000 25%,transparent 100%);mask-image:linear-gradient(to top,#000 25%,transparent 100%);animation:r1Stream 5s linear infinite}
+#scene.room-01 .r1-fx .r1-chim2{display:none}
+@keyframes r1Stream{0%{background-position:0 0}100%{background-position:0 -26px}}
 .r1-lamp{left:55%;top:2%;width:7%;height:9%;background:radial-gradient(circle,rgba(255,226,150,.85),rgba(255,180,80,0) 70%);animation:r1Flicker 3.3s steps(1,end) infinite}
 @keyframes r1Rise{0%{transform:translateY(0) scale(.8);opacity:0}20%{opacity:1}100%{transform:translateY(-220%) scale(1.8);opacity:0}}
-@keyframes r1Puff{0%{transform:translate(0,15%) scale(.6);opacity:0}25%{opacity:.9}100%{transform:translate(-30%,-45%) scale(1.6);opacity:0}}
 @keyframes r1Flicker{0%,100%{opacity:.9}12%{opacity:.35}18%{opacity:1}40%{opacity:.6}55%{opacity:1}72%{opacity:.45}85%{opacity:.95}}
 @media (prefers-reduced-motion:reduce){#scene.room-01 .r1-fx s{animation:none!important}}
 @keyframes glowPulse{0%,100%{filter:drop-shadow(0 0 6px rgba(255,120,40,.25))}50%{filter:drop-shadow(0 0 16px rgba(255,150,60,.6))}}
@@ -511,7 +511,7 @@ html[data-lang="eng"] .title-buttons button.tb .lbl-eng{display:block!important}
 <span>© 2026</span>
 <span id="footerLink" data-cz="Visit our homepage" data-eng="Visit our homepage">Visit our homepage</span>
 <a class="flyers-link" href="https://flyerscze.github.io/" rel="noopener noreferrer" target="_blank">FLYers Games</a>
-<span class="footer-version">ver. 2.15</span>
+<span class="footer-version">ver. 2.16</span>
 </footer>
 </div>
 <script>
